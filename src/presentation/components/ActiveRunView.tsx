@@ -7,6 +7,7 @@ import { SplitTimer } from './SplitTimer';
 import { StationStrip } from './StationStrip';
 import { SubwayPlate } from './SubwayPlate';
 import { StationPicker } from './StationPicker';
+import { SequentialGuideCard } from './SequentialGuideCard';
 import { TransferOptions } from './TransferOptions';
 import { IncidentModal } from './IncidentModal';
 import { RetroFixModal } from './RetroFixModal';
@@ -89,8 +90,14 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
       </div>
 
       {/* 4. Action En Rame : Sélection et Descente Tactile (Figma Pill) */}
-      {!isInTransfer && (
+      {!isInTransfer && currentSegment && (
         <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-xl space-y-3">
+          <SequentialGuideCard
+            currentLineCode={currentSegment.lineCode}
+            currentStationName={currentSegment.fromStation}
+            onSelectStation={setSelectedArrivalStation}
+          />
+
           <StationPicker
             stations={currentStations}
             selectedStation={selectedArrivalStation}
