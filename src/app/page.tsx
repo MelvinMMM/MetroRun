@@ -44,15 +44,15 @@ export default function Home() {
 
   if (!isInitialized) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-[#07090e] flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-orange-500 border-t-violet-500 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center">
-      <div className="w-full max-w-md min-h-screen flex flex-col bg-slate-950 border-x border-slate-900 shadow-2xl relative">
+    <div className="min-h-screen bg-[#040508] text-slate-100 flex flex-col items-center selection:bg-orange-500 selection:text-white">
+      <div className="w-full max-w-md min-h-screen flex flex-col bg-[#07090e] border-x border-violet-950/40 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative">
         <Header onReset={handleReset} isRunning={!!currentRun && currentRun.status === 'running'} />
 
         <main className="flex-1 p-4">

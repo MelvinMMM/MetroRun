@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { ChronoEngine } from '@/application/chrono-engine';
 import { Segment } from '@/domain/types';
-import { Clock, TrendingDown, TrendingUp, AlertCircle } from 'lucide-react';
+import { Clock, TrendingDown, TrendingUp, AlertCircle, Gauge } from 'lucide-react';
 
 interface SplitTimerProps {
   runStartTime?: number;
@@ -18,7 +18,6 @@ export const SplitTimer: React.FC<SplitTimerProps> = ({
 }) => {
   const [, setTick] = useState(0);
 
-  // Force re-render periodically for smooth chrono display
   useEffect(() => {
     const timer = setInterval(() => {
       setTick(t => t + 1);
@@ -36,44 +35,51 @@ export const SplitTimer: React.FC<SplitTimerProps> = ({
   const deltaMs = segmentElapsedMs - theoMs;
   const deltaInfo = ChronoEngine.formatDelta(deltaMs);
 
-  // Pourcentage de progression du segment actuel
   const progressPercent = theoMs > 0 ? Math.min(100, Math.round((segmentElapsedMs / theoMs) * 100)) : 0;
 
   return (
-    <div className="w-full bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col gap-3">
-      {/* Total Run Time */}
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-        <span className="text-xs uppercase tracking-wider font-semibold text-slate-400 flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-emerald-400" />
-          Chrono Total
-        </span>
-        <span className="text-2xl font-black font-mono tracking-tight text-white">
+    <div className="w-full bg-[#0a0c14] border border-violet-800/40 rounded-2xl p-4 shadow-[0_10px_30px_rgba(0,0,0,0.7)] relative overflow-hidden flex flex-col gap-3">
+      {/* Halo de lumière violet & orange en arrière-plan */}
+      <div className="absolute -top-12 -right-12 w-32 h-32 bg-violet-600/15 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-orange-600/15 rounded-full blur-2xl pointer-events-none" />
+
+      {/* Cadran Supérieur : Chrono Global HUD */}
+      <div className="flex items-center justify-between border-b border-violet-900/40 pb-2.5 relative z-10">
+        <div className="flex items-center gap-1.5 text-slate-400">
+          <Gauge className="w-4 h-4 text-orange-400" />
+          <span className="text-[11px] font-mono uppercase tracking-widest font-bold">
+            HUD • Chrono Global
+          </span>
+        </div>
+        <div className="font-mono text-2xl font-black tracking-wider text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
           {totalFormatted}
-        </span>
+        </div>
       </div>
 
-      {/* Segment Time & Delta */}
-      <div className="flex items-end justify-between pt-1">
+      {/* Cadran Inférieur : Temps Segment & Delta Speedrun */}
+      <div className="flex items-end justify-between pt-1 relative z-10">
         <div>
-          <span className="text-[11px] font-medium text-slate-400 block mb-0.5">
-            {currentSegment?.mode === 'transfer' ? 'Temps Correspondance' : 'Temps en Rame'}
+          <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-violet-300/80 block mb-0.5">
+            {currentSegment?.mode === 'transfer' ? '⏱️ Correspondance' : '⚡ Temps en Rame'}
           </span>
-          <span className="text-3xl font-black font-mono text-emerald-400 tracking-tight">
+          <span className="text-3xl font-black font-mono tracking-tight text-white drop-shadow-[0_0_12px_rgba(255,153,0,0.3)]">
             {segmentFormatted}
           </span>
         </div>
 
-        {/* Live Delta vs Theoretical */}
+        {/* Delta Néon Live vs Temps Théorique */}
         {theoMs > 0 && (
           <div className="text-right">
-            <span className="text-[10px] text-slate-400 block mb-0.5">Delta vs Théorique</span>
+            <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block mb-0.5">
+              Écart Théorique
+            </span>
             <div
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono text-xs font-bold border ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl font-mono text-xs font-black border transition-all ${
                 deltaInfo.isPositive
-                  ? 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+                  ? 'bg-rose-500/15 text-[#ff2e56] border-rose-500/40 shadow-[0_0_12px_rgba(255,46,86,0.3)]'
                   : deltaInfo.isNeutral
                   ? 'bg-slate-800 text-slate-300 border-slate-700'
-                  : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                  : 'bg-emerald-500/15 text-[#00ff87] border-emerald-500/40 shadow-[0_0_12px_rgba(0,255,135,0.3)]'
               }`}
             >
               {deltaInfo.isPositive ? (
@@ -89,19 +95,21 @@ export const SplitTimer: React.FC<SplitTimerProps> = ({
         )}
       </div>
 
-      {/* Progress Bar & Overdue alert */}
-      <div className="space-y-1 mt-1">
-        <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+      {/* Barre de Progression Style Rail Energétique */}
+      <div className="space-y-1 mt-1 relative z-10">
+        <div className="w-full bg-slate-900/90 h-2 rounded-full overflow-hidden p-0.5 border border-violet-900/30">
           <div
             className={`h-full transition-all duration-300 rounded-full ${
-              isOverdue ? 'bg-amber-500 animate-pulse' : 'bg-emerald-500'
+              isOverdue
+                ? 'bg-gradient-to-r from-orange-500 to-rose-500 animate-pulse'
+                : 'bg-gradient-to-r from-violet-600 via-purple-500 to-orange-500'
             }`}
             style={{ width: `${progressPercent}%` }}
           />
         </div>
         {isOverdue && (
-          <p className="text-[11px] text-amber-400 font-medium flex items-center gap-1 pt-0.5">
-            <AlertCircle className="w-3.5 h-3.5" />
+          <p className="text-[11px] text-orange-400 font-bold font-mono flex items-center gap-1 pt-0.5 animate-pulse">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             Temps théorique dépassé. Es-tu déjà descendu ?
           </p>
         )}

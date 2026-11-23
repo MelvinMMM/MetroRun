@@ -3,15 +3,16 @@
 import React, { useState } from 'react';
 import { Run, IncidentCategory } from '@/domain/types';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
-import { LineBadge } from './LineBadge';
 import { SplitTimer } from './SplitTimer';
+import { StationStrip } from './StationStrip';
+import { SubwayPlate } from './SubwayPlate';
 import { StationPicker } from './StationPicker';
 import { TransferOptions } from './TransferOptions';
 import { IncidentModal } from './IncidentModal';
 import { RetroFixModal } from './RetroFixModal';
 import { PlanBModal } from './PlanBModal';
 import { useAntiOubli } from '../hooks/useAntiOubli';
-import { AlertTriangle, Bus, Flag, CheckCircle2, ArrowRight } from 'lucide-react';
+import { AlertOctagon, Bus, Flag, CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface ActiveRunViewProps {
   run: Run;
@@ -59,129 +60,120 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
 
   return (
     <div className="flex flex-col gap-4 pb-20">
-      {/* 1. Timer & Delta en direct */}
+      {/* 1. HUD Chrono & Télémétrie Speedrun */}
       <SplitTimer
         runStartTime={run.startTime}
         currentSegment={currentSegment}
         isOverdue={isOverdue}
       />
 
-      {/* 2. Statut actuel & Mode */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md space-y-3">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            {isInTransfer ? '🔄 Correspondance en cours' : '🚇 À bord de la rame'}
-          </span>
-          {currentSegment && (
-            <LineBadge
-              code={currentSegment.lineCode}
-              name={currentSegment.lineName}
-              color={currentSegment.lineColor}
-              textColor={currentSegment.lineTextColor}
-              size="md"
-              showName
-            />
-          )}
+      {/* 2. Bandeau Lumineux de Rame Dynamique (Stations LED) */}
+      {!isInTransfer && currentStations.length > 0 && currentSegment && (
+        <StationStrip
+          stations={currentStations}
+          currentStationName={currentSegment.fromStation}
+          targetStationName={selectedArrivalStation || undefined}
+          lineColor={currentSegment.lineColor}
+        />
+      )}
+
+      {/* 3. Plaques Émaillées du Poste de Conduite */}
+      <div className="space-y-2">
+        <SubwayPlate
+          stationName={currentSegment?.fromStation || 'Station inconnue'}
+          subTitle={isInTransfer ? 'Pôle de Correspondance Actuel' : `En direct sur la ${currentSegment?.lineName || 'Ligne'}`}
+          activeLineCode={isInTransfer ? undefined : currentSegment?.lineCode}
+          transfers={isInTransfer ? availableTransfers : []}
+        />
+      </div>
+
+      {/* 4. Action En Rame : Sélection et Descente Tactile */}
+      {!isInTransfer && (
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl space-y-3">
+          <StationPicker
+            stations={currentStations}
+            selectedStation={selectedArrivalStation}
+            onSelectStation={setSelectedArrivalStation}
+            label="Prochaine station de descente :"
+          />
+
+          <button
+            type="button"
+            disabled={!selectedArrivalStation}
+            onClick={handleArrival}
+            className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-[0.99] disabled:opacity-25 disabled:pointer-events-none text-white font-black text-sm uppercase tracking-wider shadow-[0_8px_25px_rgba(16,185,129,0.35)] border border-emerald-400/40 flex items-center justify-center gap-2.5 transition-all"
+          >
+            <CheckCircle2 className="w-5 h-5 fill-current" />
+            <span>Valider la Descente</span>
+            {selectedArrivalStation && (
+              <span className="text-xs font-mono font-bold bg-black/30 px-2 py-0.5 rounded-lg border border-white/20">
+                à {selectedArrivalStation}
+              </span>
+            )}
+          </button>
         </div>
+      )}
 
-        <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
-          <div>
-            <span className="text-[10px] text-slate-500 uppercase font-bold block">Départ de :</span>
-            <span className="text-sm font-bold text-white">{currentSegment?.fromStation}</span>
-          </div>
-          {currentSegment?.toStation && (
-            <div className="text-right">
-              <span className="text-[10px] text-slate-500 uppercase font-bold block">Arrivée à :</span>
-              <span className="text-sm font-bold text-emerald-400">{currentSegment.toStation}</span>
-            </div>
-          )}
-        </div>
-
-        {/* Action 1 : En rame */}
-        {!isInTransfer && (
-          <div className="space-y-3 pt-1">
-            <StationPicker
-              stations={currentStations}
-              selectedStation={selectedArrivalStation}
-              onSelectStation={setSelectedArrivalStation}
-              label="Sélectionner la station de descente :"
-            />
-            <button
-              type="button"
-              disabled={!selectedArrivalStation}
-              onClick={handleArrival}
-              className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] disabled:opacity-30 disabled:pointer-events-none text-white font-black text-base shadow-lg shadow-emerald-950/50 flex items-center justify-center gap-2 transition-all"
-            >
-              <CheckCircle2 className="w-5 h-5" />
-              <span>Valider la Descente</span>
-              {selectedArrivalStation && (
-                <span className="text-xs bg-emerald-800/80 px-2 py-0.5 rounded-full font-mono">
-                  à {selectedArrivalStation}
-                </span>
-              )}
-            </button>
-          </div>
-        )}
-
-        {/* Action 2 : En correspondance */}
-        {isInTransfer && (
+      {/* 5. Action En Correspondance : Choix des Lignes Disponibles */}
+      {isInTransfer && (
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl">
           <TransferOptions
             currentStation={currentSegment?.fromStation || ''}
             availableTransfers={availableTransfers}
             onBoardNext={handleBoardNext}
           />
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* 3. Boutons d'action rapide : Aléa, Plan B */}
-      <div className="grid grid-cols-2 gap-2">
+      {/* 6. Boutons Physiques Tactiles : Alerte / Arrêt d'Urgence & Plan B */}
+      <div className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={() => setIsIncidentOpen(true)}
-          className="p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 active:scale-[0.98] border border-rose-500/30 text-rose-300 flex items-center justify-center gap-2 text-xs font-bold transition-all"
+          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#2a1017] to-[#1a080c] hover:from-[#3a1520] hover:to-[#220a10] active:scale-[0.98] border border-rose-500/40 text-rose-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(255,31,72,0.2)] transition-all"
         >
-          <AlertTriangle className="w-4 h-4 text-rose-400" />
-          <span>Bouton Aléa / Incident</span>
+          <AlertOctagon className="w-4 h-4 text-[#ff1f48] shrink-0" />
+          <span>Arrêt / Aléa</span>
         </button>
 
         <button
           type="button"
           onClick={() => setIsPlanBOpen(true)}
-          className="p-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 active:scale-[0.98] border border-blue-500/30 text-blue-300 flex items-center justify-center gap-2 text-xs font-bold transition-all"
+          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#0c1a2e] to-[#07111e] hover:from-[#11233d] hover:to-[#0a1829] active:scale-[0.98] border border-cyan-500/40 text-cyan-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(6,182,212,0.2)] transition-all"
         >
-          <Bus className="w-4 h-4 text-blue-400" />
-          <span>Plan B Bus / Surface</span>
+          <Bus className="w-4 h-4 text-cyan-400 shrink-0" />
+          <span>Plan B Surface</span>
         </button>
       </div>
 
-      {/* Bannière Anti-Oubli si temps dépassé */}
+      {/* Bannière Anti-Oubli si dépassement anormal */}
       {isOverdue && (
         <button
           type="button"
           onClick={() => setIsRetroOpen(true)}
-          className="w-full p-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center justify-between transition-all"
+          className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-orange-950/80 to-amber-950/60 hover:from-orange-900/80 border border-orange-500/50 text-orange-300 text-xs font-bold flex items-center justify-between shadow-[0_0_20px_rgba(255,153,0,0.25)] transition-all"
         >
-          <div className="flex items-center gap-2">
-            <span className="animate-ping w-2 h-2 rounded-full bg-amber-400 inline-block" />
+          <div className="flex items-center gap-2.5 font-mono">
+            <span className="animate-ping w-2.5 h-2.5 rounded-full bg-orange-400 inline-block" />
             <span>Retard de +{overdueMinutes} min : Tu avais oublié de valider ?</span>
           </div>
           <ArrowRight className="w-4 h-4" />
         </button>
       )}
 
-      {/* 4. Bouton Terminer le Run */}
+      {/* 7. Bouton Clôture & Bilan */}
       <div className="pt-2">
         <button
           type="button"
           onClick={onCompleteRun}
-          className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-all"
+          className="w-full py-3.5 rounded-2xl bg-[#121622] hover:bg-[#191f30] active:scale-[0.99] border border-violet-800/40 text-slate-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all font-mono"
         >
-          <Flag className="w-4 h-4 text-emerald-400" />
-          <span>Terminer le Run & Voir les Big Stats</span>
+          <Flag className="w-4 h-4 text-orange-400" />
+          <span>Terminer le Run & Télémétrie Finale</span>
         </button>
       </div>
 
-      {/* Modales */}
+      {/* Modales Tactiles */}
       <IncidentModal
         isOpen={isIncidentOpen}
         onClose={() => setIsIncidentOpen(false)}

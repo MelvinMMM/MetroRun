@@ -31,12 +31,12 @@ export const StationPicker: React.FC<StationPickerProps> = ({
   return (
     <div className="w-full space-y-2">
       {label && (
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400 block">
+        <label className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400 block">
           {label}
         </label>
       )}
 
-      {/* Input de recherche */}
+      {/* Input de recherche façon pupitre */}
       <div className="relative">
         <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
         <input
@@ -44,14 +44,14 @@ export const StationPicker: React.FC<StationPickerProps> = ({
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder={placeholder}
-          className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+          className="w-full bg-[#07090e] border border-violet-900/40 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 font-medium transition-all"
         />
       </div>
 
       {/* Liste des stations défilable */}
-      <div className="max-h-48 overflow-y-auto space-y-1 pr-1 custom-scrollbar">
+      <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
         {filteredStations.length === 0 ? (
-          <p className="text-xs text-slate-500 py-3 text-center">Aucune station trouvée</p>
+          <p className="text-xs text-slate-500 py-3 text-center font-mono">Aucune station trouvée</p>
         ) : (
           filteredStations.map(st => {
             const isSelected = selectedStation?.toLowerCase() === st.name.toLowerCase();
@@ -60,14 +60,14 @@ export const StationPicker: React.FC<StationPickerProps> = ({
                 key={st.id}
                 type="button"
                 onClick={() => onSelectStation(st.name)}
-                className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-sm transition-all border ${
+                className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all border ${
                   isSelected
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-bold'
-                    : 'bg-slate-900/60 hover:bg-slate-800/80 border-slate-800/80 text-slate-300'
+                    ? 'bg-gradient-to-r from-orange-500/20 to-violet-500/20 border-orange-500/60 text-white font-bold shadow-[0_0_10px_rgba(255,153,0,0.25)]'
+                    : 'bg-[#090b13] hover:bg-[#121624] border-slate-800/80 text-slate-300'
                 }`}
               >
                 <div className="flex items-center gap-2 truncate">
-                  <MapPin className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-emerald-400' : 'text-slate-500'}`} />
+                  <MapPin className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-orange-400' : 'text-slate-500'}`} />
                   <span className="truncate">{st.name}</span>
                 </div>
 
@@ -77,7 +77,7 @@ export const StationPicker: React.FC<StationPickerProps> = ({
                       <LineBadge key={tr} code={tr} size="sm" />
                     ))}
                     {st.transfers.length > 3 && (
-                      <span className="text-[10px] text-slate-400 font-mono">+{st.transfers.length - 3}</span>
+                      <span className="text-[9px] text-slate-400 font-mono">+{st.transfers.length - 3}</span>
                     )}
                   </div>
                 )}

@@ -6,7 +6,7 @@ import { StatsCalculator } from '@/application/stats-calculator';
 import { ChronoEngine } from '@/application/chrono-engine';
 import { LineBadge } from './LineBadge';
 import confetti from 'canvas-confetti';
-import { Trophy, Clock, CheckCircle, AlertTriangle, Download, ArrowLeft, Zap, Shuffle } from 'lucide-react';
+import { Trophy, Clock, CheckCircle, AlertTriangle, Download, ArrowLeft, Zap, Shuffle, Ticket } from 'lucide-react';
 
 interface StatsSummaryViewProps {
   run: Run;
@@ -20,15 +20,15 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
   const stats = StatsCalculator.calculate(run);
 
   useEffect(() => {
-    // Déclenchement de confettis festifs
     try {
       confetti({
-        particleCount: 80,
-        spread: 60,
+        particleCount: 100,
+        spread: 70,
         origin: { y: 0.6 },
+        colors: ['#8b5cf6', '#ff7700', '#00ff87', '#ffffff'],
       });
     } catch {
-      // Ignorer si bloqué par l'environnement
+      // Ignorer si bloqué
     }
   }, []);
 
@@ -56,60 +56,68 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
 
   return (
     <div className="flex flex-col gap-4 pb-20">
-      {/* 1. Carte Trophée & Titre */}
-      <div className="bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/30 rounded-2xl p-5 text-center shadow-xl space-y-2">
-        <div className="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/40">
-          <Trophy className="w-6 h-6 text-emerald-400" />
+      {/* 1. Ticket de Métro Collector & Tampon Champion */}
+      <div className="bg-gradient-to-br from-[#120a21] via-[#0f111a] to-[#1a0f07] border-2 border-violet-500/40 rounded-3xl p-5 shadow-[0_15px_35px_rgba(139,92,246,0.25)] relative overflow-hidden text-center space-y-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">
+          <Ticket className="w-3.5 h-3.5" />
+          TICKET DE FINISH COLLECTOR
         </div>
-        <h2 className="text-xl font-black text-white">Challenge Terminé !</h2>
-        <p className="text-xs text-slate-300">
-          Super run dans le réseau francilien. Voici le rapport complet de tes données.
+
+        <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-violet-600 to-orange-500 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,153,0,0.4)]">
+          <Trophy className="w-6 h-6" />
+        </div>
+
+        <h2 className="text-2xl font-black text-white tracking-tight font-sans">
+          Challenge Homologué !
+        </h2>
+        <p className="text-xs text-slate-300 max-w-xs mx-auto">
+          Félicitations pour ton run dans le réseau. Voici le relevé télémétrique officiel de ta performance.
         </p>
       </div>
 
-      {/* 2. Grille des Big Stats */}
+      {/* 2. Grille Télémétrique des Big Stats */}
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-3">
-          <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
-            <Clock className="w-3 h-3 text-emerald-400" /> Durée Totale
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-3.5 shadow-md">
+          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-orange-400" /> Durée Totale
           </span>
-          <span className="text-lg font-black font-mono text-white block mt-1">
+          <span className="text-xl font-black font-mono text-white block mt-1 tracking-tight">
             {ChronoEngine.formatDuration(stats.totalDurationMs, true)}
           </span>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-3">
-          <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
-            <CheckCircle className="w-3 h-3 text-emerald-400" /> Ponctualité
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-3.5 shadow-md">
+          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> Ponctualité
           </span>
-          <span className="text-lg font-black font-mono text-emerald-400 block mt-1">
+          <span className="text-xl font-black font-mono text-emerald-400 block mt-1 tracking-tight">
             {stats.punctualityRatePercent}%
           </span>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-3">
-          <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
-            <Zap className="w-3 h-3 text-blue-400" /> Rames Prises
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-3.5 shadow-md">
+          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5 text-violet-400" /> Lignes Prises
           </span>
-          <span className="text-lg font-black font-mono text-blue-300 block mt-1">
+          <span className="text-xl font-black font-mono text-violet-300 block mt-1 tracking-tight">
             {stats.linesCompletedCount} lignes
           </span>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 rounded-xl p-3">
-          <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
-            <Shuffle className="w-3 h-3 text-purple-400" /> Correspondances
+        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-3.5 shadow-md">
+          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
+            <Shuffle className="w-3.5 h-3.5 text-amber-400" /> Correspondances
           </span>
-          <span className="text-lg font-black font-mono text-purple-300 block mt-1">
+          <span className="text-xl font-black font-mono text-amber-300 block mt-1 tracking-tight">
             {ChronoEngine.formatDuration(stats.totalTransferDurationMs, false)}
           </span>
         </div>
       </div>
 
-      {/* 3. Splits & Segments Déroulés */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-          Détail des Lignes & Segments ({run.segments.length})
+      {/* 3. Télémétrie Détaillée par Segment */}
+      <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 space-y-3 shadow-xl">
+        <h3 className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400">
+          Feuille de Route Détaillée ({run.segments.length} segments)
         </h3>
 
         <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
@@ -122,9 +130,9 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
             return (
               <div
                 key={seg.id}
-                className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 flex items-center justify-between text-xs"
+                className="p-3 rounded-xl bg-[#07090f] border border-slate-800/80 flex items-center justify-between text-xs transition-all hover:border-violet-500/30"
               >
-                <div className="flex items-center gap-2 truncate">
+                <div className="flex items-center gap-2.5 truncate">
                   <LineBadge
                     code={seg.lineCode}
                     color={seg.lineColor}
@@ -133,10 +141,10 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
                   />
                   <div className="truncate">
                     <span className="font-bold text-white truncate block">
-                      {isTransfer ? 'Correspondance' : `${seg.fromStation} → ${seg.toStation || '...'}`}
+                      {isTransfer ? 'Correspondance à pied' : `${seg.fromStation} → ${seg.toStation || '...'}`}
                     </span>
                     {seg.incident && (
-                      <span className="text-[10px] text-rose-400 font-semibold flex items-center gap-1">
+                      <span className="text-[10px] text-rose-400 font-semibold flex items-center gap-1 mt-0.5">
                         <AlertTriangle className="w-3 h-3" /> {seg.incident.categoryLabel}
                       </span>
                     )}
@@ -147,7 +155,7 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
                   <div className="font-bold text-slate-200">
                     {ChronoEngine.formatDuration(realDur, false)}
                   </div>
-                  <div className={`text-[10px] font-semibold ${delta.isPositive ? 'text-rose-400' : 'text-emerald-400'}`}>
+                  <div className={`text-[10px] font-bold ${delta.isPositive ? 'text-rose-400' : 'text-emerald-400'}`}>
                     {delta.text}
                   </div>
                 </div>
@@ -157,32 +165,32 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
         </div>
       </div>
 
-      {/* 4. Boutons Export Big Stats & Nouveau Run */}
-      <div className="space-y-2">
-        <div className="grid grid-cols-2 gap-2">
+      {/* 4. Boutons Export Data & Nouveau Run */}
+      <div className="space-y-2.5">
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={handleExportCsv}
-            className="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5 transition-all"
+            className="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 border border-emerald-500/30 text-xs font-mono font-bold text-emerald-300 flex items-center justify-center gap-2 shadow-sm transition-all"
           >
             <Download className="w-4 h-4 text-emerald-400" />
-            <span>Exporter CSV</span>
+            <span>EXPORTER CSV</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportJson}
-            className="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 border border-slate-700 text-xs font-bold text-slate-200 flex items-center justify-center gap-1.5 transition-all"
+            className="py-3 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-98 border border-violet-500/30 text-xs font-mono font-bold text-violet-300 flex items-center justify-center gap-2 shadow-sm transition-all"
           >
-            <Download className="w-4 h-4 text-blue-400" />
-            <span>Exporter JSON</span>
+            <Download className="w-4 h-4 text-violet-400" />
+            <span>EXPORTER JSON</span>
           </button>
         </div>
 
         <button
           type="button"
           onClick={onNewRun}
-          className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white font-black text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50 transition-all"
+          className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-orange-500 hover:opacity-95 active:scale-98 text-white font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(139,92,246,0.3)] transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Lancer un Nouveau Speedrun</span>
