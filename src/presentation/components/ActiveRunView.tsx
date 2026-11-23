@@ -11,6 +11,7 @@ import { TransferOptions } from './TransferOptions';
 import { IncidentModal } from './IncidentModal';
 import { RetroFixModal } from './RetroFixModal';
 import { PlanBModal } from './PlanBModal';
+import { PillButton } from './PillButton';
 import { useAntiOubli } from '../hooks/useAntiOubli';
 import { AlertOctagon, Bus, Flag, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -59,7 +60,7 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-20">
+    <div className="flex flex-col gap-4 pb-28 pt-2">
       {/* 1. HUD Chrono & Télémétrie Speedrun */}
       <SplitTimer
         runStartTime={run.startTime}
@@ -87,9 +88,9 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         />
       </div>
 
-      {/* 4. Action En Rame : Sélection et Descente Tactile */}
+      {/* 4. Action En Rame : Sélection et Descente Tactile (Figma Pill) */}
       {!isInTransfer && (
-        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl space-y-3">
+        <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-xl space-y-3">
           <StationPicker
             stations={currentStations}
             selectedStation={selectedArrivalStation}
@@ -97,26 +98,20 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
             label="Prochaine station de descente :"
           />
 
-          <button
-            type="button"
+          <PillButton
+            label="Valider la Descente"
+            badge={selectedArrivalStation ? `à ${selectedArrivalStation}` : undefined}
             disabled={!selectedArrivalStation}
+            icon={<CheckCircle2 className="w-5 h-5 fill-current" />}
             onClick={handleArrival}
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-[0.99] disabled:opacity-25 disabled:pointer-events-none text-white font-black text-sm uppercase tracking-wider shadow-[0_8px_25px_rgba(16,185,129,0.35)] border border-emerald-400/40 flex items-center justify-center gap-2.5 transition-all"
-          >
-            <CheckCircle2 className="w-5 h-5 fill-current" />
-            <span>Valider la Descente</span>
-            {selectedArrivalStation && (
-              <span className="text-xs font-mono font-bold bg-black/30 px-2 py-0.5 rounded-lg border border-white/20">
-                à {selectedArrivalStation}
-              </span>
-            )}
-          </button>
+            className="mt-1"
+          />
         </div>
       )}
 
       {/* 5. Action En Correspondance : Choix des Lignes Disponibles */}
       {isInTransfer && (
-        <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl">
+        <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-xl">
           <TransferOptions
             currentStation={currentSegment?.fromStation || ''}
             availableTransfers={availableTransfers}
@@ -125,12 +120,12 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         </div>
       )}
 
-      {/* 6. Boutons Physiques Tactiles : Alerte / Arrêt d'Urgence & Plan B */}
+      {/* 6. Boutons Physiques Tactiles : Alerte & Plan B */}
       <div className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={() => setIsIncidentOpen(true)}
-          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#2a1017] to-[#1a080c] hover:from-[#3a1520] hover:to-[#220a10] active:scale-[0.98] border border-rose-500/40 text-rose-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(255,31,72,0.2)] transition-all"
+          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#2a1017] to-[#1a080c] hover:from-[#3a1520] active:scale-[0.98] border border-rose-500/40 text-rose-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(255,31,72,0.2)] transition-all"
         >
           <AlertOctagon className="w-4 h-4 text-[#ff1f48] shrink-0" />
           <span>Arrêt / Aléa</span>
@@ -139,7 +134,7 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         <button
           type="button"
           onClick={() => setIsPlanBOpen(true)}
-          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#0c1a2e] to-[#07111e] hover:from-[#11233d] hover:to-[#0a1829] active:scale-[0.98] border border-cyan-500/40 text-cyan-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(6,182,212,0.2)] transition-all"
+          className="p-3.5 rounded-2xl bg-gradient-to-b from-[#0c1a2e] to-[#07111e] hover:from-[#11233d] active:scale-[0.98] border border-cyan-500/40 text-cyan-300 flex items-center justify-center gap-2 text-xs font-bold font-mono shadow-[0_4px_15px_rgba(6,182,212,0.2)] transition-all"
         >
           <Bus className="w-4 h-4 text-cyan-400 shrink-0" />
           <span>Plan B Surface</span>
@@ -166,7 +161,7 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         <button
           type="button"
           onClick={onCompleteRun}
-          className="w-full py-3.5 rounded-2xl bg-[#121622] hover:bg-[#191f30] active:scale-[0.99] border border-violet-800/40 text-slate-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all font-mono"
+          className="w-full py-3.5 rounded-2xl bg-[#121622] hover:bg-[#191f30] active:scale-[0.99] border border-white/10 text-slate-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all font-mono"
         >
           <Flag className="w-4 h-4 text-orange-400" />
           <span>Terminer le Run & Télémétrie Finale</span>

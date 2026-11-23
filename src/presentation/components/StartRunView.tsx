@@ -2,9 +2,10 @@
 
 import React, { useState } from 'react';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
-import { LineBadge } from './LineBadge';
+import { StoryLineCarousel } from './StoryLineCarousel';
 import { StationPicker } from './StationPicker';
 import { SubwayPlate } from './SubwayPlate';
+import { PillButton } from './PillButton';
 import { Play, Flame, ShieldCheck, Zap } from 'lucide-react';
 
 interface StartRunViewProps {
@@ -33,97 +34,74 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-20">
-      {/* 1. Hero Banner Poste d'Aiguillage */}
-      <div className="bg-gradient-to-br from-[#120f26] via-[#0e111d] to-[#1a1208] border border-violet-700/40 rounded-3xl p-6 shadow-2xl text-center space-y-3 relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-28 h-28 bg-violet-600/20 rounded-full blur-2xl" />
-        <div className="absolute -bottom-8 -left-8 w-28 h-28 bg-orange-600/20 rounded-full blur-2xl" />
-
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-xs font-mono font-bold tracking-wider">
-          <Flame className="w-3.5 h-3.5" />
-          DÉFI GRAND CHELEM IDF
-        </div>
-
-        <h2 className="text-2xl font-black text-white tracking-tight font-sans">
-          Prêt pour le Speedrun ?
-        </h2>
-        <p className="text-xs text-slate-300 max-w-xs mx-auto leading-relaxed">
-          Traverse le réseau francilien à pleine vitesse. Valide chaque station, esquive les aléas et bats les temps officiels !
-        </p>
-      </div>
-
-      {/* 2. Écran Émaillé de la Station Choisie */}
-      <SubwayPlate
-        stationName={selectedStationName || 'Sélectionner la station'}
-        subTitle={`Gare de Départ • ${currentLine?.name || ''}`}
-        activeLineCode={selectedLineCode}
-        isDestination={false}
-      />
-
-      {/* 3. Sélecteur des Lignes RATP */}
-      <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl space-y-3">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 block">
-          1. Choisir la ligne de départ :
-        </span>
-
-        <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-          {lines.map(l => {
-            const isSelected = selectedLineCode === l.code;
-            return (
-              <button
-                key={l.code}
-                type="button"
-                onClick={() => handleSelectLine(l.code)}
-                className={`p-2 rounded-xl flex items-center justify-center transition-all border ${
-                  isSelected
-                    ? 'ring-2 ring-orange-500 bg-slate-800 border-orange-500/60 scale-105 shadow-[0_0_12px_rgba(255,153,0,0.4)]'
-                    : 'bg-slate-900/80 border-slate-800 hover:bg-slate-800'
-                }`}
-              >
-                <LineBadge code={l.code} color={l.color} textColor={l.textColor} size="md" />
-              </button>
-            );
-          })}
+    <div className="flex flex-col gap-4 pb-28 pt-2">
+      {/* 1. Page Title & Subtitle façon iOS Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-[10px] font-mono font-bold uppercase mb-1">
+            <Flame className="w-3 h-3" />
+            GRAND CHELEM IDF
+          </div>
+          <h2 className="text-2xl font-black text-white tracking-tight font-sans">
+            Nouveau Speedrun
+          </h2>
+          <p className="text-xs text-slate-400">
+            Choisis ta première rame et lance le chronomètre.
+          </p>
         </div>
       </div>
 
-      {/* 4. Sélecteur de la Station de Départ */}
-      <div className="bg-[#0b0e17] border border-violet-900/40 rounded-2xl p-4 shadow-xl space-y-3">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 block">
-          2. Quai de départ ({currentLine?.name}) :
+      {/* 2. Carrousel Story Chips des Lignes (Référence Figma exacte) */}
+      <div className="space-y-1">
+        <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 block px-1">
+          Ligne de départ
         </span>
+        <StoryLineCarousel
+          lines={lines}
+          selectedLineCode={selectedLineCode}
+          onSelectLine={handleSelectLine}
+        />
+      </div>
+
+      {/* 3. Grande Carte Hero (Rounded-3xl) */}
+      <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-2xl space-y-3.5 relative overflow-hidden">
+        <div className="absolute -top-10 -right-10 w-28 h-28 bg-violet-600/15 rounded-full blur-2xl pointer-events-none" />
+
+        <SubwayPlate
+          stationName={selectedStationName || 'Sélectionner la station'}
+          subTitle={`Quai de départ • ${currentLine?.name || ''}`}
+          activeLineCode={selectedLineCode}
+          isDestination={false}
+        />
 
         <StationPicker
           stations={currentStations}
           selectedStation={selectedStationName}
           onSelectStation={setSelectedStationName}
-          label=""
-          placeholder="Rechercher la station de départ..."
+          label="Changer de station de départ :"
+          placeholder="Rechercher une gare..."
+        />
+
+        <div className="grid grid-cols-2 gap-2 pt-1 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-1.5 bg-[#090b13] p-2.5 rounded-2xl border border-white/5">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span className="truncate">100% Hors-Ligne</span>
+          </div>
+          <div className="flex items-center gap-1.5 bg-[#090b13] p-2.5 rounded-2xl border border-white/5">
+            <Zap className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+            <span className="truncate">Vibreur Anti-Oubli</span>
+          </div>
+        </div>
+
+        {/* 4. Bouton Pill Signature (Référence Figma bouton rose/violet arrondi) */}
+        <PillButton
+          label="Enclencher le Speedrun"
+          icon={<Play className="w-4 h-4 fill-current" />}
+          disabled={!selectedStationName}
+          onClick={handleStart}
+          className="mt-2"
         />
       </div>
-
-      {/* 5. Garanties PWA & Anti-Oubli */}
-      <div className="bg-[#0b0e17]/80 border border-violet-900/30 rounded-xl p-3 flex items-center justify-around text-center text-[10px] font-mono text-slate-400">
-        <div className="flex items-center gap-1.5">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>100% HORS-LIGNE</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Zap className="w-3.5 h-3.5 text-orange-400" />
-          <span>ANTI-OUBLI VIBREUR</span>
-        </div>
-      </div>
-
-      {/* 6. Grand Levier de Lancement */}
-      <button
-        type="button"
-        disabled={!selectedStationName}
-        onClick={handleStart}
-        className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-orange-500 hover:opacity-95 active:scale-[0.99] disabled:opacity-40 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(139,92,246,0.35)] border border-violet-400/40 transition-all font-mono"
-      >
-        <Play className="w-5 h-5 fill-current" />
-        <span>Enclencher le Speedrun</span>
-      </button>
     </div>
   );
 };

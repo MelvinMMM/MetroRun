@@ -1,97 +1,70 @@
-# 🚇 Direction Artistique & Stratégie UI/UX — Claire (Lead UI/UX)
+# 📱 Direction Artistique & Système UI Mobile Figma — Claire (Lead UI/UX)
 
-**Projet :** MetroRun IDF (Paris Transit Speedrun Tracker)  
+**Projet :** MetroRun IDF  
 **Auteure :** Claire (Lead UI/UX)  
-**Coordination :** Le Docteur  
-**Intégration & Code :** Gill  
-**Positionnement :** *Cyber-Transit & Mythologie Urbaine Parisienne (Arcade Speedrun)*
+**Référence Visuelle :** Mockup Figma Mobile UI (envoyé par Melvin)  
+**Style & Inspiration :** *iOS Human Interface Guidelines / Dribbble High-End Mobile App*
 
 ---
 
-## 1. La Vision Émotionnelle de Claire
+## 1. Décodage de la Référence Figma Fournie par Melvin
 
-> *"Le métro parisien n'est pas une simple grille de transport : c'est un labyrinthe vivant, une légende urbaine centenaire avec ses carreaux de faïence blancs biseautés, ses cartouches bleu émaillé, ses bandeaux lumineux au-dessus des portes de rames et l'adrénaline des correspondances courues à pleine vitesse dans les couloirs de Châtelet.*  
->
-> *Le design actuel ressemblait à un bête dashboard d'administration SaaS. C'est inacceptable pour un jeu et un défi aussi fun !*  
->
-> *Pour MetroRun, nous devons fusionner deux mondes iconiques :*  
-> 1. **L'héritage graphique authentique de la RATP** *(plaques de quai émaillées, néons de tunnels, pastilles officielles, carreaux biseautés subtils).*  
-> 2. **L'adrénaline pure du Speedrun e-sportif** *(écrans HUD type LiveSplit, compteurs LED à bascule, jauges de delta fluo néon, bips sonores et sensations haptiques de boutons physiques).*  
->
-> *Dès que Melvin ouvre l'application, il doit avoir l'impression de tenir dans la main le boîtier de commande secret d'un conducteur de métro lancé dans un contre-la-montre mondial."*
+L'image fournie par Melvin montre des écrans de smartphones haut de gamme avec une ergonomie mobile native ultra-moderne :
 
----
-
-## 2. La Palette Chromatique de Claire (Tokens RATP & Cyber-Neon)
-
-| Rôle | Nom du Token | Valeur HEX | Description & Intention |
-| :--- | :--- | :--- | :--- |
-| **Fond Tunnels** | `Subway Abyss` | `#08090C` | Noir profond minéral rappelant la pénombre des tunnels parisiens. |
-| **Surface Cartes** | `Obsidian Vault` | `#111319` | Gris acier sombre brossé avec subtil effet carrelage en filigrane. |
-| **Bordures & Rails** | `Steel Rail` | `rgba(255, 255, 255, 0.09)` | Filets fins délimitant les blocs comme des rails d'acier. |
-| **Bleu Émaillé RATP** | `RATP Royal Blue` | `#002B7F` | Le bleu mythique des plaques émaillées de stations parisiennes. |
-| **Delta Record (Avance)**| `Neon Sprinter Green`| `#00FF87` | Vert néon électrisant quand Melvin est en avance sur le temps théorique. |
-| **Delta Alerte (Retard)** | `Signal Flare Red` | `#FF1F48` | Rouge néon vif pour signaler les ralentissements et boutons d'urgence. |
-| **Attente & Régulation**| `SIEL Amber LED` | `#FF9900` | Orange ambré chaleureux inspiré des panneaux d'affichage SIEL sur les quais. |
-| **Texte Quai** | `Porcelain White` | `#F8FAFC` | Blanc cassé pur pour un contraste de lecture instantané à une main. |
-
----
-
-## 3. Système Typographique (L'Alliance Parisine & Télémétrie)
-
-1. **Typographie d'Affichage & Chrono (Compteur HUD) :**  
-   - `Chakra Petch` ou `JetBrains Mono` en graisses Ultra-Bold / Black.  
-   - *Rendu :* Chiffres tabulaires (`tabular-nums`) parfaitement alignés, inspirés des compteurs kilométriques et des afficheurs de cabine de conduite.
-2. **Typographie des Stations & Identité :**  
-   - `Inter` / `Syne` / `Cabinet Grotesk` en majuscules sculptées avec léger letter-spacing (`tracking-wide`).  
-   - *Rendu :* Rend hommage à la typographie *Parisine* officielle de la RATP tout en garantissant une lisibilité chirurgicale même en marchant ou en courant.
+```
+┌──────────────────────────────────────────────────┐
+│  9:41                        📶 📡 🔋 (iOS Bar)  │
+│  Page title (Grand titre gras 24-28px)           │
+│  Subtitle (Gris subtil 13px)               🔍 ⋯  │
+├──────────────────────────────────────────────────┤
+│  [ (1) ]   [ (2) ]   [ (4) ]   [ (14) ]  [ (A) ] │
+│  Ligne 1   Ligne 2   Ligne 4   Ligne 14  RER A   │
+│  (Story Carousel : Puces circulaires défilantes) │
+├──────────────────────────────────────────────────┤
+│  ┌────────────────────────────────────────────┐  │
+│  │  GRANDE CARTE HERO (Rounded-3xl)           │  │
+│  │  Chrono XXL, Station Actuelle & Télémétrie │  │
+│  │                                            │  │
+│  │  [  BOUTON PILL VIOLET / ORANGE (Pill)  ]  │  │
+│  └────────────────────────────────────────────┘  │
+├──────────────────────────────────────────────────┤
+│  SECTION HEADER                      View all >  │
+│  ┌───────────────────┐    ┌───────────────────┐  │
+│  │ Carte Split 1     │    │ Carte Split 2     │  │
+│  └───────────────────┘    └───────────────────┘  │
+├──────────────────────────────────────────────────┤
+│  [⚡ Course]   [🚇 Lignes]   [📊 Stats]  [🎨 Thème] │
+│  (Bottom Navigation Tab Bar iOS Flottante)       │
+└──────────────────────────────────────────────────┘
+```
 
 ---
 
-## 4. Composants Signatures Créés par Claire
+## 2. Les 6 Piliers du Nouveau Design
 
-### A. Le Frise Lumineuse de Rame (Dynamic Station Strip)
-Au lieu d'une bête liste textuelle déroulante :
-- Affichage horizontal inspiré du **bandeau dynamique au-dessus des portes des rames MP05 / MP14**.
-- Une ligne continue avec des pastilles de stations :
-  - 🟢 **Pastilles vertes allumées :** Stations déjà dépassées.
-  - 🟡 **Pastille pulsante ambrée :** Station actuelle ou prochaine correspondance.
-  - ⚪ **Pastilles éteintes :** Reste du parcours.
-
-### B. Le Panneau Chrono "HUD Conducteur"
-- Un cadran stylisé avec double affichage :
-  - **Temps Total** en chiffres d'acier brossé.
-  - **Delta Temps Réel** dans un cartouche lumineux qui brille en vert néon ou rouge braise selon la cadence.
-- Animation fluide et sensation de cockpit tactile.
-
-### C. Le Bouton "Coup de Poing" (Incident & Descente 1-Tap)
-- Les boutons d'action principale ne sont pas de simples rectangles plats :
-  - Gros boutons tactiles 3D avec bordures en relief et retour vibrant.
-  - Le **Bouton Rouge "Arrêt / Aléa"** a la texture et l'allure d'un vrai bouton d'alarme de wagon.
-
-### D. Le Badge Émaillé Parisien
-- Pour chaque station et chaque correspondance, affichage sous forme de véritable cartouche de métro parisien avec cadre blanc biseauté et fond bleu nuit émaillé.
+1. **Barre d'État Native iOS (`Status Bar`) :**
+   - Heure `9:41`, icônes Wi-Fi, 5G et batterie, encoche Dynamic Island élégante.
+2. **En-tête Typographique & Recherche :**
+   - Titre imposant ("MetroRun", "Speedrun IDF"), sous-titre clair, loupe de recherche et filtres rapides.
+3. **Le Carrousel "Story Chips" (Lignes de transport) :**
+   - Ligne 1, 2, 3... sous forme d'avatars circulaires à défilement horizontal fluide avec contour coloré officiel RATP.
+4. **Les Cartes Arrondies Squircle (`rounded-3xl` / `rounded-2xl`) :**
+   - Finitions épurées, fonds sombres profonds (`#0D0F17`) ou ivoire clair (`#F8F9FA`), bordures ultra-fines (`border-white/10` ou `border-black/5`).
+5. **Le Bouton Pilule Flottant (Pill Button) :**
+   - Grand bouton arrondi (`rounded-full`) avec dégradé vibrant **Violet Néon (`#8B5CF6`) vers Orange Fluo (`#FF7700`)**, identique à la pastille d'action de la maquette Figma.
+6. **La Barre de Navigation Inférieure Flottante (Bottom Tab Bar) :**
+   - Fixée en bas de l'écran avec effet de verre dépoli (`backdrop-blur-2xl`), pastille active animée, et 4 onglets :
+     - ⚡ **Speedrun (Cockpit)**
+     - 🚇 **Lignes (Catalogue des 21 lignes Métro & RER)**
+     - 📊 **Statistiques (Rapports, Télémétrie & Exports)**
+     - 🎨 **Thèmes (Sombre, Clair, Violet/Orange)**
 
 ---
 
-## 5. Parcours & Écrans Re-scénarisés
+## 3. Système Multi-Thèmes Intégré
 
-1. **Écran d'Accueil : "Choix de la Mission & Poste d'Aiguillage"**
-   - Grille tactile des lignes avec leurs puces colorées lumineuses.
-   - Sélection intuitive de la station de départ avec suggestions des grands terminus.
-   - Bouton de lancement stylisé comme un levier d'accélération de train.
-2. **Écran de Course : "Le Cockpit en Action"**
-   - Bandeau LED dynamique de la ligne.
-   - Chronomètre de haute précision.
-   - 2 gros boutons d'action à portée de pouce : "Valider la station" & "Bouton d'urgence / Aléa".
-3. **Écran de Débrief : "Le Bilan de l'Aiguilleur"**
-   - Ticket de métro collector digital personnalisé avec le chrono final, les lignes parcourues et le tampon "CHAMPION IDF".
-   - Export visuel prêt pour story et tableau de bord de télémétrie complète.
-
----
-
-## 6. Prochaine Étape
-
-- [ ] **Validation de la DA par Melvin.**
-- [ ] **Feu vert du Docteur pour transmission à Gill.**
-- [ ] **Implémentation frontend par Gill (composants HUD, bandeau lumineux, styles CSS & animations).**
+| Thème | Fond Principal | Cartes | Accents Primaires | Rendu Visuel |
+| :--- | :--- | :--- | :--- | :--- |
+| **Dark Obsidian** (Défaut) | `#000000` / `#0A0C14` | `#121522` | Violet `#8B5CF6` & Orange `#FF7700` | Épuré, contraste OLED infini, style Apple Dark |
+| **Light Studio** | `#F8F9FD` | `#FFFFFF` | Violet `#7C3AED` & Orange `#EA580C` | Lumineux, propre, éditorial façon magazine moderne |
+| **Cyber Violet/Orange** | `#0D071E` | `#170D30` | Néon Violet `#A855F7` & Sunset `#FB923C` | Vibrant, punchy, esprit e-sport & nocturne |

@@ -5,6 +5,7 @@ import { Run } from '@/domain/types';
 import { StatsCalculator } from '@/application/stats-calculator';
 import { ChronoEngine } from '@/application/chrono-engine';
 import { LineBadge } from './LineBadge';
+import { PillButton } from './PillButton';
 import confetti from 'canvas-confetti';
 import { Trophy, Clock, CheckCircle, AlertTriangle, Download, ArrowLeft, Zap, Shuffle, Ticket } from 'lucide-react';
 
@@ -187,14 +188,11 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
           </button>
         </div>
 
-        <button
-          type="button"
+        <PillButton
+          label="Lancer un Nouveau Speedrun"
+          icon={<ArrowLeft className="w-4 h-4" />}
           onClick={onNewRun}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-orange-500 hover:opacity-95 active:scale-98 text-white font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(139,92,246,0.3)] transition-all"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Lancer un Nouveau Speedrun</span>
-        </button>
+        />
       </div>
     </div>
   );
