@@ -1,0 +1,5996 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-11-23",
+  "lines": {
+    "1": {
+      "id": "1",
+      "code": "1",
+      "name": "Ligne 1",
+      "mode": "metro",
+      "color": "#FFCD00",
+      "textColor": "#000000",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "1_la_défense",
+          "name": "La Défense",
+          "line": "1",
+          "lat": 48.89218707644984,
+          "lon": 2.2370180563950086,
+          "transfers": [
+            "A",
+            "E"
+          ]
+        },
+        {
+          "id": "1_esplanade_de_la_défense",
+          "name": "Esplanade de la Défense",
+          "line": "1",
+          "lat": 48.88813847761246,
+          "lon": 2.2497927690100665,
+          "transfers": []
+        },
+        {
+          "id": "1_pont_de_neuilly",
+          "name": "Pont de Neuilly",
+          "line": "1",
+          "lat": 48.88470820133131,
+          "lon": 2.260515079252103,
+          "transfers": []
+        },
+        {
+          "id": "1_les_sablons",
+          "name": "Les Sablons",
+          "line": "1",
+          "lat": 48.881016497491416,
+          "lon": 2.272238940611053,
+          "transfers": []
+        },
+        {
+          "id": "1_porte_maillot",
+          "name": "Porte Maillot",
+          "line": "1",
+          "lat": 48.8775512518046,
+          "lon": 2.2831622422305298,
+          "transfers": [
+            "E"
+          ]
+        },
+        {
+          "id": "1_argentine",
+          "name": "Argentine",
+          "line": "1",
+          "lat": 48.87533813376356,
+          "lon": 2.290128451075775,
+          "transfers": []
+        },
+        {
+          "id": "1_charles_de_gaulle_étoile",
+          "name": "Charles De Gaulle-Étoile",
+          "line": "1",
+          "lat": 48.87514981972791,
+          "lon": 2.295904904713171,
+          "transfers": [
+            "2",
+            "6",
+            "A"
+          ]
+        },
+        {
+          "id": "1_george_v",
+          "name": "George V",
+          "line": "1",
+          "lat": 48.87202381040003,
+          "lon": 2.3005604512367173,
+          "transfers": []
+        },
+        {
+          "id": "1_franklin_d._roosevelt",
+          "name": "Franklin D. Roosevelt",
+          "line": "1",
+          "lat": 48.86943888165944,
+          "lon": 2.308607493526353,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "1_champs_élysées_–_clemenceau",
+          "name": "Champs-Élysées – Clemenceau",
+          "line": "1",
+          "lat": 48.8679053448974,
+          "lon": 2.313545549947042,
+          "transfers": [
+            "13"
+          ]
+        },
+        {
+          "id": "1_concorde",
+          "name": "Concorde",
+          "line": "1",
+          "lat": 48.866285804584145,
+          "lon": 2.3229434122438426,
+          "transfers": [
+            "12",
+            "8"
+          ]
+        },
+        {
+          "id": "1_tuileries",
+          "name": "Tuileries",
+          "line": "1",
+          "lat": 48.86434377873425,
+          "lon": 2.3301298771132637,
+          "transfers": []
+        },
+        {
+          "id": "1_palais_royal___musée_du_louvre",
+          "name": "Palais Royal - Musée du Louvre",
+          "line": "1",
+          "lat": 48.86234803084056,
+          "lon": 2.336496460942575,
+          "transfers": [
+            "7"
+          ]
+        },
+        {
+          "id": "1_louvre_rivoli",
+          "name": "Louvre-Rivoli",
+          "line": "1",
+          "lat": 48.86080629127241,
+          "lon": 2.3411085916341645,
+          "transfers": []
+        },
+        {
+          "id": "1_châtelet",
+          "name": "Châtelet",
+          "line": "1",
+          "lat": 48.85928732517127,
+          "lon": 2.3458030561896246,
+          "transfers": [
+            "11",
+            "14",
+            "4",
+            "7"
+          ]
+        },
+        {
+          "id": "1_hôtel_de_ville",
+          "name": "Hôtel de Ville",
+          "line": "1",
+          "lat": 48.85747798252969,
+          "lon": 2.3515775629953986,
+          "transfers": [
+            "11"
+          ]
+        },
+        {
+          "id": "1_saint_paul",
+          "name": "Saint-Paul",
+          "line": "1",
+          "lat": 48.85523625280265,
+          "lon": 2.360956490023825,
+          "transfers": []
+        },
+        {
+          "id": "1_bastille",
+          "name": "Bastille",
+          "line": "1",
+          "lat": 48.8520090305209,
+          "lon": 2.368674584391989,
+          "transfers": [
+            "5",
+            "8"
+          ]
+        },
+        {
+          "id": "1_gare_de_lyon",
+          "name": "Gare de Lyon",
+          "line": "1",
+          "lat": 48.845868978686454,
+          "lon": 2.373774422563831,
+          "transfers": [
+            "14",
+            "A",
+            "D"
+          ]
+        },
+        {
+          "id": "1_reuilly_diderot",
+          "name": "Reuilly-Diderot",
+          "line": "1",
+          "lat": 48.847179910069855,
+          "lon": 2.385243715115272,
+          "transfers": [
+            "8"
+          ]
+        },
+        {
+          "id": "1_nation",
+          "name": "Nation",
+          "line": "1",
+          "lat": 48.8475793674774,
+          "lon": 2.3955545121707855,
+          "transfers": [
+            "2",
+            "6",
+            "9",
+            "A"
+          ]
+        },
+        {
+          "id": "1_porte_de_vincennes",
+          "name": "Porte de Vincennes",
+          "line": "1",
+          "lat": 48.8473355846152,
+          "lon": 2.4080894072364973,
+          "transfers": []
+        },
+        {
+          "id": "1_saint_mandé",
+          "name": "Saint-Mandé",
+          "line": "1",
+          "lat": 48.84642307728737,
+          "lon": 2.418759786698668,
+          "transfers": []
+        },
+        {
+          "id": "1_bérault",
+          "name": "Bérault",
+          "line": "1",
+          "lat": 48.845470707583836,
+          "lon": 2.4292051663480985,
+          "transfers": []
+        },
+        {
+          "id": "1_château_de_vincennes",
+          "name": "Château de Vincennes",
+          "line": "1",
+          "lat": 48.844456394569455,
+          "lon": 2.4404399780574457,
+          "transfers": []
+        }
+      ]
+    },
+    "2": {
+      "id": "2",
+      "code": "2",
+      "name": "Ligne 2",
+      "mode": "metro",
+      "color": "#0055C8",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 90,
+      "stations": [
+        {
+          "id": "2_porte_dauphine",
+          "name": "Porte Dauphine",
+          "line": "2",
+          "lat": 48.871466578136186,
+          "lon": 2.2770830184159236,
+          "transfers": []
+        },
+        {
+          "id": "2_victor_hugo",
+          "name": "Victor Hugo",
+          "line": "2",
+          "lat": 48.86979855646103,
+          "lon": 2.285335094686165,
+          "transfers": []
+        },
+        {
+          "id": "2_charles_de_gaulle_étoile",
+          "name": "Charles De Gaulle-Étoile",
+          "line": "2",
+          "lat": 48.87481054112322,
+          "lon": 2.2958012223520683,
+          "transfers": [
+            "1",
+            "6",
+            "A"
+          ]
+        },
+        {
+          "id": "2_ternes",
+          "name": "Ternes",
+          "line": "2",
+          "lat": 48.8779727014199,
+          "lon": 2.29831037376193,
+          "transfers": []
+        },
+        {
+          "id": "2_courcelles",
+          "name": "Courcelles",
+          "line": "2",
+          "lat": 48.87932978868259,
+          "lon": 2.304070391218756,
+          "transfers": []
+        },
+        {
+          "id": "2_monceau",
+          "name": "Monceau",
+          "line": "2",
+          "lat": 48.88032518647405,
+          "lon": 2.308773835955807,
+          "transfers": []
+        },
+        {
+          "id": "2_villiers",
+          "name": "Villiers",
+          "line": "2",
+          "lat": 48.8810944271663,
+          "lon": 2.314721004746296,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "2_rome",
+          "name": "Rome",
+          "line": "2",
+          "lat": 48.88233342370729,
+          "lon": 2.3218017310631653,
+          "transfers": []
+        },
+        {
+          "id": "2_place_de_clichy",
+          "name": "Place de Clichy",
+          "line": "2",
+          "lat": 48.88399982489646,
+          "lon": 2.328530139890477,
+          "transfers": [
+            "13"
+          ]
+        },
+        {
+          "id": "2_blanche",
+          "name": "Blanche",
+          "line": "2",
+          "lat": 48.883556290169,
+          "lon": 2.333379672422155,
+          "transfers": []
+        },
+        {
+          "id": "2_pigalle",
+          "name": "Pigalle",
+          "line": "2",
+          "lat": 48.882225433928866,
+          "lon": 2.3382334685046136,
+          "transfers": [
+            "12"
+          ]
+        },
+        {
+          "id": "2_anvers",
+          "name": "Anvers",
+          "line": "2",
+          "lat": 48.88297276782761,
+          "lon": 2.344667073748296,
+          "transfers": []
+        },
+        {
+          "id": "2_barbès_rochechouart",
+          "name": "Barbès-Rochechouart",
+          "line": "2",
+          "lat": 48.883803942401464,
+          "lon": 2.3506129993254197,
+          "transfers": [
+            "4"
+          ]
+        },
+        {
+          "id": "2_la_chapelle",
+          "name": "La Chapelle",
+          "line": "2",
+          "lat": 48.88439967706563,
+          "lon": 2.360399500808728,
+          "transfers": []
+        },
+        {
+          "id": "2_stalingrad",
+          "name": "Stalingrad",
+          "line": "2",
+          "lat": 48.88428415025683,
+          "lon": 2.36582154628239,
+          "transfers": [
+            "5",
+            "7"
+          ]
+        },
+        {
+          "id": "2_jaurès",
+          "name": "Jaurès",
+          "line": "2",
+          "lat": 48.881624028991055,
+          "lon": 2.370259056755692,
+          "transfers": [
+            "5",
+            "7bis"
+          ]
+        },
+        {
+          "id": "2_colonel_fabien",
+          "name": "Colonel Fabien",
+          "line": "2",
+          "lat": 48.8776101874182,
+          "lon": 2.370811395312741,
+          "transfers": []
+        },
+        {
+          "id": "2_belleville",
+          "name": "Belleville",
+          "line": "2",
+          "lat": 48.872283108928336,
+          "lon": 2.376730721701836,
+          "transfers": [
+            "11"
+          ]
+        },
+        {
+          "id": "2_couronnes",
+          "name": "Couronnes",
+          "line": "2",
+          "lat": 48.86909116202596,
+          "lon": 2.380542586000034,
+          "transfers": []
+        },
+        {
+          "id": "2_ménilmontant",
+          "name": "Ménilmontant",
+          "line": "2",
+          "lat": 48.86644680606728,
+          "lon": 2.383599109573755,
+          "transfers": []
+        },
+        {
+          "id": "2_père_lachaise",
+          "name": "Père Lachaise",
+          "line": "2",
+          "lat": 48.86218374787758,
+          "lon": 2.3878359564537552,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "2_philippe_auguste",
+          "name": "Philippe Auguste",
+          "line": "2",
+          "lat": 48.858062261762726,
+          "lon": 2.390860952323605,
+          "transfers": []
+        },
+        {
+          "id": "2_alexandre_dumas",
+          "name": "Alexandre Dumas",
+          "line": "2",
+          "lat": 48.856228091256476,
+          "lon": 2.3946756547920423,
+          "transfers": []
+        },
+        {
+          "id": "2_nation",
+          "name": "Nation",
+          "line": "2",
+          "lat": 48.848474285974646,
+          "lon": 2.3950623054260802,
+          "transfers": [
+            "1",
+            "6",
+            "9",
+            "A"
+          ]
+        },
+        {
+          "id": "2_avron",
+          "name": "Avron",
+          "line": "2",
+          "lat": 48.85190531895719,
+          "lon": 2.3979973148307425,
+          "transfers": []
+        }
+      ]
+    },
+    "3": {
+      "id": "3",
+      "code": "3",
+      "name": "Ligne 3",
+      "mode": "metro",
+      "color": "#6E6E00",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 90,
+      "stations": [
+        {
+          "id": "3_pont_de_levallois",
+          "name": "Pont de Levallois",
+          "line": "3",
+          "lat": 48.89715409596517,
+          "lon": 2.2804138122110453,
+          "transfers": []
+        },
+        {
+          "id": "3_anatole_france",
+          "name": "Anatole France",
+          "line": "3",
+          "lat": 48.89208278596693,
+          "lon": 2.2850095013826137,
+          "transfers": []
+        },
+        {
+          "id": "3_louise_michel",
+          "name": "Louise Michel",
+          "line": "3",
+          "lat": 48.888706019775455,
+          "lon": 2.2880836330487027,
+          "transfers": []
+        },
+        {
+          "id": "3_porte_de_champerret",
+          "name": "Porte de Champerret",
+          "line": "3",
+          "lat": 48.8860061515073,
+          "lon": 2.293529966337251,
+          "transfers": []
+        },
+        {
+          "id": "3_pereire_levallois",
+          "name": "Pereire-Levallois",
+          "line": "3",
+          "lat": 48.88489625515061,
+          "lon": 2.297724346480177,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "3_wagram",
+          "name": "Wagram",
+          "line": "3",
+          "lat": 48.88380920123365,
+          "lon": 2.304674440528494,
+          "transfers": []
+        },
+        {
+          "id": "3_malesherbes",
+          "name": "Malesherbes",
+          "line": "3",
+          "lat": 48.88289191745444,
+          "lon": 2.3090522645508815,
+          "transfers": [
+            "D"
+          ]
+        },
+        {
+          "id": "3_villiers",
+          "name": "Villiers",
+          "line": "3",
+          "lat": 48.8810944271663,
+          "lon": 2.314721004746296,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "3_europe",
+          "name": "Europe",
+          "line": "3",
+          "lat": 48.87877036758792,
+          "lon": 2.322265213130593,
+          "transfers": []
+        },
+        {
+          "id": "3_saint_lazare",
+          "name": "Saint-Lazare",
+          "line": "3",
+          "lat": 48.87515128791056,
+          "lon": 2.324380555428908,
+          "transfers": [
+            "12",
+            "13",
+            "14"
+          ]
+        },
+        {
+          "id": "3_havre_caumartin",
+          "name": "Havre-Caumartin",
+          "line": "3",
+          "lat": 48.873513389595765,
+          "lon": 2.3275430817269673,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "3_opéra",
+          "name": "Opéra",
+          "line": "3",
+          "lat": 48.87130850300604,
+          "lon": 2.331493987087087,
+          "transfers": [
+            "7",
+            "8"
+          ]
+        },
+        {
+          "id": "3_quatre_septembre",
+          "name": "Quatre Septembre",
+          "line": "3",
+          "lat": 48.8696379968875,
+          "lon": 2.336232756868912,
+          "transfers": []
+        },
+        {
+          "id": "3_bourse",
+          "name": "Bourse",
+          "line": "3",
+          "lat": 48.868654151836544,
+          "lon": 2.3413760511438744,
+          "transfers": []
+        },
+        {
+          "id": "3_sentier",
+          "name": "Sentier",
+          "line": "3",
+          "lat": 48.86751302499876,
+          "lon": 2.3465523363536143,
+          "transfers": []
+        },
+        {
+          "id": "3_réaumur_sébastopol",
+          "name": "Réaumur Sébastopol",
+          "line": "3",
+          "lat": 48.86649634379034,
+          "lon": 2.351358915533092,
+          "transfers": [
+            "4"
+          ]
+        },
+        {
+          "id": "3_arts_et_métiers",
+          "name": "Arts et Métiers",
+          "line": "3",
+          "lat": 48.865586478499296,
+          "lon": 2.356736756795091,
+          "transfers": [
+            "11"
+          ]
+        },
+        {
+          "id": "3_temple",
+          "name": "Temple",
+          "line": "3",
+          "lat": 48.86651446174304,
+          "lon": 2.3608035032752683,
+          "transfers": []
+        },
+        {
+          "id": "3_république",
+          "name": "République",
+          "line": "3",
+          "lat": 48.86702678847467,
+          "lon": 2.3642479951047024,
+          "transfers": [
+            "11",
+            "5",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "id": "3_parmentier",
+          "name": "Parmentier",
+          "line": "3",
+          "lat": 48.86525378605463,
+          "lon": 2.374581969996409,
+          "transfers": []
+        },
+        {
+          "id": "3_rue_saint_maur",
+          "name": "Rue Saint-Maur",
+          "line": "3",
+          "lat": 48.864285758645266,
+          "lon": 2.379741893177859,
+          "transfers": []
+        },
+        {
+          "id": "3_père_lachaise",
+          "name": "Père Lachaise",
+          "line": "3",
+          "lat": 48.86312321464221,
+          "lon": 2.3858824493265525,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "3_gambetta",
+          "name": "Gambetta",
+          "line": "3",
+          "lat": 48.864978107878066,
+          "lon": 2.3969128470866226,
+          "transfers": [
+            "3bis"
+          ]
+        },
+        {
+          "id": "3_porte_de_bagnolet",
+          "name": "Porte de Bagnolet",
+          "line": "3",
+          "lat": 48.86460037337595,
+          "lon": 2.4080310370760145,
+          "transfers": []
+        },
+        {
+          "id": "3_gallieni",
+          "name": "Gallieni",
+          "line": "3",
+          "lat": 48.865335318160604,
+          "lon": 2.4166972728478404,
+          "transfers": []
+        }
+      ]
+    },
+    "3bis": {
+      "id": "3bis",
+      "code": "3bis",
+      "name": "Ligne 3bis",
+      "mode": "metro",
+      "color": "#82C8E6",
+      "textColor": "#000000",
+      "avgInterstationSec": 80,
+      "stations": [
+        {
+          "id": "3bis_gambetta",
+          "name": "Gambetta",
+          "line": "3bis",
+          "lat": 48.86516343488179,
+          "lon": 2.3987465934427914,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "3bis_pelleport",
+          "name": "Pelleport",
+          "line": "3bis",
+          "lat": 48.86844016327575,
+          "lon": 2.4015617127427418,
+          "transfers": []
+        },
+        {
+          "id": "3bis_saint_fargeau",
+          "name": "Saint-Fargeau",
+          "line": "3bis",
+          "lat": 48.87210144213159,
+          "lon": 2.404514942379104,
+          "transfers": [
+            "D"
+          ]
+        },
+        {
+          "id": "3bis_porte_des_lilas",
+          "name": "Porte des Lilas",
+          "line": "3bis",
+          "lat": 48.87711051176371,
+          "lon": 2.406729245543188,
+          "transfers": [
+            "11"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "id": "4",
+      "code": "4",
+      "name": "Ligne 4",
+      "mode": "metro",
+      "color": "#A0006E",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 90,
+      "stations": [
+        {
+          "id": "4_bagneux___lucie_aubrac",
+          "name": "Bagneux - Lucie Aubrac",
+          "line": "4",
+          "lat": 48.80363023267996,
+          "lon": 2.3180536133016116,
+          "transfers": []
+        },
+        {
+          "id": "4_barbara",
+          "name": "Barbara",
+          "line": "4",
+          "lat": 48.80970399753363,
+          "lon": 2.317449187923368,
+          "transfers": []
+        },
+        {
+          "id": "4_mairie_de_montrouge",
+          "name": "Mairie de Montrouge",
+          "line": "4",
+          "lat": 48.818676409912904,
+          "lon": 2.319740313298653,
+          "transfers": []
+        },
+        {
+          "id": "4_porte_d_orléans",
+          "name": "Porte d'Orléans",
+          "line": "4",
+          "lat": 48.823411628987714,
+          "lon": 2.3255756362122404,
+          "transfers": []
+        },
+        {
+          "id": "4_alésia",
+          "name": "Alésia",
+          "line": "4",
+          "lat": 48.82818847631379,
+          "lon": 2.3271646496080236,
+          "transfers": []
+        },
+        {
+          "id": "4_mouton_duvernet",
+          "name": "Mouton-Duvernet",
+          "line": "4",
+          "lat": 48.8311126603756,
+          "lon": 2.3297050126201806,
+          "transfers": []
+        },
+        {
+          "id": "4_denfert_rochereau",
+          "name": "Denfert-Rochereau",
+          "line": "4",
+          "lat": 48.83345085821384,
+          "lon": 2.331740130985345,
+          "transfers": [
+            "6",
+            "B"
+          ]
+        },
+        {
+          "id": "4_raspail",
+          "name": "Raspail",
+          "line": "4",
+          "lat": 48.838964280710854,
+          "lon": 2.3307541920863133,
+          "transfers": [
+            "6"
+          ]
+        },
+        {
+          "id": "4_vavin",
+          "name": "Vavin",
+          "line": "4",
+          "lat": 48.84221841361386,
+          "lon": 2.3290089262353986,
+          "transfers": []
+        },
+        {
+          "id": "4_montparnasse_bienvenüe",
+          "name": "Montparnasse-Bienvenüe",
+          "line": "4",
+          "lat": 48.84378130573616,
+          "lon": 2.324397012385791,
+          "transfers": [
+            "13",
+            "6"
+          ]
+        },
+        {
+          "id": "4_saint_placide",
+          "name": "Saint-Placide",
+          "line": "4",
+          "lat": 48.846878238851694,
+          "lon": 2.3267927850278807,
+          "transfers": []
+        },
+        {
+          "id": "4_saint_sulpice",
+          "name": "Saint-Sulpice",
+          "line": "4",
+          "lat": 48.851071370372125,
+          "lon": 2.3307007099542125,
+          "transfers": []
+        },
+        {
+          "id": "4_odéon",
+          "name": "Odéon",
+          "line": "4",
+          "lat": 48.85230076309455,
+          "lon": 2.3397277815930924,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "4_saint_michel",
+          "name": "Saint-Michel",
+          "line": "4",
+          "lat": 48.85316798489091,
+          "lon": 2.3432859789242246,
+          "transfers": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "id": "4_saint_germain_des_prés",
+          "name": "Saint-Germain-des-Prés",
+          "line": "4",
+          "lat": 48.85371893400054,
+          "lon": 2.333776138218565,
+          "transfers": []
+        },
+        {
+          "id": "4_cité",
+          "name": "Cité",
+          "line": "4",
+          "lat": 48.854936378358964,
+          "lon": 2.3473213170676255,
+          "transfers": []
+        },
+        {
+          "id": "4_châtelet",
+          "name": "Châtelet",
+          "line": "4",
+          "lat": 48.8597186619952,
+          "lon": 2.346768285736801,
+          "transfers": [
+            "1",
+            "11",
+            "14",
+            "7"
+          ]
+        },
+        {
+          "id": "4_les_halles",
+          "name": "Les Halles",
+          "line": "4",
+          "lat": 48.86251523497554,
+          "lon": 2.345785860039383,
+          "transfers": []
+        },
+        {
+          "id": "4_étienne_marcel",
+          "name": "Étienne Marcel",
+          "line": "4",
+          "lat": 48.86397247881739,
+          "lon": 2.3496175641598387,
+          "transfers": []
+        },
+        {
+          "id": "4_réaumur_sébastopol",
+          "name": "Réaumur Sébastopol",
+          "line": "4",
+          "lat": 48.866733555956884,
+          "lon": 2.3528294612544935,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "4_strasbourg_saint_denis",
+          "name": "Strasbourg-Saint-Denis",
+          "line": "4",
+          "lat": 48.86962886377878,
+          "lon": 2.3544688131085105,
+          "transfers": [
+            "8",
+            "9"
+          ]
+        },
+        {
+          "id": "4_château_d_eau",
+          "name": "Château d'Eau",
+          "line": "4",
+          "lat": 48.87262083992851,
+          "lon": 2.3561539474507414,
+          "transfers": []
+        },
+        {
+          "id": "4_gare_de_l_est",
+          "name": "Gare de l'Est",
+          "line": "4",
+          "lat": 48.87599106480737,
+          "lon": 2.35788077192563,
+          "transfers": [
+            "5",
+            "7"
+          ]
+        },
+        {
+          "id": "4_gare_du_nord",
+          "name": "Gare du Nord",
+          "line": "4",
+          "lat": 48.87979369411663,
+          "lon": 2.3557919075311347,
+          "transfers": [
+            "5",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "id": "4_barbès_rochechouart",
+          "name": "Barbès-Rochechouart",
+          "line": "4",
+          "lat": 48.88341808852691,
+          "lon": 2.3496748325821986,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "4_château_rouge",
+          "name": "Château Rouge",
+          "line": "4",
+          "lat": 48.88671096804168,
+          "lon": 2.349559430194614,
+          "transfers": []
+        },
+        {
+          "id": "4_marcadet_poissonniers",
+          "name": "Marcadet-Poissonniers",
+          "line": "4",
+          "lat": 48.89143955488273,
+          "lon": 2.34962715822755,
+          "transfers": [
+            "12"
+          ]
+        },
+        {
+          "id": "4_simplon",
+          "name": "Simplon",
+          "line": "4",
+          "lat": 48.89434384884271,
+          "lon": 2.347430779960608,
+          "transfers": []
+        },
+        {
+          "id": "4_porte_de_clignancourt",
+          "name": "Porte de Clignancourt",
+          "line": "4",
+          "lat": 48.89740222289823,
+          "lon": 2.344847748752397,
+          "transfers": []
+        }
+      ]
+    },
+    "5": {
+      "id": "5",
+      "code": "5",
+      "name": "Ligne 5",
+      "mode": "metro",
+      "color": "#FF5A00",
+      "textColor": "#000000",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "5_place_d_italie",
+          "name": "Place d'Italie",
+          "line": "5",
+          "lat": 48.8309726729887,
+          "lon": 2.3555802740780076,
+          "transfers": [
+            "6",
+            "7"
+          ]
+        },
+        {
+          "id": "5_gare_du_nord",
+          "name": "Gare du Nord",
+          "line": "5",
+          "lat": 48.88019548713623,
+          "lon": 2.3576332046803548,
+          "transfers": [
+            "4",
+            "B",
+            "D"
+          ]
+        },
+        {
+          "id": "5_gare_de_l_est",
+          "name": "Gare de l'Est",
+          "line": "5",
+          "lat": 48.87612635294924,
+          "lon": 2.3580475053610472,
+          "transfers": [
+            "4",
+            "7"
+          ]
+        },
+        {
+          "id": "5_campo_formio",
+          "name": "Campo Formio",
+          "line": "5",
+          "lat": 48.83515253574112,
+          "lon": 2.358566256349463,
+          "transfers": []
+        },
+        {
+          "id": "5_saint_marcel",
+          "name": "Saint-Marcel",
+          "line": "5",
+          "lat": 48.83842729696793,
+          "lon": 2.360967167699155,
+          "transfers": []
+        },
+        {
+          "id": "5_jacques_bonsergent",
+          "name": "Jacques Bonsergent",
+          "line": "5",
+          "lat": 48.87039638922514,
+          "lon": 2.3614002104330782,
+          "transfers": []
+        },
+        {
+          "id": "5_république",
+          "name": "République",
+          "line": "5",
+          "lat": 48.867827099727315,
+          "lon": 2.363740437195238,
+          "transfers": [
+            "11",
+            "3",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "id": "5_gare_d_austerlitz",
+          "name": "Gare d'Austerlitz",
+          "line": "5",
+          "lat": 48.8423600824672,
+          "lon": 2.3655817027478414,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "5_quai_de_la_rapée",
+          "name": "Quai de la Rapée",
+          "line": "5",
+          "lat": 48.8464846505705,
+          "lon": 2.365910106853281,
+          "transfers": []
+        },
+        {
+          "id": "5_stalingrad",
+          "name": "Stalingrad",
+          "line": "5",
+          "lat": 48.88432566304829,
+          "lon": 2.3673720385654646,
+          "transfers": [
+            "2",
+            "7"
+          ]
+        },
+        {
+          "id": "5_oberkampf",
+          "name": "Oberkampf",
+          "line": "5",
+          "lat": 48.86496414577946,
+          "lon": 2.367901414842039,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "5_bastille",
+          "name": "Bastille",
+          "line": "5",
+          "lat": 48.85343696230195,
+          "lon": 2.3687365726265717,
+          "transfers": [
+            "1",
+            "8"
+          ]
+        },
+        {
+          "id": "5_bréguet_sabin",
+          "name": "Bréguet-Sabin",
+          "line": "5",
+          "lat": 48.85614071115518,
+          "lon": 2.3702093397555726,
+          "transfers": []
+        },
+        {
+          "id": "5_richard_lenoir",
+          "name": "Richard Lenoir",
+          "line": "5",
+          "lat": 48.859873623471636,
+          "lon": 2.371913980100834,
+          "transfers": []
+        },
+        {
+          "id": "5_jaurès",
+          "name": "Jaurès",
+          "line": "5",
+          "lat": 48.88319332130044,
+          "lon": 2.37193312861429,
+          "transfers": [
+            "2",
+            "7bis"
+          ]
+        },
+        {
+          "id": "5_laumière",
+          "name": "Laumière",
+          "line": "5",
+          "lat": 48.88497056276651,
+          "lon": 2.378716923224642,
+          "transfers": []
+        },
+        {
+          "id": "5_ourcq",
+          "name": "Ourcq",
+          "line": "5",
+          "lat": 48.88685693150214,
+          "lon": 2.385913174273577,
+          "transfers": []
+        },
+        {
+          "id": "5_porte_de_pantin",
+          "name": "Porte de Pantin",
+          "line": "5",
+          "lat": 48.88841747876813,
+          "lon": 2.3917844509634287,
+          "transfers": []
+        },
+        {
+          "id": "5_hoche",
+          "name": "Hoche",
+          "line": "5",
+          "lat": 48.89122859320376,
+          "lon": 2.402352143900469,
+          "transfers": []
+        },
+        {
+          "id": "5_église_de_pantin",
+          "name": "Église de Pantin",
+          "line": "5",
+          "lat": 48.89314998576004,
+          "lon": 2.412763044547625,
+          "transfers": []
+        },
+        {
+          "id": "5_bobigny_pantin___raymond_queneau",
+          "name": "Bobigny-Pantin - Raymond Queneau",
+          "line": "5",
+          "lat": 48.89545467305298,
+          "lon": 2.4253268901662524,
+          "transfers": []
+        },
+        {
+          "id": "5_bobigny_pablo_picasso",
+          "name": "Bobigny Pablo Picasso",
+          "line": "5",
+          "lat": 48.9063747711696,
+          "lon": 2.4491899044797396,
+          "transfers": []
+        }
+      ]
+    },
+    "6": {
+      "id": "6",
+      "code": "6",
+      "name": "Ligne 6",
+      "mode": "metro",
+      "color": "#82DC73",
+      "textColor": "#000000",
+      "avgInterstationSec": 90,
+      "stations": [
+        {
+          "id": "6_passy",
+          "name": "Passy",
+          "line": "6",
+          "lat": 48.85744869007602,
+          "lon": 2.2858124441468113,
+          "transfers": []
+        },
+        {
+          "id": "6_trocadéro",
+          "name": "Trocadéro",
+          "line": "6",
+          "lat": 48.8636109376459,
+          "lon": 2.2875801625296486,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "6_bir_hakeim",
+          "name": "Bir-Hakeim",
+          "line": "6",
+          "lat": 48.85394260621411,
+          "lon": 2.2893345327788026,
+          "transfers": []
+        },
+        {
+          "id": "6_boissière",
+          "name": "Boissière",
+          "line": "6",
+          "lat": 48.866983109449784,
+          "lon": 2.2900588335806855,
+          "transfers": []
+        },
+        {
+          "id": "6_kléber",
+          "name": "Kléber",
+          "line": "6",
+          "lat": 48.871262144461255,
+          "lon": 2.2932406499473097,
+          "transfers": []
+        },
+        {
+          "id": "6_dupleix",
+          "name": "Dupleix",
+          "line": "6",
+          "lat": 48.85043454901375,
+          "lon": 2.293612437187799,
+          "transfers": []
+        },
+        {
+          "id": "6_charles_de_gaulle_étoile",
+          "name": "Charles De Gaulle-Étoile",
+          "line": "6",
+          "lat": 48.87474865068021,
+          "lon": 2.2955602562131427,
+          "transfers": [
+            "1",
+            "2",
+            "A"
+          ]
+        },
+        {
+          "id": "6_la_motte_picquet_grenelle",
+          "name": "La Motte Picquet-Grenelle",
+          "line": "6",
+          "lat": 48.84874166571792,
+          "lon": 2.29893091174806,
+          "transfers": [
+            "10",
+            "8"
+          ]
+        },
+        {
+          "id": "6_cambronne",
+          "name": "Cambronne",
+          "line": "6",
+          "lat": 48.84750708199714,
+          "lon": 2.3029682978175123,
+          "transfers": []
+        },
+        {
+          "id": "6_sèvres_lecourbe",
+          "name": "Sèvres-Lecourbe",
+          "line": "6",
+          "lat": 48.8456269667475,
+          "lon": 2.30953149146094,
+          "transfers": []
+        },
+        {
+          "id": "6_pasteur",
+          "name": "Pasteur",
+          "line": "6",
+          "lat": 48.84267681998386,
+          "lon": 2.3128127748373064,
+          "transfers": [
+            "12"
+          ]
+        },
+        {
+          "id": "6_montparnasse_bienvenüe",
+          "name": "Montparnasse-Bienvenüe",
+          "line": "6",
+          "lat": 48.842102207208924,
+          "lon": 2.321278562744623,
+          "transfers": [
+            "13",
+            "4"
+          ]
+        },
+        {
+          "id": "6_edgar_quinet",
+          "name": "Edgar Quinet",
+          "line": "6",
+          "lat": 48.84066322929987,
+          "lon": 2.3263846107928425,
+          "transfers": []
+        },
+        {
+          "id": "6_raspail",
+          "name": "Raspail",
+          "line": "6",
+          "lat": 48.838964280710854,
+          "lon": 2.3307541920863133,
+          "transfers": [
+            "4"
+          ]
+        },
+        {
+          "id": "6_denfert_rochereau",
+          "name": "Denfert-Rochereau",
+          "line": "6",
+          "lat": 48.83429298047347,
+          "lon": 2.332852309960887,
+          "transfers": [
+            "4",
+            "B"
+          ]
+        },
+        {
+          "id": "6_saint_jacques",
+          "name": "Saint-Jacques",
+          "line": "6",
+          "lat": 48.83290081566055,
+          "lon": 2.337135193344201,
+          "transfers": []
+        },
+        {
+          "id": "6_glacière",
+          "name": "Glacière",
+          "line": "6",
+          "lat": 48.831129548026986,
+          "lon": 2.343511657749772,
+          "transfers": []
+        },
+        {
+          "id": "6_corvisart",
+          "name": "Corvisart",
+          "line": "6",
+          "lat": 48.82979051369327,
+          "lon": 2.3504148720105618,
+          "transfers": []
+        },
+        {
+          "id": "6_place_d_italie",
+          "name": "Place d'Italie",
+          "line": "6",
+          "lat": 48.83092724100084,
+          "lon": 2.356121938797303,
+          "transfers": [
+            "5",
+            "7"
+          ]
+        },
+        {
+          "id": "6_nationale",
+          "name": "Nationale",
+          "line": "6",
+          "lat": 48.83321671971008,
+          "lon": 2.3628563995190093,
+          "transfers": []
+        },
+        {
+          "id": "6_chevaleret",
+          "name": "Chevaleret",
+          "line": "6",
+          "lat": 48.83494772325488,
+          "lon": 2.3681263304132054,
+          "transfers": []
+        },
+        {
+          "id": "6_quai_de_la_gare",
+          "name": "Quai de la Gare",
+          "line": "6",
+          "lat": 48.83704512015827,
+          "lon": 2.372825724542568,
+          "transfers": []
+        },
+        {
+          "id": "6_bercy",
+          "name": "Bercy",
+          "line": "6",
+          "lat": 48.840388748096174,
+          "lon": 2.3799112714544965,
+          "transfers": [
+            "14"
+          ]
+        },
+        {
+          "id": "6_dugommier",
+          "name": "Dugommier",
+          "line": "6",
+          "lat": 48.839041143714105,
+          "lon": 2.389620014061437,
+          "transfers": []
+        },
+        {
+          "id": "6_nation",
+          "name": "Nation",
+          "line": "6",
+          "lat": 48.847374878729354,
+          "lon": 2.3954619948331466,
+          "transfers": [
+            "1",
+            "2",
+            "9",
+            "A"
+          ]
+        },
+        {
+          "id": "6_daumesnil",
+          "name": "Daumesnil",
+          "line": "6",
+          "lat": 48.83954964556895,
+          "lon": 2.395703289436492,
+          "transfers": [
+            "8"
+          ]
+        },
+        {
+          "id": "6_bel_air",
+          "name": "Bel-Air",
+          "line": "6",
+          "lat": 48.84133824913247,
+          "lon": 2.4009185367797987,
+          "transfers": []
+        },
+        {
+          "id": "6_picpus",
+          "name": "Picpus",
+          "line": "6",
+          "lat": 48.84506157994496,
+          "lon": 2.4012890198273475,
+          "transfers": []
+        }
+      ]
+    },
+    "7": {
+      "id": "7",
+      "code": "7",
+      "name": "Ligne 7",
+      "mode": "metro",
+      "color": "#FF82B4",
+      "textColor": "#000000",
+      "avgInterstationSec": 100,
+      "stations": [
+        {
+          "id": "7_villejuif___louis_aragon",
+          "name": "Villejuif - Louis Aragon",
+          "line": "7",
+          "lat": 48.78756279294597,
+          "lon": 2.3678041056034944,
+          "transfers": []
+        },
+        {
+          "id": "7_villejuif_paul_vaillant_couturier",
+          "name": "Villejuif Paul Vaillant-Couturier",
+          "line": "7",
+          "lat": 48.796483084550836,
+          "lon": 2.3682695400496905,
+          "transfers": []
+        },
+        {
+          "id": "7_villejuif___léo_lagrange",
+          "name": "Villejuif - Léo Lagrange",
+          "line": "7",
+          "lat": 48.804688120911685,
+          "lon": 2.363953196602162,
+          "transfers": []
+        },
+        {
+          "id": "7_le_kremlin_bicêtre",
+          "name": "Le Kremlin-Bicêtre",
+          "line": "7",
+          "lat": 48.810129957274235,
+          "lon": 2.3622633871274465,
+          "transfers": []
+        },
+        {
+          "id": "7_mairie_d_ivry",
+          "name": "Mairie d'Ivry",
+          "line": "7",
+          "lat": 48.810520804285,
+          "lon": 2.3842896009608174,
+          "transfers": []
+        },
+        {
+          "id": "7_pierre_et_marie_curie",
+          "name": "Pierre et Marie Curie",
+          "line": "7",
+          "lat": 48.81593076305661,
+          "lon": 2.3772672015137357,
+          "transfers": []
+        },
+        {
+          "id": "7_porte_d_italie",
+          "name": "Porte d'Italie",
+          "line": "7",
+          "lat": 48.81922334960934,
+          "lon": 2.359705216746017,
+          "transfers": []
+        },
+        {
+          "id": "7_porte_de_choisy",
+          "name": "Porte de Choisy",
+          "line": "7",
+          "lat": 48.8198762210573,
+          "lon": 2.364531953109199,
+          "transfers": []
+        },
+        {
+          "id": "7_porte_d_ivry",
+          "name": "Porte d'Ivry",
+          "line": "7",
+          "lat": 48.82135578381443,
+          "lon": 2.369290587346228,
+          "transfers": []
+        },
+        {
+          "id": "7_maison_blanche",
+          "name": "Maison Blanche",
+          "line": "7",
+          "lat": 48.822182658556905,
+          "lon": 2.3585513482023015,
+          "transfers": []
+        },
+        {
+          "id": "7_tolbiac",
+          "name": "Tolbiac",
+          "line": "7",
+          "lat": 48.82642601087598,
+          "lon": 2.3572456507586823,
+          "transfers": []
+        },
+        {
+          "id": "7_place_d_italie",
+          "name": "Place d'Italie",
+          "line": "7",
+          "lat": 48.831433630132885,
+          "lon": 2.3556436430341128,
+          "transfers": [
+            "5",
+            "6"
+          ]
+        },
+        {
+          "id": "7_les_gobelins",
+          "name": "Les Gobelins",
+          "line": "7",
+          "lat": 48.835930302879184,
+          "lon": 2.352542266263104,
+          "transfers": []
+        },
+        {
+          "id": "7_censier_daubenton",
+          "name": "Censier-Daubenton",
+          "line": "7",
+          "lat": 48.840233836329084,
+          "lon": 2.3516064753025923,
+          "transfers": []
+        },
+        {
+          "id": "7_place_monge",
+          "name": "Place Monge",
+          "line": "7",
+          "lat": 48.84286683068299,
+          "lon": 2.3522247281832827,
+          "transfers": []
+        },
+        {
+          "id": "7_jussieu",
+          "name": "Jussieu",
+          "line": "7",
+          "lat": 48.84595066575044,
+          "lon": 2.3550502644350546,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "7_sully_morland",
+          "name": "Sully-Morland",
+          "line": "7",
+          "lat": 48.851620590969326,
+          "lon": 2.361524965508139,
+          "transfers": []
+        },
+        {
+          "id": "7_pont_marie",
+          "name": "Pont Marie",
+          "line": "7",
+          "lat": 48.853575472503934,
+          "lon": 2.3571625716185363,
+          "transfers": []
+        },
+        {
+          "id": "7_châtelet",
+          "name": "Châtelet",
+          "line": "7",
+          "lat": 48.85694273615984,
+          "lon": 2.3481474810055962,
+          "transfers": [
+            "1",
+            "11",
+            "14",
+            "4"
+          ]
+        },
+        {
+          "id": "7_pont_neuf",
+          "name": "Pont Neuf",
+          "line": "7",
+          "lat": 48.858553826367,
+          "lon": 2.3422327593681036,
+          "transfers": []
+        },
+        {
+          "id": "7_palais_royal___musée_du_louvre",
+          "name": "Palais Royal - Musée du Louvre",
+          "line": "7",
+          "lat": 48.86282967190611,
+          "lon": 2.3368784003341956,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "7_pyramides",
+          "name": "Pyramides",
+          "line": "7",
+          "lat": 48.86573786666661,
+          "lon": 2.3344377148657527,
+          "transfers": [
+            "14"
+          ]
+        },
+        {
+          "id": "7_opéra",
+          "name": "Opéra",
+          "line": "7",
+          "lat": 48.86993903518684,
+          "lon": 2.332592489355908,
+          "transfers": [
+            "3",
+            "8"
+          ]
+        },
+        {
+          "id": "7_chaussée_d_antin___la_fayette",
+          "name": "Chaussée d'Antin - La Fayette",
+          "line": "7",
+          "lat": 48.873252746484695,
+          "lon": 2.3339466825289303,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "7_le_peletier",
+          "name": "Le Peletier",
+          "line": "7",
+          "lat": 48.874971745543455,
+          "lon": 2.340575982043717,
+          "transfers": []
+        },
+        {
+          "id": "7_cadet",
+          "name": "Cadet",
+          "line": "7",
+          "lat": 48.87600859381231,
+          "lon": 2.3445724820895273,
+          "transfers": []
+        },
+        {
+          "id": "7_gare_de_l_est",
+          "name": "Gare de l'Est",
+          "line": "7",
+          "lat": 48.87627270260441,
+          "lon": 2.3580579070751413,
+          "transfers": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "id": "7_poissonnière",
+          "name": "Poissonnière",
+          "line": "7",
+          "lat": 48.87710018579897,
+          "lon": 2.3487755574768427,
+          "transfers": []
+        },
+        {
+          "id": "7_château_landon",
+          "name": "Château-Landon",
+          "line": "7",
+          "lat": 48.87844430039449,
+          "lon": 2.361965302230061,
+          "transfers": []
+        },
+        {
+          "id": "7_louis_blanc",
+          "name": "Louis Blanc",
+          "line": "7",
+          "lat": 48.88094656356103,
+          "lon": 2.3649934724001773,
+          "transfers": [
+            "7bis"
+          ]
+        },
+        {
+          "id": "7_stalingrad",
+          "name": "Stalingrad",
+          "line": "7",
+          "lat": 48.88479825198424,
+          "lon": 2.3695808555778277,
+          "transfers": [
+            "2",
+            "5"
+          ]
+        },
+        {
+          "id": "7_riquet",
+          "name": "Riquet",
+          "line": "7",
+          "lat": 48.88796756175012,
+          "lon": 2.3734568878525457,
+          "transfers": []
+        },
+        {
+          "id": "7_crimée",
+          "name": "Crimée",
+          "line": "7",
+          "lat": 48.89090644955848,
+          "lon": 2.3770904390890752,
+          "transfers": []
+        },
+        {
+          "id": "7_corentin_cariou",
+          "name": "Corentin Cariou",
+          "line": "7",
+          "lat": 48.89465585833361,
+          "lon": 2.382160158371535,
+          "transfers": []
+        },
+        {
+          "id": "7_porte_de_la_villette",
+          "name": "Porte de la Villette",
+          "line": "7",
+          "lat": 48.8973898915822,
+          "lon": 2.3855083876686694,
+          "transfers": []
+        },
+        {
+          "id": "7_aubervilliers_pantin___quatre_chemins",
+          "name": "Aubervilliers Pantin - Quatre Chemins",
+          "line": "7",
+          "lat": 48.903783881052235,
+          "lon": 2.392221222535114,
+          "transfers": []
+        },
+        {
+          "id": "7_fort_d_aubervilliers",
+          "name": "Fort d'Aubervilliers",
+          "line": "7",
+          "lat": 48.91494975727654,
+          "lon": 2.4044090887822676,
+          "transfers": []
+        },
+        {
+          "id": "7_la_courneuve_8_mai_1945",
+          "name": "La Courneuve 8 Mai 1945",
+          "line": "7",
+          "lat": 48.92078596906323,
+          "lon": 2.4105986164698283,
+          "transfers": []
+        }
+      ]
+    },
+    "7bis": {
+      "id": "7bis",
+      "code": "7bis",
+      "name": "Ligne 7bis",
+      "mode": "metro",
+      "color": "#82DC73",
+      "textColor": "#000000",
+      "avgInterstationSec": 85,
+      "stations": [
+        {
+          "id": "7bis_louis_blanc",
+          "name": "Louis Blanc",
+          "line": "7bis",
+          "lat": 48.881192119071336,
+          "lon": 2.3643787411798454,
+          "transfers": [
+            "7"
+          ]
+        },
+        {
+          "id": "7bis_jaurès",
+          "name": "Jaurès",
+          "line": "7bis",
+          "lat": 48.88246524557237,
+          "lon": 2.3701579617398107,
+          "transfers": [
+            "2",
+            "5"
+          ]
+        },
+        {
+          "id": "7bis_bolivar",
+          "name": "Bolivar",
+          "line": "7bis",
+          "lat": 48.88066746345651,
+          "lon": 2.3744959662604215,
+          "transfers": []
+        },
+        {
+          "id": "7bis_buttes_chaumont",
+          "name": "Buttes-Chaumont",
+          "line": "7bis",
+          "lat": 48.87851411402416,
+          "lon": 2.381614511928962,
+          "transfers": []
+        },
+        {
+          "id": "7bis_botzaris",
+          "name": "Botzaris",
+          "line": "7bis",
+          "lat": 48.879493107933925,
+          "lon": 2.3885668704791927,
+          "transfers": []
+        },
+        {
+          "id": "7bis_place_des_fêtes",
+          "name": "Place des Fêtes",
+          "line": "7bis",
+          "lat": 48.876949848110485,
+          "lon": 2.3929839648173905,
+          "transfers": [
+            "11"
+          ]
+        },
+        {
+          "id": "7bis_danube",
+          "name": "Danube",
+          "line": "7bis",
+          "lat": 48.88181610818715,
+          "lon": 2.3940123983597665,
+          "transfers": []
+        },
+        {
+          "id": "7bis_pré_saint_gervais",
+          "name": "Pré Saint-Gervais",
+          "line": "7bis",
+          "lat": 48.88027195702984,
+          "lon": 2.398468172268474,
+          "transfers": []
+        }
+      ]
+    },
+    "8": {
+      "id": "8",
+      "code": "8",
+      "name": "Ligne 8",
+      "mode": "metro",
+      "color": "#D282BE",
+      "textColor": "#000000",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "8_balard",
+          "name": "Balard",
+          "line": "8",
+          "lat": 48.8362953015428,
+          "lon": 2.2783302598662227,
+          "transfers": []
+        },
+        {
+          "id": "8_lourmel",
+          "name": "Lourmel",
+          "line": "8",
+          "lat": 48.83873485883709,
+          "lon": 2.282143378171293,
+          "transfers": []
+        },
+        {
+          "id": "8_boucicaut",
+          "name": "Boucicaut",
+          "line": "8",
+          "lat": 48.841094057249215,
+          "lon": 2.287945766487374,
+          "transfers": []
+        },
+        {
+          "id": "8_félix_faure",
+          "name": "Félix Faure",
+          "line": "8",
+          "lat": 48.84274677979323,
+          "lon": 2.2919124133179714,
+          "transfers": []
+        },
+        {
+          "id": "8_commerce",
+          "name": "Commerce",
+          "line": "8",
+          "lat": 48.844794763712116,
+          "lon": 2.2939519636489165,
+          "transfers": []
+        },
+        {
+          "id": "8_la_motte_picquet_grenelle",
+          "name": "La Motte Picquet-Grenelle",
+          "line": "8",
+          "lat": 48.84957521390979,
+          "lon": 2.2986251271449722,
+          "transfers": [
+            "10",
+            "6"
+          ]
+        },
+        {
+          "id": "8_école_militaire",
+          "name": "École Militaire",
+          "line": "8",
+          "lat": 48.85489056687885,
+          "lon": 2.3064034857366145,
+          "transfers": []
+        },
+        {
+          "id": "8_la_tour_maubourg",
+          "name": "La Tour Maubourg",
+          "line": "8",
+          "lat": 48.857725412893814,
+          "lon": 2.310565960947044,
+          "transfers": []
+        },
+        {
+          "id": "8_invalides",
+          "name": "Invalides",
+          "line": "8",
+          "lat": 48.86038127919846,
+          "lon": 2.31489073005908,
+          "transfers": [
+            "13",
+            "C"
+          ]
+        },
+        {
+          "id": "8_concorde",
+          "name": "Concorde",
+          "line": "8",
+          "lat": 48.86681836985039,
+          "lon": 2.3220828486763687,
+          "transfers": [
+            "1",
+            "12"
+          ]
+        },
+        {
+          "id": "8_madeleine",
+          "name": "Madeleine",
+          "line": "8",
+          "lat": 48.86963317302526,
+          "lon": 2.326272274027948,
+          "transfers": [
+            "12",
+            "14"
+          ]
+        },
+        {
+          "id": "8_opéra",
+          "name": "Opéra",
+          "line": "8",
+          "lat": 48.870483332926916,
+          "lon": 2.33118634685175,
+          "transfers": [
+            "3",
+            "7"
+          ]
+        },
+        {
+          "id": "8_richelieu_drouot",
+          "name": "Richelieu-Drouot",
+          "line": "8",
+          "lat": 48.87169298457101,
+          "lon": 2.3384630810088423,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "8_grands_boulevards",
+          "name": "Grands Boulevards",
+          "line": "8",
+          "lat": 48.871256545942146,
+          "lon": 2.3445610606631324,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "8_bonne_nouvelle",
+          "name": "Bonne Nouvelle",
+          "line": "8",
+          "lat": 48.87059047801145,
+          "lon": 2.348491131078985,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "8_strasbourg_saint_denis",
+          "name": "Strasbourg-Saint-Denis",
+          "line": "8",
+          "lat": 48.869402196655855,
+          "lon": 2.3538187935930788,
+          "transfers": [
+            "4",
+            "9"
+          ]
+        },
+        {
+          "id": "8_république",
+          "name": "République",
+          "line": "8",
+          "lat": 48.867600880102444,
+          "lon": 2.3627573800027633,
+          "transfers": [
+            "11",
+            "3",
+            "5",
+            "9"
+          ]
+        },
+        {
+          "id": "8_filles_du_calvaire",
+          "name": "Filles du Calvaire",
+          "line": "8",
+          "lat": 48.86325794495923,
+          "lon": 2.3666610933534478,
+          "transfers": []
+        },
+        {
+          "id": "8_saint_sébastien_froissart",
+          "name": "Saint-Sébastien-Froissart",
+          "line": "8",
+          "lat": 48.86116886459599,
+          "lon": 2.367210867785917,
+          "transfers": []
+        },
+        {
+          "id": "8_chemin_vert",
+          "name": "Chemin Vert",
+          "line": "8",
+          "lat": 48.85710325815506,
+          "lon": 2.3681841149506955,
+          "transfers": []
+        },
+        {
+          "id": "8_bastille",
+          "name": "Bastille",
+          "line": "8",
+          "lat": 48.85343942756871,
+          "lon": 2.369513568156826,
+          "transfers": [
+            "1",
+            "5"
+          ]
+        },
+        {
+          "id": "8_ledru_rollin",
+          "name": "Ledru Rollin",
+          "line": "8",
+          "lat": 48.851523708434684,
+          "lon": 2.3751010337556124,
+          "transfers": []
+        },
+        {
+          "id": "8_faidherbe_chaligny",
+          "name": "Faidherbe Chaligny",
+          "line": "8",
+          "lat": 48.85017786279982,
+          "lon": 2.384092210055767,
+          "transfers": []
+        },
+        {
+          "id": "8_reuilly_diderot",
+          "name": "Reuilly-Diderot",
+          "line": "8",
+          "lat": 48.84712872224097,
+          "lon": 2.387025242098729,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "8_montgallet",
+          "name": "Montgallet",
+          "line": "8",
+          "lat": 48.84406559730824,
+          "lon": 2.3904821339805875,
+          "transfers": []
+        },
+        {
+          "id": "8_daumesnil",
+          "name": "Daumesnil",
+          "line": "8",
+          "lat": 48.83944542837982,
+          "lon": 2.396182886452832,
+          "transfers": [
+            "6"
+          ]
+        },
+        {
+          "id": "8_porte_de_charenton",
+          "name": "Porte de Charenton",
+          "line": "8",
+          "lat": 48.832736701755074,
+          "lon": 2.400310403025175,
+          "transfers": []
+        },
+        {
+          "id": "8_michel_bizot",
+          "name": "Michel Bizot",
+          "line": "8",
+          "lat": 48.83711700698889,
+          "lon": 2.402333164555488,
+          "transfers": []
+        },
+        {
+          "id": "8_porte_dorée",
+          "name": "Porte Dorée",
+          "line": "8",
+          "lat": 48.83478515808175,
+          "lon": 2.4053832106267676,
+          "transfers": []
+        },
+        {
+          "id": "8_liberté",
+          "name": "Liberté",
+          "line": "8",
+          "lat": 48.8266200654638,
+          "lon": 2.4058519439821016,
+          "transfers": []
+        },
+        {
+          "id": "8_charenton_écoles",
+          "name": "Charenton-Écoles",
+          "line": "8",
+          "lat": 48.82189793943493,
+          "lon": 2.413132938342704,
+          "transfers": []
+        },
+        {
+          "id": "8_école_vétérinaire_de_maisons_alfort",
+          "name": "École Vétérinaire de Maisons-Alfort",
+          "line": "8",
+          "lat": 48.81480300700074,
+          "lon": 2.42237614284562,
+          "transfers": []
+        },
+        {
+          "id": "8_maisons_alfort_stade",
+          "name": "Maisons-Alfort-Stade",
+          "line": "8",
+          "lat": 48.80914436183574,
+          "lon": 2.434509895924343,
+          "transfers": []
+        },
+        {
+          "id": "8_maisons_alfort_les_juilliottes",
+          "name": "Maisons-Alfort-Les Juilliottes",
+          "line": "8",
+          "lat": 48.80335523705124,
+          "lon": 2.4455741010301413,
+          "transfers": []
+        },
+        {
+          "id": "8_créteil–l’échat",
+          "name": "Créteil–L’Échat",
+          "line": "8",
+          "lat": 48.7966821349969,
+          "lon": 2.449412805146213,
+          "transfers": []
+        },
+        {
+          "id": "8_créteil_université",
+          "name": "Créteil-Université",
+          "line": "8",
+          "lat": 48.789920466889434,
+          "lon": 2.45051152829059,
+          "transfers": []
+        },
+        {
+          "id": "8_créteil–préfecture",
+          "name": "Créteil–Préfecture",
+          "line": "8",
+          "lat": 48.780002828908934,
+          "lon": 2.4593631290764013,
+          "transfers": []
+        },
+        {
+          "id": "8_créteil___pointe_du_lac",
+          "name": "Créteil - Pointe du Lac",
+          "line": "8",
+          "lat": 48.768810734206376,
+          "lon": 2.464280070543354,
+          "transfers": []
+        }
+      ]
+    },
+    "9": {
+      "id": "9",
+      "code": "9",
+      "name": "Ligne 9",
+      "mode": "metro",
+      "color": "#D2D200",
+      "textColor": "#000000",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "9_pont_de_sèvres",
+          "name": "Pont de Sèvres",
+          "line": "9",
+          "lat": 48.829746119994596,
+          "lon": 2.2310281002028196,
+          "transfers": []
+        },
+        {
+          "id": "9_billancourt",
+          "name": "Billancourt",
+          "line": "9",
+          "lat": 48.83173796437083,
+          "lon": 2.2374367869806018,
+          "transfers": []
+        },
+        {
+          "id": "9_marcel_sembat",
+          "name": "Marcel Sembat",
+          "line": "9",
+          "lat": 48.83362878105448,
+          "lon": 2.2435786287396304,
+          "transfers": []
+        },
+        {
+          "id": "9_porte_de_saint_cloud",
+          "name": "Porte de Saint-Cloud",
+          "line": "9",
+          "lat": 48.83796121443632,
+          "lon": 2.257122229832925,
+          "transfers": []
+        },
+        {
+          "id": "9_exelmans",
+          "name": "Exelmans",
+          "line": "9",
+          "lat": 48.842412770359,
+          "lon": 2.259608472752873,
+          "transfers": []
+        },
+        {
+          "id": "9_michel_ange_molitor",
+          "name": "Michel Ange-Molitor",
+          "line": "9",
+          "lat": 48.84505817231408,
+          "lon": 2.2617451249638703,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "9_michel_ange_auteuil",
+          "name": "Michel Ange-Auteuil",
+          "line": "9",
+          "lat": 48.847895650208734,
+          "lon": 2.264082030746624,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "9_jasmin",
+          "name": "Jasmin",
+          "line": "9",
+          "lat": 48.85250409151243,
+          "lon": 2.2681767494233274,
+          "transfers": []
+        },
+        {
+          "id": "9_ranelagh",
+          "name": "Ranelagh",
+          "line": "9",
+          "lat": 48.85548505040474,
+          "lon": 2.270109138942092,
+          "transfers": []
+        },
+        {
+          "id": "9_la_muette",
+          "name": "La Muette",
+          "line": "9",
+          "lat": 48.85804605538478,
+          "lon": 2.274154629736758,
+          "transfers": []
+        },
+        {
+          "id": "9_rue_de_la_pompe",
+          "name": "Rue de la Pompe",
+          "line": "9",
+          "lat": 48.86394013069541,
+          "lon": 2.278441648833149,
+          "transfers": []
+        },
+        {
+          "id": "9_trocadéro",
+          "name": "Trocadéro",
+          "line": "9",
+          "lat": 48.86306502021827,
+          "lon": 2.286243169328536,
+          "transfers": [
+            "6"
+          ]
+        },
+        {
+          "id": "9_iéna",
+          "name": "Iéna",
+          "line": "9",
+          "lat": 48.86479406490054,
+          "lon": 2.2941620153942752,
+          "transfers": []
+        },
+        {
+          "id": "9_alma_marceau",
+          "name": "Alma-Marceau",
+          "line": "9",
+          "lat": 48.86476684497177,
+          "lon": 2.300991003495889,
+          "transfers": []
+        },
+        {
+          "id": "9_franklin_d._roosevelt",
+          "name": "Franklin D. Roosevelt",
+          "line": "9",
+          "lat": 48.868699847353106,
+          "lon": 2.309505157337885,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "9_saint_philippe_du_roule",
+          "name": "Saint-Philippe du Roule",
+          "line": "9",
+          "lat": 48.87204586272759,
+          "lon": 2.3100189324084726,
+          "transfers": []
+        },
+        {
+          "id": "9_miromesnil",
+          "name": "Miromesnil",
+          "line": "9",
+          "lat": 48.87373316560737,
+          "lon": 2.314743542030628,
+          "transfers": [
+            "13"
+          ]
+        },
+        {
+          "id": "9_saint_augustin",
+          "name": "Saint-Augustin",
+          "line": "9",
+          "lat": 48.87447567664768,
+          "lon": 2.32200178887823,
+          "transfers": []
+        },
+        {
+          "id": "9_havre_caumartin",
+          "name": "Havre-Caumartin",
+          "line": "9",
+          "lat": 48.873713406708056,
+          "lon": 2.3276954096302713,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "9_chaussée_d_antin___la_fayette",
+          "name": "Chaussée d'Antin - La Fayette",
+          "line": "9",
+          "lat": 48.87280447590622,
+          "lon": 2.3344562913772573,
+          "transfers": [
+            "7"
+          ]
+        },
+        {
+          "id": "9_richelieu_drouot",
+          "name": "Richelieu-Drouot",
+          "line": "9",
+          "lat": 48.87219090864914,
+          "lon": 2.338857159453903,
+          "transfers": [
+            "8"
+          ]
+        },
+        {
+          "id": "9_grands_boulevards",
+          "name": "Grands Boulevards",
+          "line": "9",
+          "lat": 48.871256545942146,
+          "lon": 2.3445610606631324,
+          "transfers": [
+            "8"
+          ]
+        },
+        {
+          "id": "9_bonne_nouvelle",
+          "name": "Bonne Nouvelle",
+          "line": "9",
+          "lat": 48.87059047801145,
+          "lon": 2.348491131078985,
+          "transfers": [
+            "8"
+          ]
+        },
+        {
+          "id": "9_strasbourg_saint_denis",
+          "name": "Strasbourg-Saint-Denis",
+          "line": "9",
+          "lat": 48.869402196655855,
+          "lon": 2.3538187935930788,
+          "transfers": [
+            "4",
+            "8"
+          ]
+        },
+        {
+          "id": "9_république",
+          "name": "République",
+          "line": "9",
+          "lat": 48.86778030055046,
+          "lon": 2.362928700156109,
+          "transfers": [
+            "11",
+            "3",
+            "5",
+            "8"
+          ]
+        },
+        {
+          "id": "9_oberkampf",
+          "name": "Oberkampf",
+          "line": "9",
+          "lat": 48.86501900903744,
+          "lon": 2.3680113782565013,
+          "transfers": [
+            "5"
+          ]
+        },
+        {
+          "id": "9_saint_ambroise",
+          "name": "Saint-Ambroise",
+          "line": "9",
+          "lat": 48.86147646373055,
+          "lon": 2.373943508245585,
+          "transfers": []
+        },
+        {
+          "id": "9_voltaire",
+          "name": "Voltaire",
+          "line": "9",
+          "lat": 48.85787849486707,
+          "lon": 2.380020644248385,
+          "transfers": []
+        },
+        {
+          "id": "9_charonne",
+          "name": "Charonne",
+          "line": "9",
+          "lat": 48.85509449447729,
+          "lon": 2.3846997601331443,
+          "transfers": []
+        },
+        {
+          "id": "9_rue_des_boulets",
+          "name": "Rue des Boulets",
+          "line": "9",
+          "lat": 48.85216836965051,
+          "lon": 2.389625539975952,
+          "transfers": []
+        },
+        {
+          "id": "9_nation",
+          "name": "Nation",
+          "line": "9",
+          "lat": 48.848944645064,
+          "lon": 2.39587943518589,
+          "transfers": [
+            "1",
+            "2",
+            "6",
+            "A"
+          ]
+        },
+        {
+          "id": "9_buzenval",
+          "name": "Buzenval",
+          "line": "9",
+          "lat": 48.8519752093259,
+          "lon": 2.4019272845118476,
+          "transfers": []
+        },
+        {
+          "id": "9_maraîchers",
+          "name": "Maraîchers",
+          "line": "9",
+          "lat": 48.852725120170426,
+          "lon": 2.4060891618690747,
+          "transfers": []
+        },
+        {
+          "id": "9_porte_de_montreuil",
+          "name": "Porte de Montreuil",
+          "line": "9",
+          "lat": 48.853772788015185,
+          "lon": 2.4118948370566353,
+          "transfers": []
+        },
+        {
+          "id": "9_robespierre",
+          "name": "Robespierre",
+          "line": "9",
+          "lat": 48.85572642863346,
+          "lon": 2.4229832161458718,
+          "transfers": []
+        },
+        {
+          "id": "9_croix_de_chavaux",
+          "name": "Croix de Chavaux",
+          "line": "9",
+          "lat": 48.857783514586764,
+          "lon": 2.4345384514736748,
+          "transfers": []
+        },
+        {
+          "id": "9_mairie_de_montreuil",
+          "name": "Mairie de Montreuil",
+          "line": "9",
+          "lat": 48.86229941281997,
+          "lon": 2.4415218094114346,
+          "transfers": []
+        }
+      ]
+    },
+    "10": {
+      "id": "10",
+      "code": "10",
+      "name": "Ligne 10",
+      "mode": "metro",
+      "color": "#DC9600",
+      "textColor": "#000000",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "10_boulogne___pont_de_saint_cloud",
+          "name": "Boulogne - Pont de Saint-Cloud",
+          "line": "10",
+          "lat": 48.84074501612631,
+          "lon": 2.2285369814918323,
+          "transfers": []
+        },
+        {
+          "id": "10_boulogne___jean_jaurès",
+          "name": "Boulogne - Jean Jaurès",
+          "line": "10",
+          "lat": 48.84200534728987,
+          "lon": 2.2388873271532717,
+          "transfers": []
+        },
+        {
+          "id": "10_porte_d_auteuil",
+          "name": "Porte d'Auteuil",
+          "line": "10",
+          "lat": 48.84797154149736,
+          "lon": 2.257744680363401,
+          "transfers": []
+        },
+        {
+          "id": "10_michel_ange_molitor",
+          "name": "Michel Ange-Molitor",
+          "line": "10",
+          "lat": 48.84524756545478,
+          "lon": 2.261623492404886,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "10_michel_ange_auteuil",
+          "name": "Michel Ange-Auteuil",
+          "line": "10",
+          "lat": 48.84793480789237,
+          "lon": 2.26421877568803,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "10_chardon_lagache",
+          "name": "Chardon Lagache",
+          "line": "10",
+          "lat": 48.845204703581494,
+          "lon": 2.266441541719498,
+          "transfers": []
+        },
+        {
+          "id": "10_église_d_auteuil",
+          "name": "Église d'Auteuil",
+          "line": "10",
+          "lat": 48.847150054810825,
+          "lon": 2.2691358727430786,
+          "transfers": []
+        },
+        {
+          "id": "10_mirabeau",
+          "name": "Mirabeau",
+          "line": "10",
+          "lat": 48.84713100819641,
+          "lon": 2.2727637533161573,
+          "transfers": []
+        },
+        {
+          "id": "10_javel___andré_citroën",
+          "name": "Javel - André Citroën",
+          "line": "10",
+          "lat": 48.84615720483256,
+          "lon": 2.2784003863661013,
+          "transfers": []
+        },
+        {
+          "id": "10_charles_michels",
+          "name": "Charles Michels",
+          "line": "10",
+          "lat": 48.8465346367315,
+          "lon": 2.2859992220590035,
+          "transfers": []
+        },
+        {
+          "id": "10_avenue_émile_zola",
+          "name": "Avenue Émile Zola",
+          "line": "10",
+          "lat": 48.84699703133682,
+          "lon": 2.2950191304763576,
+          "transfers": []
+        },
+        {
+          "id": "10_la_motte_picquet_grenelle",
+          "name": "La Motte Picquet-Grenelle",
+          "line": "10",
+          "lat": 48.84957521390979,
+          "lon": 2.2986251271449722,
+          "transfers": [
+            "6",
+            "8"
+          ]
+        },
+        {
+          "id": "10_ségur",
+          "name": "Ségur",
+          "line": "10",
+          "lat": 48.8470661331528,
+          "lon": 2.307402240620042,
+          "transfers": []
+        },
+        {
+          "id": "10_duroc",
+          "name": "Duroc",
+          "line": "10",
+          "lat": 48.84698910613987,
+          "lon": 2.317005235737241,
+          "transfers": [
+            "13"
+          ]
+        },
+        {
+          "id": "10_vaneau",
+          "name": "Vaneau",
+          "line": "10",
+          "lat": 48.84881637336989,
+          "lon": 2.3212578628940475,
+          "transfers": []
+        },
+        {
+          "id": "10_sèvres_babylone",
+          "name": "Sèvres-Babylone",
+          "line": "10",
+          "lat": 48.8510317512396,
+          "lon": 2.3261023128241867,
+          "transfers": [
+            "12"
+          ]
+        },
+        {
+          "id": "10_mabillon",
+          "name": "Mabillon",
+          "line": "10",
+          "lat": 48.85301676791745,
+          "lon": 2.3355020517278597,
+          "transfers": []
+        },
+        {
+          "id": "10_odéon",
+          "name": "Odéon",
+          "line": "10",
+          "lat": 48.851935942035276,
+          "lon": 2.3406130064065005,
+          "transfers": [
+            "4"
+          ]
+        },
+        {
+          "id": "10_cluny_la_sorbonne",
+          "name": "Cluny-La Sorbonne",
+          "line": "10",
+          "lat": 48.851050282314596,
+          "lon": 2.344273345421348,
+          "transfers": []
+        },
+        {
+          "id": "10_maubert_mutualité",
+          "name": "Maubert-Mutualité",
+          "line": "10",
+          "lat": 48.8500898780528,
+          "lon": 2.3482087741854647,
+          "transfers": []
+        },
+        {
+          "id": "10_cardinal_lemoine",
+          "name": "Cardinal Lemoine",
+          "line": "10",
+          "lat": 48.84665685124297,
+          "lon": 2.3516232550160083,
+          "transfers": []
+        },
+        {
+          "id": "10_jussieu",
+          "name": "Jussieu",
+          "line": "10",
+          "lat": 48.846151122181666,
+          "lon": 2.3549179837076033,
+          "transfers": [
+            "7"
+          ]
+        },
+        {
+          "id": "10_gare_d_austerlitz",
+          "name": "Gare d'Austerlitz",
+          "line": "10",
+          "lat": 48.84243679792485,
+          "lon": 2.3651848119933803,
+          "transfers": [
+            "5"
+          ]
+        }
+      ]
+    },
+    "11": {
+      "id": "11",
+      "code": "11",
+      "name": "Ligne 11",
+      "mode": "metro",
+      "color": "#6E491E",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "11_châtelet",
+          "name": "Châtelet",
+          "line": "11",
+          "lat": 48.85763141070025,
+          "lon": 2.3480365654007036,
+          "transfers": [
+            "1",
+            "14",
+            "4",
+            "7"
+          ]
+        },
+        {
+          "id": "11_hôtel_de_ville",
+          "name": "Hôtel de Ville",
+          "line": "11",
+          "lat": 48.85745183174323,
+          "lon": 2.351008461406025,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "11_rambuteau",
+          "name": "Rambuteau",
+          "line": "11",
+          "lat": 48.86120499033069,
+          "lon": 2.353495741491142,
+          "transfers": []
+        },
+        {
+          "id": "11_arts_et_métiers",
+          "name": "Arts et Métiers",
+          "line": "11",
+          "lat": 48.8653227116781,
+          "lon": 2.3567298691737006,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "11_république",
+          "name": "République",
+          "line": "11",
+          "lat": 48.86799910892327,
+          "lon": 2.365074861082862,
+          "transfers": [
+            "3",
+            "5",
+            "8",
+            "9"
+          ]
+        },
+        {
+          "id": "11_goncourt",
+          "name": "Goncourt",
+          "line": "11",
+          "lat": 48.86995751270336,
+          "lon": 2.371094839731501,
+          "transfers": []
+        },
+        {
+          "id": "11_belleville",
+          "name": "Belleville",
+          "line": "11",
+          "lat": 48.87184879466134,
+          "lon": 2.3765936840968216,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "11_pyrénées",
+          "name": "Pyrénées",
+          "line": "11",
+          "lat": 48.873881854158434,
+          "lon": 2.385316215101789,
+          "transfers": []
+        },
+        {
+          "id": "11_jourdain",
+          "name": "Jourdain",
+          "line": "11",
+          "lat": 48.87511181695613,
+          "lon": 2.3894150320359326,
+          "transfers": []
+        },
+        {
+          "id": "11_place_des_fêtes",
+          "name": "Place des Fêtes",
+          "line": "11",
+          "lat": 48.87680638921325,
+          "lon": 2.3930560919606583,
+          "transfers": [
+            "7bis"
+          ]
+        },
+        {
+          "id": "11_télégraphe",
+          "name": "Télégraphe",
+          "line": "11",
+          "lat": 48.875474456679434,
+          "lon": 2.3988675966255983,
+          "transfers": []
+        },
+        {
+          "id": "11_porte_des_lilas",
+          "name": "Porte des Lilas",
+          "line": "11",
+          "lat": 48.87717481930575,
+          "lon": 2.4064801569986862,
+          "transfers": [
+            "3bis"
+          ]
+        },
+        {
+          "id": "11_mairie_des_lilas",
+          "name": "Mairie des Lilas",
+          "line": "11",
+          "lat": 48.879761253098124,
+          "lon": 2.416479643681513,
+          "transfers": []
+        },
+        {
+          "id": "11_serge_gainsbourg",
+          "name": "Serge Gainsbourg",
+          "line": "11",
+          "lat": 48.881316062234646,
+          "lon": 2.4271855777341167,
+          "transfers": []
+        },
+        {
+          "id": "11_romainville___carnot",
+          "name": "Romainville - Carnot",
+          "line": "11",
+          "lat": 48.883135902122426,
+          "lon": 2.4408222052495616,
+          "transfers": []
+        },
+        {
+          "id": "11_montreuil___hôpital",
+          "name": "Montreuil - Hôpital",
+          "line": "11",
+          "lat": 48.878336701938714,
+          "lon": 2.454714211065179,
+          "transfers": []
+        },
+        {
+          "id": "11_la_dhuys",
+          "name": "La Dhuys",
+          "line": "11",
+          "lat": 48.877993387689884,
+          "lon": 2.465471746757366,
+          "transfers": []
+        },
+        {
+          "id": "11_coteaux_beauclair",
+          "name": "Coteaux Beauclair",
+          "line": "11",
+          "lat": 48.88224373133771,
+          "lon": 2.4673561174184515,
+          "transfers": []
+        },
+        {
+          "id": "11_rosny_bois_perrier",
+          "name": "Rosny-Bois-Perrier",
+          "line": "11",
+          "lat": 48.88275159763095,
+          "lon": 2.4805111480606823,
+          "transfers": [
+            "E"
+          ]
+        }
+      ]
+    },
+    "12": {
+      "id": "12",
+      "code": "12",
+      "name": "Ligne 12",
+      "mode": "metro",
+      "color": "#00643C",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 95,
+      "stations": [
+        {
+          "id": "12_mairie_d_issy",
+          "name": "Mairie d'Issy",
+          "line": "12",
+          "lat": 48.82430937109422,
+          "lon": 2.2736655574997524,
+          "transfers": []
+        },
+        {
+          "id": "12_corentin_celton",
+          "name": "Corentin Celton",
+          "line": "12",
+          "lat": 48.82708544889676,
+          "lon": 2.2794116820507204,
+          "transfers": []
+        },
+        {
+          "id": "12_porte_de_versailles",
+          "name": "Porte de Versailles",
+          "line": "12",
+          "lat": 48.83244909914362,
+          "lon": 2.288022141100321,
+          "transfers": []
+        },
+        {
+          "id": "12_convention",
+          "name": "Convention",
+          "line": "12",
+          "lat": 48.83709942822397,
+          "lon": 2.2962313868036888,
+          "transfers": []
+        },
+        {
+          "id": "12_vaugirard",
+          "name": "Vaugirard",
+          "line": "12",
+          "lat": 48.839516585402826,
+          "lon": 2.3011075162424937,
+          "transfers": []
+        },
+        {
+          "id": "12_volontaires",
+          "name": "Volontaires",
+          "line": "12",
+          "lat": 48.84150552236038,
+          "lon": 2.307948677974691,
+          "transfers": []
+        },
+        {
+          "id": "12_pasteur",
+          "name": "Pasteur",
+          "line": "12",
+          "lat": 48.84287127500665,
+          "lon": 2.3124475130660835,
+          "transfers": [
+            "6"
+          ]
+        },
+        {
+          "id": "12_falguière",
+          "name": "Falguière",
+          "line": "12",
+          "lat": 48.84447014129618,
+          "lon": 2.3178527830414297,
+          "transfers": []
+        },
+        {
+          "id": "12_assemblée_nationale",
+          "name": "Assemblée Nationale",
+          "line": "12",
+          "lat": 48.86078696352702,
+          "lon": 2.320998191954081,
+          "transfers": []
+        },
+        {
+          "id": "12_solférino",
+          "name": "Solférino",
+          "line": "12",
+          "lat": 48.85849912371669,
+          "lon": 2.323167611246944,
+          "transfers": []
+        },
+        {
+          "id": "12_concorde",
+          "name": "Concorde",
+          "line": "12",
+          "lat": 48.866167114949526,
+          "lon": 2.323175680856614,
+          "transfers": [
+            "1",
+            "8"
+          ]
+        },
+        {
+          "id": "12_montparnasse_bienvenüe",
+          "name": "Montparnasse Bienvenüe",
+          "line": "12",
+          "lat": 48.8437354893188,
+          "lon": 2.3243530411580644,
+          "transfers": []
+        },
+        {
+          "id": "12_madeleine",
+          "name": "Madeleine",
+          "line": "12",
+          "lat": 48.87023324340024,
+          "lon": 2.325163546828097,
+          "transfers": [
+            "14",
+            "8"
+          ]
+        },
+        {
+          "id": "12_rue_du_bac",
+          "name": "Rue du Bac",
+          "line": "12",
+          "lat": 48.8551963248152,
+          "lon": 2.3258155665115257,
+          "transfers": []
+        },
+        {
+          "id": "12_sèvres_babylone",
+          "name": "Sèvres-Babylone",
+          "line": "12",
+          "lat": 48.851762052495786,
+          "lon": 2.326822568897899,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "12_rennes",
+          "name": "Rennes",
+          "line": "12",
+          "lat": 48.84845784944873,
+          "lon": 2.327782128498986,
+          "transfers": []
+        },
+        {
+          "id": "12_saint_lazare",
+          "name": "Saint-Lazare",
+          "line": "12",
+          "lat": 48.875672107081016,
+          "lon": 2.327842235259618,
+          "transfers": [
+            "13",
+            "14",
+            "3"
+          ]
+        },
+        {
+          "id": "12_notre_dame_des_champs",
+          "name": "Notre-Dame-des-Champs",
+          "line": "12",
+          "lat": 48.84494263342619,
+          "lon": 2.32877802689028,
+          "transfers": []
+        },
+        {
+          "id": "12_trinité_d_estienne_d_orves",
+          "name": "Trinité d'Estienne d'Orves",
+          "line": "12",
+          "lat": 48.87633026495992,
+          "lon": 2.33310889376054,
+          "transfers": []
+        },
+        {
+          "id": "12_pigalle",
+          "name": "Pigalle",
+          "line": "12",
+          "lat": 48.88224953318837,
+          "lon": 2.3371645394452436,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "12_notre_dame_de_lorette",
+          "name": "Notre-Dame-de-Lorette",
+          "line": "12",
+          "lat": 48.87604749600536,
+          "lon": 2.33749584453407,
+          "transfers": []
+        },
+        {
+          "id": "12_saint_georges",
+          "name": "Saint-Georges",
+          "line": "12",
+          "lat": 48.87817339105687,
+          "lon": 2.337857510381013,
+          "transfers": []
+        },
+        {
+          "id": "12_abbesses",
+          "name": "Abbesses",
+          "line": "12",
+          "lat": 48.88459420802814,
+          "lon": 2.337949775692472,
+          "transfers": []
+        },
+        {
+          "id": "12_lamarck_caulaincourt",
+          "name": "Lamarck-Caulaincourt",
+          "line": "12",
+          "lat": 48.8896740738937,
+          "lon": 2.338760650528841,
+          "transfers": []
+        },
+        {
+          "id": "12_jules_joffrin",
+          "name": "Jules Joffrin",
+          "line": "12",
+          "lat": 48.89241892294605,
+          "lon": 2.344764611738352,
+          "transfers": []
+        },
+        {
+          "id": "12_marcadet_poissonniers",
+          "name": "Marcadet-Poissonniers",
+          "line": "12",
+          "lat": 48.89146500033296,
+          "lon": 2.3498154532184596,
+          "transfers": [
+            "4"
+          ]
+        },
+        {
+          "id": "12_porte_de_la_chapelle",
+          "name": "Porte de la Chapelle",
+          "line": "12",
+          "lat": 48.89724528809308,
+          "lon": 2.359507868815695,
+          "transfers": []
+        },
+        {
+          "id": "12_marx_dormoy",
+          "name": "Marx Dormoy",
+          "line": "12",
+          "lat": 48.89048545474675,
+          "lon": 2.3599957663950257,
+          "transfers": []
+        },
+        {
+          "id": "12_front_populaire",
+          "name": "Front Populaire",
+          "line": "12",
+          "lat": 48.90656714598056,
+          "lon": 2.3659203194009564,
+          "transfers": []
+        },
+        {
+          "id": "12_aimé_césaire",
+          "name": "Aimé Césaire",
+          "line": "12",
+          "lat": 48.90808243782058,
+          "lon": 2.3777414811061055,
+          "transfers": []
+        },
+        {
+          "id": "12_mairie_d_aubervilliers",
+          "name": "Mairie d'Aubervilliers",
+          "line": "12",
+          "lat": 48.913710545549634,
+          "lon": 2.3807356063950946,
+          "transfers": []
+        }
+      ]
+    },
+    "13": {
+      "id": "13",
+      "code": "13",
+      "name": "Ligne 13",
+      "mode": "metro",
+      "color": "#82C8E6",
+      "textColor": "#000000",
+      "avgInterstationSec": 100,
+      "stations": [
+        {
+          "id": "13_châtillon_montrouge",
+          "name": "Châtillon-Montrouge",
+          "line": "13",
+          "lat": 48.81074648678126,
+          "lon": 2.301678555482627,
+          "transfers": []
+        },
+        {
+          "id": "13_malakoff___rue_étienne_dolet",
+          "name": "Malakoff - Rue Étienne Dolet",
+          "line": "13",
+          "lat": 48.815307531200524,
+          "lon": 2.297077796973386,
+          "transfers": []
+        },
+        {
+          "id": "13_malakoff___plateau_de_vanves",
+          "name": "Malakoff - Plateau de Vanves",
+          "line": "13",
+          "lat": 48.822583707737365,
+          "lon": 2.298464191958531,
+          "transfers": []
+        },
+        {
+          "id": "13_porte_de_vanves",
+          "name": "Porte de Vanves",
+          "line": "13",
+          "lat": 48.827795543495704,
+          "lon": 2.3055346696538908,
+          "transfers": []
+        },
+        {
+          "id": "13_plaisance",
+          "name": "Plaisance",
+          "line": "13",
+          "lat": 48.831825650485946,
+          "lon": 2.314122323459018,
+          "transfers": []
+        },
+        {
+          "id": "13_pernety",
+          "name": "Pernety",
+          "line": "13",
+          "lat": 48.8342258826782,
+          "lon": 2.31861641442538,
+          "transfers": []
+        },
+        {
+          "id": "13_gaîté",
+          "name": "Gaîté",
+          "line": "13",
+          "lat": 48.83863164623742,
+          "lon": 2.322491748462336,
+          "transfers": []
+        },
+        {
+          "id": "13_montparnasse_bienvenüe",
+          "name": "Montparnasse-Bienvenüe",
+          "line": "13",
+          "lat": 48.84232743772683,
+          "lon": 2.3209848342668087,
+          "transfers": [
+            "4",
+            "6"
+          ]
+        },
+        {
+          "id": "13_duroc",
+          "name": "Duroc",
+          "line": "13",
+          "lat": 48.8470525554285,
+          "lon": 2.316424352050888,
+          "transfers": [
+            "10"
+          ]
+        },
+        {
+          "id": "13_saint_françois_xavier",
+          "name": "Saint-François-Xavier",
+          "line": "13",
+          "lat": 48.85144170744066,
+          "lon": 2.3144081214724825,
+          "transfers": []
+        },
+        {
+          "id": "13_varenne",
+          "name": "Varenne",
+          "line": "13",
+          "lat": 48.85687137924949,
+          "lon": 2.315056637317084,
+          "transfers": []
+        },
+        {
+          "id": "13_invalides",
+          "name": "Invalides",
+          "line": "13",
+          "lat": 48.860028458202365,
+          "lon": 2.3139151192032505,
+          "transfers": [
+            "8",
+            "C"
+          ]
+        },
+        {
+          "id": "13_champs_élysées_–_clemenceau",
+          "name": "Champs-Élysées – Clemenceau",
+          "line": "13",
+          "lat": 48.86760214522181,
+          "lon": 2.3138941304819154,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "13_miromesnil",
+          "name": "Miromesnil",
+          "line": "13",
+          "lat": 48.873769989595736,
+          "lon": 2.3144560361773725,
+          "transfers": [
+            "9"
+          ]
+        },
+        {
+          "id": "13_saint_lazare",
+          "name": "Saint-Lazare",
+          "line": "13",
+          "lat": 48.875420716652826,
+          "lon": 2.3254763744470472,
+          "transfers": [
+            "12",
+            "14",
+            "3"
+          ]
+        },
+        {
+          "id": "13_liège",
+          "name": "Liège",
+          "line": "13",
+          "lat": 48.879634760657126,
+          "lon": 2.3270222008896004,
+          "transfers": []
+        },
+        {
+          "id": "13_place_de_clichy",
+          "name": "Place de Clichy",
+          "line": "13",
+          "lat": 48.8838045280339,
+          "lon": 2.32724341058771,
+          "transfers": [
+            "2"
+          ]
+        },
+        {
+          "id": "13_la_fourche",
+          "name": "La Fourche",
+          "line": "13",
+          "lat": 48.887183946866124,
+          "lon": 2.3257796748069888,
+          "transfers": []
+        },
+        {
+          "id": "13_brochant",
+          "name": "Brochant",
+          "line": "13",
+          "lat": 48.89058718661178,
+          "lon": 2.3201747571515514,
+          "transfers": []
+        },
+        {
+          "id": "13_guy_môquet",
+          "name": "Guy Môquet",
+          "line": "13",
+          "lat": 48.89220682774707,
+          "lon": 2.3272198679191285,
+          "transfers": []
+        },
+        {
+          "id": "13_porte_de_clichy",
+          "name": "Porte de Clichy",
+          "line": "13",
+          "lat": 48.89425226223907,
+          "lon": 2.3137721574057775,
+          "transfers": [
+            "14",
+            "C"
+          ]
+        },
+        {
+          "id": "13_porte_de_saint_ouen",
+          "name": "Porte de Saint-Ouen",
+          "line": "13",
+          "lat": 48.89737479642906,
+          "lon": 2.3289428127682985,
+          "transfers": []
+        },
+        {
+          "id": "13_mairie_de_clichy",
+          "name": "Mairie de Clichy",
+          "line": "13",
+          "lat": 48.90323367878696,
+          "lon": 2.3060109150094847,
+          "transfers": []
+        },
+        {
+          "id": "13_garibaldi",
+          "name": "Garibaldi",
+          "line": "13",
+          "lat": 48.90609405024891,
+          "lon": 2.3318308379627117,
+          "transfers": []
+        },
+        {
+          "id": "13_mairie_de_saint_ouen",
+          "name": "Mairie de Saint-Ouen",
+          "line": "13",
+          "lat": 48.91196489788119,
+          "lon": 2.333924890479711,
+          "transfers": [
+            "14"
+          ]
+        },
+        {
+          "id": "13_gabriel_péri",
+          "name": "Gabriel Péri",
+          "line": "13",
+          "lat": 48.91638230992241,
+          "lon": 2.2946851117028557,
+          "transfers": []
+        },
+        {
+          "id": "13_carrefour_pleyel",
+          "name": "Carrefour Pleyel",
+          "line": "13",
+          "lat": 48.91900755521761,
+          "lon": 2.342608014423151,
+          "transfers": []
+        },
+        {
+          "id": "13_les_agnettes",
+          "name": "Les Agnettes",
+          "line": "13",
+          "lat": 48.923103779666334,
+          "lon": 2.28627957752988,
+          "transfers": []
+        },
+        {
+          "id": "13_saint_denis___porte_de_paris",
+          "name": "Saint-Denis - Porte de Paris",
+          "line": "13",
+          "lat": 48.92993588967899,
+          "lon": 2.356035794172996,
+          "transfers": []
+        },
+        {
+          "id": "13_les_courtilles",
+          "name": "Les Courtilles",
+          "line": "13",
+          "lat": 48.93075700423583,
+          "lon": 2.284174448270919,
+          "transfers": []
+        },
+        {
+          "id": "13_basilique_de_saint_denis",
+          "name": "Basilique de Saint-Denis",
+          "line": "13",
+          "lat": 48.936776789912926,
+          "lon": 2.359366296360696,
+          "transfers": []
+        },
+        {
+          "id": "13_saint_denis___université",
+          "name": "Saint-Denis - Université",
+          "line": "13",
+          "lat": 48.94586727214278,
+          "lon": 2.3646364825042228,
+          "transfers": []
+        }
+      ]
+    },
+    "14": {
+      "id": "14",
+      "code": "14",
+      "name": "Ligne 14",
+      "mode": "metro",
+      "color": "#640082",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 75,
+      "stations": [
+        {
+          "id": "14_aéroport_d’orly​",
+          "name": "Aéroport d’Orly​",
+          "line": "14",
+          "lat": 48.72808339047656,
+          "lon": 2.3625914696897357,
+          "transfers": []
+        },
+        {
+          "id": "14_thiais___orly",
+          "name": "Thiais - Orly",
+          "line": "14",
+          "lat": 48.746978700694115,
+          "lon": 2.3728396967860244,
+          "transfers": []
+        },
+        {
+          "id": "14_chevilly_larue",
+          "name": "Chevilly-Larue",
+          "line": "14",
+          "lat": 48.7595501540494,
+          "lon": 2.366485372253763,
+          "transfers": []
+        },
+        {
+          "id": "14_l’haÿ_les_roses​",
+          "name": "L’Haÿ-les-Roses​",
+          "line": "14",
+          "lat": 48.775313612889846,
+          "lon": 2.3543649431994926,
+          "transfers": []
+        },
+        {
+          "id": "14_villejuif___gustave_roussy​",
+          "name": "Villejuif - Gustave Roussy​",
+          "line": "14",
+          "lat": 48.79305491267392,
+          "lon": 2.3493652394539866,
+          "transfers": []
+        },
+        {
+          "id": "14_hôpital_bicêtre​",
+          "name": "Hôpital Bicêtre​",
+          "line": "14",
+          "lat": 48.80981003194904,
+          "lon": 2.3497501002983485,
+          "transfers": []
+        },
+        {
+          "id": "14_maison_blanche​",
+          "name": "Maison Blanche​",
+          "line": "14",
+          "lat": 48.82142042957738,
+          "lon": 2.359055154384315,
+          "transfers": []
+        },
+        {
+          "id": "14_olympiades",
+          "name": "Olympiades",
+          "line": "14",
+          "lat": 48.82716361789582,
+          "lon": 2.3671730244778426,
+          "transfers": []
+        },
+        {
+          "id": "14_bibliothèque_françois_mitterrand",
+          "name": "Bibliothèque François Mitterrand",
+          "line": "14",
+          "lat": 48.829906609862256,
+          "lon": 2.3766662213256144,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "14_cour_saint_émilion",
+          "name": "Cour Saint-Émilion",
+          "line": "14",
+          "lat": 48.83333855925201,
+          "lon": 2.386632402067083,
+          "transfers": []
+        },
+        {
+          "id": "14_bercy",
+          "name": "Bercy",
+          "line": "14",
+          "lat": 48.84000138864914,
+          "lon": 2.3795540112143394,
+          "transfers": [
+            "6"
+          ]
+        },
+        {
+          "id": "14_gare_de_lyon",
+          "name": "Gare de Lyon",
+          "line": "14",
+          "lat": 48.843486761807085,
+          "lon": 2.373922590317055,
+          "transfers": [
+            "1",
+            "A",
+            "D"
+          ]
+        },
+        {
+          "id": "14_châtelet",
+          "name": "Châtelet",
+          "line": "14",
+          "lat": 48.859589655583115,
+          "lon": 2.3464781835877946,
+          "transfers": [
+            "1",
+            "11",
+            "4",
+            "7"
+          ]
+        },
+        {
+          "id": "14_pyramides",
+          "name": "Pyramides",
+          "line": "14",
+          "lat": 48.86590673959417,
+          "lon": 2.3341895419682497,
+          "transfers": [
+            "7"
+          ]
+        },
+        {
+          "id": "14_madeleine",
+          "name": "Madeleine",
+          "line": "14",
+          "lat": 48.87066702089825,
+          "lon": 2.325752635286925,
+          "transfers": [
+            "12",
+            "8"
+          ]
+        },
+        {
+          "id": "14_saint_lazare",
+          "name": "Saint-Lazare",
+          "line": "14",
+          "lat": 48.87571908982331,
+          "lon": 2.3242245809389552,
+          "transfers": [
+            "12",
+            "13",
+            "3"
+          ]
+        },
+        {
+          "id": "14_pont_cardinet",
+          "name": "Pont Cardinet",
+          "line": "14",
+          "lat": 48.889560828315666,
+          "lon": 2.315176897304781,
+          "transfers": []
+        },
+        {
+          "id": "14_porte_de_clichy",
+          "name": "Porte de Clichy",
+          "line": "14",
+          "lat": 48.89498081072542,
+          "lon": 2.3127919615012904,
+          "transfers": [
+            "13",
+            "C"
+          ]
+        },
+        {
+          "id": "14_saint_ouen",
+          "name": "Saint-Ouen",
+          "line": "14",
+          "lat": 48.90449642057488,
+          "lon": 2.321743589558877,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "14_mairie_de_saint_ouen",
+          "name": "Mairie de Saint-Ouen",
+          "line": "14",
+          "lat": 48.91320209515819,
+          "lon": 2.3346631501199573,
+          "transfers": [
+            "13"
+          ]
+        },
+        {
+          "id": "14_saint_denis_pleyel",
+          "name": "Saint-Denis Pleyel",
+          "line": "14",
+          "lat": 48.917468941019266,
+          "lon": 2.346544621536185,
+          "transfers": []
+        }
+      ]
+    },
+    "A": {
+      "id": "A",
+      "code": "A",
+      "name": "RER A",
+      "mode": "rer",
+      "color": "#FF1400",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 150,
+      "stations": [
+        {
+          "id": "A_cergy_le_haut",
+          "name": "Cergy Le Haut",
+          "line": "A",
+          "lat": 49.04787620336935,
+          "lon": 2.0109997600040344,
+          "transfers": []
+        },
+        {
+          "id": "A_cergy_saint_christophe",
+          "name": "Cergy-Saint-Christophe",
+          "line": "A",
+          "lat": 49.04964700525645,
+          "lon": 2.034294461852864,
+          "transfers": []
+        },
+        {
+          "id": "A_poissy",
+          "name": "Poissy",
+          "line": "A",
+          "lat": 48.933265406128854,
+          "lon": 2.041072289676226,
+          "transfers": []
+        },
+        {
+          "id": "A_conflans_fin_d_oise",
+          "name": "Conflans-Fin-d'Oise",
+          "line": "A",
+          "lat": 48.99033252838152,
+          "lon": 2.073947188819691,
+          "transfers": []
+        },
+        {
+          "id": "A_achères_ville",
+          "name": "Achères-Ville",
+          "line": "A",
+          "lat": 48.970665048322914,
+          "lon": 2.0777317645655926,
+          "transfers": []
+        },
+        {
+          "id": "A_neuville_université",
+          "name": "Neuville Université",
+          "line": "A",
+          "lat": 49.014133684983356,
+          "lon": 2.078306591409988,
+          "transfers": []
+        },
+        {
+          "id": "A_cergy_préfecture",
+          "name": "Cergy-Préfecture",
+          "line": "A",
+          "lat": 49.03646398072549,
+          "lon": 2.0795349399973713,
+          "transfers": []
+        },
+        {
+          "id": "A_achères_grand_cormier",
+          "name": "Achères-Grand-Cormier",
+          "line": "A",
+          "lat": 48.95540224453142,
+          "lon": 2.0935219015806066,
+          "transfers": []
+        },
+        {
+          "id": "A_saint_germain_en_laye",
+          "name": "Saint-Germain-en-Laye",
+          "line": "A",
+          "lat": 48.89807641113035,
+          "lon": 2.0948366282977475,
+          "transfers": []
+        },
+        {
+          "id": "A_le_vésinet_le_pecq",
+          "name": "Le Vésinet-Le Pecq",
+          "line": "A",
+          "lat": 48.8979734463367,
+          "lon": 2.122117447473165,
+          "transfers": []
+        },
+        {
+          "id": "A_le_vésinet_centre",
+          "name": "Le Vésinet-Centre",
+          "line": "A",
+          "lat": 48.89008623555402,
+          "lon": 2.134600875228714,
+          "transfers": []
+        },
+        {
+          "id": "A_maisons_laffitte",
+          "name": "Maisons-Laffitte",
+          "line": "A",
+          "lat": 48.945502971906926,
+          "lon": 2.145017437654356,
+          "transfers": []
+        },
+        {
+          "id": "A_châtou_croissy",
+          "name": "Châtou-Croissy",
+          "line": "A",
+          "lat": 48.88521121820875,
+          "lon": 2.1559034718965178,
+          "transfers": []
+        },
+        {
+          "id": "A_sartrouville",
+          "name": "Sartrouville",
+          "line": "A",
+          "lat": 48.937736063414775,
+          "lon": 2.157086496469815,
+          "transfers": []
+        },
+        {
+          "id": "A_rueil_malmaison",
+          "name": "Rueil-Malmaison",
+          "line": "A",
+          "lat": 48.88757361863908,
+          "lon": 2.1725794477188165,
+          "transfers": []
+        },
+        {
+          "id": "A_houilles_carrières_sur_seine",
+          "name": "Houilles-Carrières-sur-Seine",
+          "line": "A",
+          "lat": 48.920379373924504,
+          "lon": 2.1853533763031665,
+          "transfers": []
+        },
+        {
+          "id": "A_nanterre_ville",
+          "name": "Nanterre-Ville",
+          "line": "A",
+          "lat": 48.89512589133488,
+          "lon": 2.1953639869129984,
+          "transfers": []
+        },
+        {
+          "id": "A_nanterre_université",
+          "name": "Nanterre-Université",
+          "line": "A",
+          "lat": 48.90101049575492,
+          "lon": 2.2135566086401575,
+          "transfers": []
+        },
+        {
+          "id": "A_nanterre_préfecture",
+          "name": "Nanterre-Préfecture",
+          "line": "A",
+          "lat": 48.89574531120775,
+          "lon": 2.223212968406759,
+          "transfers": []
+        },
+        {
+          "id": "A_la_défense",
+          "name": "La Défense",
+          "line": "A",
+          "lat": 48.89168813894621,
+          "lon": 2.238595217338776,
+          "transfers": [
+            "1",
+            "E"
+          ]
+        },
+        {
+          "id": "A_charles_de_gaulle_étoile",
+          "name": "Charles De Gaulle-Étoile",
+          "line": "A",
+          "lat": 48.87420418632493,
+          "lon": 2.294773214382828,
+          "transfers": [
+            "1",
+            "2",
+            "6"
+          ]
+        },
+        {
+          "id": "A_auber",
+          "name": "Auber",
+          "line": "A",
+          "lat": 48.872157494877385,
+          "lon": 2.3299271706082716,
+          "transfers": []
+        },
+        {
+          "id": "A_châtelet_les_halles",
+          "name": "Châtelet-Les Halles",
+          "line": "A",
+          "lat": 48.86182227279822,
+          "lon": 2.347012687238857,
+          "transfers": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "id": "A_gare_de_lyon",
+          "name": "Gare de Lyon",
+          "line": "A",
+          "lat": 48.844139349853336,
+          "lon": 2.373259976711047,
+          "transfers": [
+            "1",
+            "14",
+            "D"
+          ]
+        },
+        {
+          "id": "A_nation",
+          "name": "Nation",
+          "line": "A",
+          "lat": 48.84823711041043,
+          "lon": 2.395823588826124,
+          "transfers": [
+            "1",
+            "2",
+            "6",
+            "9"
+          ]
+        },
+        {
+          "id": "A_vincennes",
+          "name": "Vincennes",
+          "line": "A",
+          "lat": 48.84734036417061,
+          "lon": 2.4324346602607587,
+          "transfers": []
+        },
+        {
+          "id": "A_fontenay_sous_bois",
+          "name": "Fontenay-sous-Bois",
+          "line": "A",
+          "lat": 48.84379435193309,
+          "lon": 2.463501419487548,
+          "transfers": []
+        },
+        {
+          "id": "A_joinville_le_pont",
+          "name": "Joinville-le-Pont",
+          "line": "A",
+          "lat": 48.82103881506352,
+          "lon": 2.463856795362414,
+          "transfers": []
+        },
+        {
+          "id": "A_nogent_sur_marne",
+          "name": "Nogent-sur-Marne",
+          "line": "A",
+          "lat": 48.83428889889649,
+          "lon": 2.4716812425710297,
+          "transfers": []
+        },
+        {
+          "id": "A_saint_maur_créteil",
+          "name": "Saint-Maur-Créteil",
+          "line": "A",
+          "lat": 48.80620002476399,
+          "lon": 2.4727204038021684,
+          "transfers": []
+        },
+        {
+          "id": "A_le_parc_de_saint_maur",
+          "name": "Le Parc de Saint-Maur",
+          "line": "A",
+          "lat": 48.80537766216175,
+          "lon": 2.4863497487794777,
+          "transfers": []
+        },
+        {
+          "id": "A_val_de_fontenay",
+          "name": "Val de Fontenay",
+          "line": "A",
+          "lat": 48.85409607826332,
+          "lon": 2.488696465800034,
+          "transfers": [
+            "E"
+          ]
+        },
+        {
+          "id": "A_boissy_saint_léger",
+          "name": "Boissy-Saint-Léger",
+          "line": "A",
+          "lat": 48.75218572078873,
+          "lon": 2.504559838342837,
+          "transfers": []
+        },
+        {
+          "id": "A_sucy_bonneuil",
+          "name": "Sucy-Bonneuil",
+          "line": "A",
+          "lat": 48.771707906964636,
+          "lon": 2.50748264571431,
+          "transfers": []
+        },
+        {
+          "id": "A_champigny",
+          "name": "Champigny",
+          "line": "A",
+          "lat": 48.80698507164655,
+          "lon": 2.5103072371156387,
+          "transfers": []
+        },
+        {
+          "id": "A_la_varenne_chennevières",
+          "name": "La Varenne-Chennevières",
+          "line": "A",
+          "lat": 48.79538383561515,
+          "lon": 2.513423298184914,
+          "transfers": []
+        },
+        {
+          "id": "A_neuilly_plaisance",
+          "name": "Neuilly-Plaisance",
+          "line": "A",
+          "lat": 48.8529074628051,
+          "lon": 2.5143124384334374,
+          "transfers": []
+        },
+        {
+          "id": "A_bry_sur_marne",
+          "name": "Bry-sur-Marne",
+          "line": "A",
+          "lat": 48.84519309666434,
+          "lon": 2.5256159084395433,
+          "transfers": []
+        },
+        {
+          "id": "A_noisy_le_grand_mont_d_est",
+          "name": "Noisy-le-Grand-Mont d'Est",
+          "line": "A",
+          "lat": 48.8408443721595,
+          "lon": 2.5499004876415463,
+          "transfers": []
+        },
+        {
+          "id": "A_noisy___champs",
+          "name": "Noisy - Champs",
+          "line": "A",
+          "lat": 48.842884840823935,
+          "lon": 2.5800859119744555,
+          "transfers": []
+        },
+        {
+          "id": "A_noisiel",
+          "name": "Noisiel",
+          "line": "A",
+          "lat": 48.843509239448366,
+          "lon": 2.6166786246946008,
+          "transfers": []
+        },
+        {
+          "id": "A_lognes",
+          "name": "Lognes",
+          "line": "A",
+          "lat": 48.83921929995196,
+          "lon": 2.633210913417631,
+          "transfers": []
+        },
+        {
+          "id": "A_torcy",
+          "name": "Torcy",
+          "line": "A",
+          "lat": 48.8396455172633,
+          "lon": 2.655130086641718,
+          "transfers": []
+        },
+        {
+          "id": "A_bussy_saint_georges",
+          "name": "Bussy-Saint-Georges",
+          "line": "A",
+          "lat": 48.836536432945536,
+          "lon": 2.7089817422623774,
+          "transfers": []
+        },
+        {
+          "id": "A_val_d_europe",
+          "name": "Val d'Europe",
+          "line": "A",
+          "lat": 48.8548249627251,
+          "lon": 2.7724281482555666,
+          "transfers": []
+        },
+        {
+          "id": "A_marne_la_vallée_chessy",
+          "name": "Marne-la-Vallée-Chessy",
+          "line": "A",
+          "lat": 48.86995013494008,
+          "lon": 2.782226723449036,
+          "transfers": []
+        }
+      ]
+    },
+    "B": {
+      "id": "B",
+      "code": "B",
+      "name": "RER B",
+      "mode": "rer",
+      "color": "#5291CE",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 155,
+      "stations": [
+        {
+          "id": "B_saint_rémy_lès_chevreuse",
+          "name": "Saint-Rémy-lès-Chevreuse",
+          "line": "B",
+          "lat": 48.70275104207762,
+          "lon": 2.071242846320977,
+          "transfers": []
+        },
+        {
+          "id": "B_courcelle_sur_yvette",
+          "name": "Courcelle-sur-Yvette",
+          "line": "B",
+          "lat": 48.70121772031558,
+          "lon": 2.097975858420521,
+          "transfers": []
+        },
+        {
+          "id": "B_gif_sur_yvette",
+          "name": "Gif-sur-Yvette",
+          "line": "B",
+          "lat": 48.69819697630227,
+          "lon": 2.1365667170586597,
+          "transfers": []
+        },
+        {
+          "id": "B_la_hacquinière",
+          "name": "La Hacquinière",
+          "line": "B",
+          "lat": 48.695264122108355,
+          "lon": 2.151642038623565,
+          "transfers": []
+        },
+        {
+          "id": "B_bures_sur_yvette",
+          "name": "Bures-sur-Yvette",
+          "line": "B",
+          "lat": 48.696252747814746,
+          "lon": 2.164378242774269,
+          "transfers": []
+        },
+        {
+          "id": "B_orsay_ville",
+          "name": "Orsay-Ville",
+          "line": "B",
+          "lat": 48.697505670803615,
+          "lon": 2.181054439041315,
+          "transfers": []
+        },
+        {
+          "id": "B_le_guichet",
+          "name": "Le Guichet",
+          "line": "B",
+          "lat": 48.70540392478578,
+          "lon": 2.1927348848070554,
+          "transfers": []
+        },
+        {
+          "id": "B_lozère",
+          "name": "Lozère",
+          "line": "B",
+          "lat": 48.705968984822555,
+          "lon": 2.2122623780174884,
+          "transfers": []
+        },
+        {
+          "id": "B_palaiseau_villebon",
+          "name": "Palaiseau-Villebon",
+          "line": "B",
+          "lat": 48.70814058364564,
+          "lon": 2.237314364639653,
+          "transfers": []
+        },
+        {
+          "id": "B_palaiseau",
+          "name": "Palaiseau",
+          "line": "B",
+          "lat": 48.716946287585486,
+          "lon": 2.2456725145820022,
+          "transfers": []
+        },
+        {
+          "id": "B_massy_palaiseau",
+          "name": "Massy-Palaiseau",
+          "line": "B",
+          "lat": 48.725098041199296,
+          "lon": 2.259946049525921,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "B_massy_verrières",
+          "name": "Massy-Verrières",
+          "line": "B",
+          "lat": 48.73488814734546,
+          "lon": 2.274002404484446,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "B_robinson",
+          "name": "Robinson",
+          "line": "B",
+          "lat": 48.78023729710873,
+          "lon": 2.2814305954376595,
+          "transfers": []
+        },
+        {
+          "id": "B_les_baconnets",
+          "name": "Les Baconnets",
+          "line": "B",
+          "lat": 48.739681042530826,
+          "lon": 2.287667495463373,
+          "transfers": []
+        },
+        {
+          "id": "B_fontenay_aux_roses",
+          "name": "Fontenay-aux-Roses",
+          "line": "B",
+          "lat": 48.78756672836825,
+          "lon": 2.292988009258975,
+          "transfers": []
+        },
+        {
+          "id": "B_fontaine_michalon",
+          "name": "Fontaine-Michalon",
+          "line": "B",
+          "lat": 48.74301656990333,
+          "lon": 2.2959214068975986,
+          "transfers": []
+        },
+        {
+          "id": "B_sceaux",
+          "name": "Sceaux",
+          "line": "B",
+          "lat": 48.78135672132349,
+          "lon": 2.2976476777944344,
+          "transfers": []
+        },
+        {
+          "id": "B_antony",
+          "name": "Antony",
+          "line": "B",
+          "lat": 48.75494652553144,
+          "lon": 2.3009868557349473,
+          "transfers": []
+        },
+        {
+          "id": "B_la_croix_de_berny_fresnes",
+          "name": "La Croix-de-Berny-Fresnes",
+          "line": "B",
+          "lat": 48.76169369040771,
+          "lon": 2.304227347551957,
+          "transfers": []
+        },
+        {
+          "id": "B_parc_de_sceaux",
+          "name": "Parc de Sceaux",
+          "line": "B",
+          "lat": 48.76956333368808,
+          "lon": 2.309905064564445,
+          "transfers": []
+        },
+        {
+          "id": "B_bourg_la_reine",
+          "name": "Bourg-la-Reine",
+          "line": "B",
+          "lat": 48.78031379639725,
+          "lon": 2.312307716888591,
+          "transfers": []
+        },
+        {
+          "id": "B_bagneux",
+          "name": "Bagneux",
+          "line": "B",
+          "lat": 48.793336296236525,
+          "lon": 2.3222016336701174,
+          "transfers": []
+        },
+        {
+          "id": "B_arcueil___cachan",
+          "name": "Arcueil - Cachan",
+          "line": "B",
+          "lat": 48.79889250008099,
+          "lon": 2.3281369230650513,
+          "transfers": []
+        },
+        {
+          "id": "B_denfert_rochereau",
+          "name": "Denfert-Rochereau",
+          "line": "B",
+          "lat": 48.83307317062959,
+          "lon": 2.3332036703495715,
+          "transfers": [
+            "4",
+            "6"
+          ]
+        },
+        {
+          "id": "B_laplace",
+          "name": "Laplace",
+          "line": "B",
+          "lat": 48.80829658863174,
+          "lon": 2.3343543096399486,
+          "transfers": []
+        },
+        {
+          "id": "B_port_royal",
+          "name": "Port Royal",
+          "line": "B",
+          "lat": 48.840033787418434,
+          "lon": 2.3370964308800866,
+          "transfers": []
+        },
+        {
+          "id": "B_cité_universitaire",
+          "name": "Cité Universitaire",
+          "line": "B",
+          "lat": 48.82108965061539,
+          "lon": 2.3389784720131805,
+          "transfers": []
+        },
+        {
+          "id": "B_luxembourg",
+          "name": "Luxembourg",
+          "line": "B",
+          "lat": 48.84543415048055,
+          "lon": 2.3397628495604748,
+          "transfers": []
+        },
+        {
+          "id": "B_gentilly",
+          "name": "Gentilly",
+          "line": "B",
+          "lat": 48.81522993471663,
+          "lon": 2.3408911324445913,
+          "transfers": []
+        },
+        {
+          "id": "B_saint_michel",
+          "name": "Saint-Michel",
+          "line": "B",
+          "lat": 48.8521188826313,
+          "lon": 2.344021152055276,
+          "transfers": [
+            "4",
+            "C"
+          ]
+        },
+        {
+          "id": "B_châtelet_les_halles",
+          "name": "Châtelet-Les Halles",
+          "line": "B",
+          "lat": 48.86182227279822,
+          "lon": 2.347012687238857,
+          "transfers": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "id": "B_gare_du_nord",
+          "name": "Gare du Nord",
+          "line": "B",
+          "lat": 48.88175948915298,
+          "lon": 2.3575701934712794,
+          "transfers": [
+            "4",
+            "5",
+            "D"
+          ]
+        },
+        {
+          "id": "B_la_plaine_stade_de_france",
+          "name": "La Plaine-Stade de France",
+          "line": "B",
+          "lat": 48.91800820579265,
+          "lon": 2.3624707670552096,
+          "transfers": []
+        },
+        {
+          "id": "B_la_courneuve_aubervilliers",
+          "name": "La Courneuve-Aubervilliers",
+          "line": "B",
+          "lat": 48.92435387966089,
+          "lon": 2.3863882910649994,
+          "transfers": []
+        },
+        {
+          "id": "B_le_bourget",
+          "name": "Le Bourget",
+          "line": "B",
+          "lat": 48.93073957031782,
+          "lon": 2.4257914255599506,
+          "transfers": []
+        },
+        {
+          "id": "B_drancy",
+          "name": "Drancy",
+          "line": "B",
+          "lat": 48.93270621869977,
+          "lon": 2.4547663827660786,
+          "transfers": []
+        },
+        {
+          "id": "B_le_blanc_mesnil",
+          "name": "Le Blanc-Mesnil",
+          "line": "B",
+          "lat": 48.932305416069426,
+          "lon": 2.4756743708336106,
+          "transfers": []
+        },
+        {
+          "id": "B_aulnay_sous_bois",
+          "name": "Aulnay-sous-Bois",
+          "line": "B",
+          "lat": 48.93219600596225,
+          "lon": 2.4955131425843113,
+          "transfers": []
+        },
+        {
+          "id": "B_villepinte",
+          "name": "Villepinte",
+          "line": "B",
+          "lat": 48.96270951330074,
+          "lon": 2.5126446278199155,
+          "transfers": []
+        },
+        {
+          "id": "B_parc_des_expositions",
+          "name": "Parc des Expositions",
+          "line": "B",
+          "lat": 48.97342490721537,
+          "lon": 2.514360285533493,
+          "transfers": []
+        },
+        {
+          "id": "B_sevran_beaudottes",
+          "name": "Sevran-Beaudottes",
+          "line": "B",
+          "lat": 48.946893911145196,
+          "lon": 2.524779047057265,
+          "transfers": []
+        },
+        {
+          "id": "B_sevran_livry",
+          "name": "Sevran-Livry",
+          "line": "B",
+          "lat": 48.9362801856518,
+          "lon": 2.5347149747425237,
+          "transfers": []
+        },
+        {
+          "id": "B_aéroport_charles_de_gaulle_1",
+          "name": "Aéroport Charles De Gaulle 1",
+          "line": "B",
+          "lat": 49.00975645213871,
+          "lon": 2.5612326952254088,
+          "transfers": []
+        },
+        {
+          "id": "B_vert_galant",
+          "name": "Vert-Galant",
+          "line": "B",
+          "lat": 48.94418106597505,
+          "lon": 2.5664480169629975,
+          "transfers": []
+        },
+        {
+          "id": "B_aéroport_charles_de_gaulle_2_tgv",
+          "name": "Aéroport Charles De Gaulle 2-TGV",
+          "line": "B",
+          "lat": 49.00468746180598,
+          "lon": 2.5705894855245175,
+          "transfers": []
+        },
+        {
+          "id": "B_villeparisis_mitry_le_neuf",
+          "name": "Villeparisis-Mitry-le-Neuf",
+          "line": "B",
+          "lat": 48.95314838758288,
+          "lon": 2.6031353051188533,
+          "transfers": []
+        },
+        {
+          "id": "B_mitry_claye",
+          "name": "Mitry-Claye",
+          "line": "B",
+          "lat": 48.975858754020734,
+          "lon": 2.6424063023101882,
+          "transfers": []
+        }
+      ]
+    },
+    "C": {
+      "id": "C",
+      "code": "C",
+      "name": "RER C",
+      "mode": "rer",
+      "color": "#FFCE00",
+      "textColor": "#000000",
+      "avgInterstationSec": 180,
+      "stations": [
+        {
+          "id": "C_saint_martin_d_étampes",
+          "name": "Saint-Martin-d'Étampes",
+          "line": "C",
+          "lat": 48.42736258418389,
+          "lon": 2.14524659290311,
+          "transfers": []
+        },
+        {
+          "id": "C_étampes",
+          "name": "Étampes",
+          "line": "C",
+          "lat": 48.43692393764057,
+          "lon": 2.15953058756515,
+          "transfers": []
+        },
+        {
+          "id": "C_étréchy",
+          "name": "Étréchy",
+          "line": "C",
+          "lat": 48.493644578497026,
+          "lon": 2.1945817005256227,
+          "transfers": []
+        },
+        {
+          "id": "C_chamarande",
+          "name": "Chamarande",
+          "line": "C",
+          "lat": 48.51424587530065,
+          "lon": 2.215517811949586,
+          "transfers": []
+        },
+        {
+          "id": "C_lardy",
+          "name": "Lardy",
+          "line": "C",
+          "lat": 48.520403591070284,
+          "lon": 2.254739702427815,
+          "transfers": []
+        },
+        {
+          "id": "C_bouray",
+          "name": "Bouray",
+          "line": "C",
+          "lat": 48.532890103245,
+          "lon": 2.290082513840494,
+          "transfers": []
+        },
+        {
+          "id": "C_dourdan",
+          "name": "Dourdan",
+          "line": "C",
+          "lat": 48.53373283397754,
+          "lon": 2.0087718138738353,
+          "transfers": []
+        },
+        {
+          "id": "C_dourdan_la_forêt",
+          "name": "Dourdan-la-Forêt",
+          "line": "C",
+          "lat": 48.535620622584915,
+          "lon": 1.995901990362827,
+          "transfers": []
+        },
+        {
+          "id": "C_sermaise",
+          "name": "Sermaise",
+          "line": "C",
+          "lat": 48.53580650924405,
+          "lon": 2.0693815248874654,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_chéron",
+          "name": "Saint-Chéron",
+          "line": "C",
+          "lat": 48.55092668030315,
+          "lon": 2.1249373835377603,
+          "transfers": []
+        },
+        {
+          "id": "C_breuillet_village",
+          "name": "Breuillet-Village",
+          "line": "C",
+          "lat": 48.56432890676877,
+          "lon": 2.170377259160241,
+          "transfers": []
+        },
+        {
+          "id": "C_marolles_en_hurepoix",
+          "name": "Marolles-en-Hurepoix",
+          "line": "C",
+          "lat": 48.56559386282212,
+          "lon": 2.2909244684897137,
+          "transfers": []
+        },
+        {
+          "id": "C_breuillet",
+          "name": "Breuillet",
+          "line": "C",
+          "lat": 48.577508489432134,
+          "lon": 2.192063068770892,
+          "transfers": []
+        },
+        {
+          "id": "C_égly",
+          "name": "Égly",
+          "line": "C",
+          "lat": 48.582724688073775,
+          "lon": 2.223448833583512,
+          "transfers": []
+        },
+        {
+          "id": "C_arpajon",
+          "name": "Arpajon",
+          "line": "C",
+          "lat": 48.58600789080029,
+          "lon": 2.24107008090297,
+          "transfers": []
+        },
+        {
+          "id": "C_la_norville",
+          "name": "La Norville",
+          "line": "C",
+          "lat": 48.59111919975146,
+          "lon": 2.2662138531705516,
+          "transfers": []
+        },
+        {
+          "id": "C_brétigny",
+          "name": "Brétigny",
+          "line": "C",
+          "lat": 48.60674494894819,
+          "lon": 2.30205969158284,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_michel_sur_orge",
+          "name": "Saint-Michel-sur-Orge",
+          "line": "C",
+          "lat": 48.63587586133978,
+          "lon": 2.306833164014821,
+          "transfers": []
+        },
+        {
+          "id": "C_sainte_geneviève_des_bois",
+          "name": "Sainte-Geneviève-des-Bois",
+          "line": "C",
+          "lat": 48.652811401442946,
+          "lon": 2.312736251060259,
+          "transfers": []
+        },
+        {
+          "id": "C_épinay_sur_orge",
+          "name": "Épinay-sur-Orge",
+          "line": "C",
+          "lat": 48.66948372520834,
+          "lon": 2.332622929210673,
+          "transfers": []
+        },
+        {
+          "id": "C_savigny_sur_orge",
+          "name": "Savigny-sur-Orge",
+          "line": "C",
+          "lat": 48.67644665699776,
+          "lon": 2.352481401049301,
+          "transfers": []
+        },
+        {
+          "id": "C_juvisy",
+          "name": "Juvisy",
+          "line": "C",
+          "lat": 48.68976462238291,
+          "lon": 2.3828460994526015,
+          "transfers": [
+            "D"
+          ]
+        },
+        {
+          "id": "C_athis_mons",
+          "name": "Athis-Mons",
+          "line": "C",
+          "lat": 48.712628987476556,
+          "lon": 2.403633104908489,
+          "transfers": []
+        },
+        {
+          "id": "C_ablon",
+          "name": "Ablon",
+          "line": "C",
+          "lat": 48.725535304861275,
+          "lon": 2.419565024388338,
+          "transfers": []
+        },
+        {
+          "id": "C_massy_palaiseau",
+          "name": "Massy-Palaiseau",
+          "line": "C",
+          "lat": 48.725997092058705,
+          "lon": 2.2583229936114426,
+          "transfers": [
+            "B"
+          ]
+        },
+        {
+          "id": "C_massy_verrières",
+          "name": "Massy-Verrières",
+          "line": "C",
+          "lat": 48.73488814734546,
+          "lon": 2.274002404484446,
+          "transfers": [
+            "B"
+          ]
+        },
+        {
+          "id": "C_villeneuve_le_roi",
+          "name": "Villeneuve-le-Roi",
+          "line": "C",
+          "lat": 48.73983069943685,
+          "lon": 2.4263998204752246,
+          "transfers": []
+        },
+        {
+          "id": "C_rungis_la_fraternelle",
+          "name": "Rungis-La Fraternelle",
+          "line": "C",
+          "lat": 48.74019544820311,
+          "lon": 2.351633198172109,
+          "transfers": []
+        },
+        {
+          "id": "C_orly_ville",
+          "name": "Orly Ville",
+          "line": "C",
+          "lat": 48.741878705679234,
+          "lon": 2.4029086073682397,
+          "transfers": []
+        },
+        {
+          "id": "C_les_saules",
+          "name": "Les Saules",
+          "line": "C",
+          "lat": 48.7450721668942,
+          "lon": 2.417520977896589,
+          "transfers": []
+        },
+        {
+          "id": "C_chemin_d_antony",
+          "name": "Chemin d'Antony",
+          "line": "C",
+          "lat": 48.747941901887145,
+          "lon": 2.312711013515897,
+          "transfers": []
+        },
+        {
+          "id": "C_pont_de_rungis",
+          "name": "Pont de Rungis",
+          "line": "C",
+          "lat": 48.74834968236496,
+          "lon": 2.373111940704931,
+          "transfers": []
+        },
+        {
+          "id": "C_choisy_le_roi",
+          "name": "Choisy-le-Roi",
+          "line": "C",
+          "lat": 48.763786809551775,
+          "lon": 2.411386724936306,
+          "transfers": []
+        },
+        {
+          "id": "C_les_ardoines",
+          "name": "Les Ardoines",
+          "line": "C",
+          "lat": 48.78222618353031,
+          "lon": 2.4095902349857004,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_quentin_en_yvelines",
+          "name": "Saint-Quentin-en-Yvelines",
+          "line": "C",
+          "lat": 48.78739023829184,
+          "lon": 2.044621988534274,
+          "transfers": []
+        },
+        {
+          "id": "C_versailles_chantiers",
+          "name": "Versailles-Chantiers",
+          "line": "C",
+          "lat": 48.79513817936382,
+          "lon": 2.1351562241001183,
+          "transfers": []
+        },
+        {
+          "id": "C_porchefontaine",
+          "name": "Porchefontaine",
+          "line": "C",
+          "lat": 48.796528181175994,
+          "lon": 2.1523786602534685,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_cyr",
+          "name": "Saint-Cyr",
+          "line": "C",
+          "lat": 48.79870763528853,
+          "lon": 2.0718470059293983,
+          "transfers": []
+        },
+        {
+          "id": "C_chaville_vélizy",
+          "name": "Chaville-Vélizy",
+          "line": "C",
+          "lat": 48.79972882534432,
+          "lon": 2.1836841098543323,
+          "transfers": []
+        },
+        {
+          "id": "C_vitry_sur_seine",
+          "name": "Vitry-sur-Seine",
+          "line": "C",
+          "lat": 48.80020939834489,
+          "lon": 2.4027128171819325,
+          "transfers": []
+        },
+        {
+          "id": "C_versailles_château",
+          "name": "Versailles Château",
+          "line": "C",
+          "lat": 48.80021557813598,
+          "lon": 2.12904386737056,
+          "transfers": []
+        },
+        {
+          "id": "C_viroflay_rive_gauche",
+          "name": "Viroflay Rive Gauche",
+          "line": "C",
+          "lat": 48.800718463863554,
+          "lon": 2.17138981275648,
+          "transfers": []
+        },
+        {
+          "id": "C_meudon_val_fleury",
+          "name": "Meudon-Val-Fleury",
+          "line": "C",
+          "lat": 48.807492625780434,
+          "lon": 2.240883069336049,
+          "transfers": []
+        },
+        {
+          "id": "C_ivry_sur_seine",
+          "name": "Ivry-sur-Seine",
+          "line": "C",
+          "lat": 48.8139890520098,
+          "lon": 2.3916869716629403,
+          "transfers": []
+        },
+        {
+          "id": "C_issy",
+          "name": "Issy",
+          "line": "C",
+          "lat": 48.819343962606844,
+          "lon": 2.257893897515075,
+          "transfers": []
+        },
+        {
+          "id": "C_bibliothèque_françois_mitterrand",
+          "name": "Bibliothèque François Mitterrand",
+          "line": "C",
+          "lat": 48.82888070077776,
+          "lon": 2.3776970002695594,
+          "transfers": [
+            "14"
+          ]
+        },
+        {
+          "id": "C_issy_val_de_seine",
+          "name": "Issy-Val-de-Seine",
+          "line": "C",
+          "lat": 48.83059547623925,
+          "lon": 2.264069650250669,
+          "transfers": []
+        },
+        {
+          "id": "C_pont_du_garigliano",
+          "name": "Pont du Garigliano",
+          "line": "C",
+          "lat": 48.83908975543025,
+          "lon": 2.270458243787238,
+          "transfers": []
+        },
+        {
+          "id": "C_paris_austerlitz",
+          "name": "Paris Austerlitz",
+          "line": "C",
+          "lat": 48.84252802768385,
+          "lon": 2.365433383353061,
+          "transfers": []
+        },
+        {
+          "id": "C_javel",
+          "name": "Javel",
+          "line": "C",
+          "lat": 48.84715690155829,
+          "lon": 2.278036281996107,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_michel",
+          "name": "Saint-Michel",
+          "line": "C",
+          "lat": 48.85353290072013,
+          "lon": 2.3452883321974265,
+          "transfers": [
+            "4",
+            "B"
+          ]
+        },
+        {
+          "id": "C_avenue_du_président_kennedy",
+          "name": "Avenue du Président Kennedy",
+          "line": "C",
+          "lat": 48.85364805716925,
+          "lon": 2.2794870649628662,
+          "transfers": []
+        },
+        {
+          "id": "C_champ_de_mars",
+          "name": "Champ de Mars",
+          "line": "C",
+          "lat": 48.85645721154192,
+          "lon": 2.2898035182588026,
+          "transfers": []
+        },
+        {
+          "id": "C_boulainvilliers",
+          "name": "Boulainvilliers",
+          "line": "C",
+          "lat": 48.85697199584884,
+          "lon": 2.2747933246089778,
+          "transfers": []
+        },
+        {
+          "id": "C_musée_d_orsay",
+          "name": "Musée d'Orsay",
+          "line": "C",
+          "lat": 48.86035143402652,
+          "lon": 2.3267597744420097,
+          "transfers": []
+        },
+        {
+          "id": "C_pont_de_l_alma",
+          "name": "Pont de l'Alma",
+          "line": "C",
+          "lat": 48.86266245169462,
+          "lon": 2.3009899693867655,
+          "transfers": []
+        },
+        {
+          "id": "C_invalides",
+          "name": "Invalides",
+          "line": "C",
+          "lat": 48.862884804555264,
+          "lon": 2.312513554925956,
+          "transfers": [
+            "13",
+            "8"
+          ]
+        },
+        {
+          "id": "C_avenue_henri_martin",
+          "name": "Avenue Henri Martin",
+          "line": "C",
+          "lat": 48.865462357084006,
+          "lon": 2.27215938191982,
+          "transfers": []
+        },
+        {
+          "id": "C_avenue_foch",
+          "name": "Avenue Foch",
+          "line": "C",
+          "lat": 48.86983048899667,
+          "lon": 2.2748081536422293,
+          "transfers": []
+        },
+        {
+          "id": "C_neuilly_porte_maillot",
+          "name": "Neuilly Porte Maillot",
+          "line": "C",
+          "lat": 48.87790843816014,
+          "lon": 2.284431219917173,
+          "transfers": []
+        },
+        {
+          "id": "C_pereire_levallois",
+          "name": "Pereire-Levallois",
+          "line": "C",
+          "lat": 48.886041399916714,
+          "lon": 2.29927910238064,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "C_porte_de_clichy",
+          "name": "Porte de Clichy",
+          "line": "C",
+          "lat": 48.894168386212215,
+          "lon": 2.3155992205467646,
+          "transfers": [
+            "13",
+            "14"
+          ]
+        },
+        {
+          "id": "C_saint_ouen",
+          "name": "Saint-Ouen",
+          "line": "C",
+          "lat": 48.90456638990133,
+          "lon": 2.322626368334326,
+          "transfers": [
+            "14"
+          ]
+        },
+        {
+          "id": "C_les_grésillons",
+          "name": "Les Grésillons",
+          "line": "C",
+          "lat": 48.92087280435688,
+          "lon": 2.313835382457918,
+          "transfers": []
+        },
+        {
+          "id": "C_gennevilliers",
+          "name": "Gennevilliers",
+          "line": "C",
+          "lat": 48.93289616644896,
+          "lon": 2.307943234075199,
+          "transfers": []
+        },
+        {
+          "id": "C_épinay_sur_seine",
+          "name": "Épinay-sur-Seine",
+          "line": "C",
+          "lat": 48.95349520338,
+          "lon": 2.3023468035920613,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_gratien",
+          "name": "Saint-Gratien",
+          "line": "C",
+          "lat": 48.96358968487332,
+          "lon": 2.2859307182089394,
+          "transfers": []
+        },
+        {
+          "id": "C_ermont_eaubonne",
+          "name": "Ermont-Eaubonne",
+          "line": "C",
+          "lat": 48.98064610042613,
+          "lon": 2.2720847727476308,
+          "transfers": []
+        },
+        {
+          "id": "C_cernay",
+          "name": "Cernay",
+          "line": "C",
+          "lat": 48.98500470125943,
+          "lon": 2.2574741572507135,
+          "transfers": []
+        },
+        {
+          "id": "C_franconville_le_plessis_bouchard",
+          "name": "Franconville-Le Plessis-Bouchard",
+          "line": "C",
+          "lat": 48.99371348038616,
+          "lon": 2.234276393996634,
+          "transfers": []
+        },
+        {
+          "id": "C_montigny_beauchamp",
+          "name": "Montigny-Beauchamp",
+          "line": "C",
+          "lat": 49.007767719270376,
+          "lon": 2.1965029019131315,
+          "transfers": []
+        },
+        {
+          "id": "C_pierrelaye",
+          "name": "Pierrelaye",
+          "line": "C",
+          "lat": 49.01913673984255,
+          "lon": 2.154663485640918,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_ouen_l_aumône_liesse",
+          "name": "Saint-Ouen-l'Aumône-Liesse",
+          "line": "C",
+          "lat": 49.033987636271796,
+          "lon": 2.128263873924075,
+          "transfers": []
+        },
+        {
+          "id": "C_saint_ouen_l_aumône",
+          "name": "Saint-Ouen-l'Aumône",
+          "line": "C",
+          "lat": 49.04531164835058,
+          "lon": 2.105110703444706,
+          "transfers": []
+        },
+        {
+          "id": "C_pontoise",
+          "name": "Pontoise",
+          "line": "C",
+          "lat": 49.046645762641425,
+          "lon": 2.0951950672262694,
+          "transfers": []
+        }
+      ]
+    },
+    "D": {
+      "id": "D",
+      "code": "D",
+      "name": "RER D",
+      "mode": "rer",
+      "color": "#00643C",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 180,
+      "stations": [
+        {
+          "id": "D_malesherbes",
+          "name": "Malesherbes",
+          "line": "D",
+          "lat": 48.29359176873126,
+          "lon": 2.4011338944296847,
+          "transfers": [
+            "3"
+          ]
+        },
+        {
+          "id": "D_boigneville",
+          "name": "Boigneville",
+          "line": "D",
+          "lat": 48.34166354461911,
+          "lon": 2.3788154433118867,
+          "transfers": []
+        },
+        {
+          "id": "D_buno_gironville",
+          "name": "Buno-Gironville",
+          "line": "D",
+          "lat": 48.37138329230326,
+          "lon": 2.387209797198097,
+          "transfers": []
+        },
+        {
+          "id": "D_maisse",
+          "name": "Maisse",
+          "line": "D",
+          "lat": 48.39364154774102,
+          "lon": 2.393410724066736,
+          "transfers": []
+        },
+        {
+          "id": "D_boutigny",
+          "name": "Boutigny",
+          "line": "D",
+          "lat": 48.4344906128632,
+          "lon": 2.376672818507089,
+          "transfers": []
+        },
+        {
+          "id": "D_la_ferté_alais",
+          "name": "La Ferté-Alais",
+          "line": "D",
+          "lat": 48.48551429982301,
+          "lon": 2.352193814586941,
+          "transfers": []
+        },
+        {
+          "id": "D_vosves",
+          "name": "Vosves",
+          "line": "D",
+          "lat": 48.5151514541414,
+          "lon": 2.599304265919261,
+          "transfers": []
+        },
+        {
+          "id": "D_melun",
+          "name": "Melun",
+          "line": "D",
+          "lat": 48.52724332146019,
+          "lon": 2.6549902821418874,
+          "transfers": []
+        },
+        {
+          "id": "D_boissise_le_roi",
+          "name": "Boissise-le-Roi",
+          "line": "D",
+          "lat": 48.52974691857676,
+          "lon": 2.57207366273574,
+          "transfers": []
+        },
+        {
+          "id": "D_ballancourt",
+          "name": "Ballancourt",
+          "line": "D",
+          "lat": 48.53150198648704,
+          "lon": 2.3705184977369074,
+          "transfers": []
+        },
+        {
+          "id": "D_ponthierry_pringy",
+          "name": "Ponthierry-Pringy",
+          "line": "D",
+          "lat": 48.53513976698975,
+          "lon": 2.5443489503687866,
+          "transfers": []
+        },
+        {
+          "id": "D_le_mée",
+          "name": "Le Mée",
+          "line": "D",
+          "lat": 48.53877525662799,
+          "lon": 2.6255221550663004,
+          "transfers": []
+        },
+        {
+          "id": "D_cesson",
+          "name": "Cesson",
+          "line": "D",
+          "lat": 48.564949495671264,
+          "lon": 2.5945518160076104,
+          "transfers": []
+        },
+        {
+          "id": "D_saint_fargeau",
+          "name": "Saint-Fargeau",
+          "line": "D",
+          "lat": 48.56507294103649,
+          "lon": 2.542609449806103,
+          "transfers": [
+            "3bis"
+          ]
+        },
+        {
+          "id": "D_le_coudray_montceaux",
+          "name": "Le Coudray-Montceaux",
+          "line": "D",
+          "lat": 48.56611782073655,
+          "lon": 2.492713002881574,
+          "transfers": []
+        },
+        {
+          "id": "D_mennecy",
+          "name": "Mennecy",
+          "line": "D",
+          "lat": 48.57059685871947,
+          "lon": 2.432098533660354,
+          "transfers": []
+        },
+        {
+          "id": "D_le_plessis_chenet",
+          "name": "Le Plessis-Chenet",
+          "line": "D",
+          "lat": 48.57380779355916,
+          "lon": 2.4794691696020794,
+          "transfers": []
+        },
+        {
+          "id": "D_moulin_galant",
+          "name": "Moulin-Galant",
+          "line": "D",
+          "lat": 48.587153907159696,
+          "lon": 2.4734903663442216,
+          "transfers": []
+        },
+        {
+          "id": "D_villabé",
+          "name": "Villabé",
+          "line": "D",
+          "lat": 48.59281219034108,
+          "lon": 2.4615501808975866,
+          "transfers": []
+        },
+        {
+          "id": "D_savigny_le_temple_nandy",
+          "name": "Savigny-le-Temple-Nandy",
+          "line": "D",
+          "lat": 48.59556383799205,
+          "lon": 2.5839477110612483,
+          "transfers": []
+        },
+        {
+          "id": "D_essonnes_robinson",
+          "name": "Essonnes-Robinson",
+          "line": "D",
+          "lat": 48.60555582637873,
+          "lon": 2.4624564927797943,
+          "transfers": []
+        },
+        {
+          "id": "D_corbeil_essonnes",
+          "name": "Corbeil-Essonnes",
+          "line": "D",
+          "lat": 48.61342791359504,
+          "lon": 2.4729336504590442,
+          "transfers": []
+        },
+        {
+          "id": "D_le_bras_de_fer",
+          "name": "Le Bras-de-Fer",
+          "line": "D",
+          "lat": 48.62333224107257,
+          "lon": 2.451409095593676,
+          "transfers": []
+        },
+        {
+          "id": "D_évry_courcouronnes",
+          "name": "Évry Courcouronnes",
+          "line": "D",
+          "lat": 48.6259013949166,
+          "lon": 2.4301553860117577,
+          "transfers": []
+        },
+        {
+          "id": "D_lieusaint_moissy",
+          "name": "Lieusaint-Moissy",
+          "line": "D",
+          "lat": 48.62837555172412,
+          "lon": 2.569583548236863,
+          "transfers": []
+        },
+        {
+          "id": "D_évry",
+          "name": "Évry",
+          "line": "D",
+          "lat": 48.63426831236927,
+          "lon": 2.4525733922724466,
+          "transfers": []
+        },
+        {
+          "id": "D_orangis_bois_de_l_epine",
+          "name": "Orangis-Bois de l'Epine",
+          "line": "D",
+          "lat": 48.63635136710226,
+          "lon": 2.4077962861742055,
+          "transfers": []
+        },
+        {
+          "id": "D_grand_bourg",
+          "name": "Grand-Bourg",
+          "line": "D",
+          "lat": 48.64848911258729,
+          "lon": 2.435330530181301,
+          "transfers": []
+        },
+        {
+          "id": "D_grigny_centre",
+          "name": "Grigny-Centre",
+          "line": "D",
+          "lat": 48.65484933543029,
+          "lon": 2.3967835034155387,
+          "transfers": []
+        },
+        {
+          "id": "D_ris_orangis",
+          "name": "Ris-Orangis",
+          "line": "D",
+          "lat": 48.65897542383038,
+          "lon": 2.415206841330062,
+          "transfers": []
+        },
+        {
+          "id": "D_combs_la_ville___quincy",
+          "name": "Combs-la-Ville - Quincy",
+          "line": "D",
+          "lat": 48.66790196105002,
+          "lon": 2.547548045814365,
+          "transfers": []
+        },
+        {
+          "id": "D_viry_châtillon",
+          "name": "Viry-Châtillon",
+          "line": "D",
+          "lat": 48.67609243396598,
+          "lon": 2.386783798391894,
+          "transfers": []
+        },
+        {
+          "id": "D_boussy_saint_antoine",
+          "name": "Boussy-Saint-Antoine",
+          "line": "D",
+          "lat": 48.68101661634303,
+          "lon": 2.5331306565712377,
+          "transfers": []
+        },
+        {
+          "id": "D_juvisy",
+          "name": "Juvisy",
+          "line": "D",
+          "lat": 48.68956725696484,
+          "lon": 2.383833358799735,
+          "transfers": [
+            "C"
+          ]
+        },
+        {
+          "id": "D_brunoy",
+          "name": "Brunoy",
+          "line": "D",
+          "lat": 48.699106946954494,
+          "lon": 2.5066769825472877,
+          "transfers": []
+        },
+        {
+          "id": "D_yerres",
+          "name": "Yerres",
+          "line": "D",
+          "lat": 48.70661093569883,
+          "lon": 2.4842425564350665,
+          "transfers": []
+        },
+        {
+          "id": "D_vigneux_sur_seine",
+          "name": "Vigneux-sur-Seine",
+          "line": "D",
+          "lat": 48.70812051425431,
+          "lon": 2.4138711489927243,
+          "transfers": []
+        },
+        {
+          "id": "D_montgeron_crosne",
+          "name": "Montgeron-Crosne",
+          "line": "D",
+          "lat": 48.70823782858172,
+          "lon": 2.462282244689791,
+          "transfers": []
+        },
+        {
+          "id": "D_villeneuve_saint_georges",
+          "name": "Villeneuve-Saint-Georges",
+          "line": "D",
+          "lat": 48.73063829288889,
+          "lon": 2.4462264454390077,
+          "transfers": []
+        },
+        {
+          "id": "D_villeneuve_triage",
+          "name": "Villeneuve-Triage",
+          "line": "D",
+          "lat": 48.74450070215092,
+          "lon": 2.4386683407782246,
+          "transfers": []
+        },
+        {
+          "id": "D_créteil_pompadour",
+          "name": "Créteil Pompadour",
+          "line": "D",
+          "lat": 48.77126603812133,
+          "lon": 2.4353063397063197,
+          "transfers": []
+        },
+        {
+          "id": "D_le_vert_de_maisons",
+          "name": "Le Vert de Maisons",
+          "line": "D",
+          "lat": 48.78846667355204,
+          "lon": 2.432243533360797,
+          "transfers": []
+        },
+        {
+          "id": "D_maisons_alfort_alfortville",
+          "name": "Maisons-Alfort-Alfortville",
+          "line": "D",
+          "lat": 48.802049380324235,
+          "lon": 2.4264824084840444,
+          "transfers": []
+        },
+        {
+          "id": "D_gare_de_lyon",
+          "name": "Gare de Lyon",
+          "line": "D",
+          "lat": 48.84377257685151,
+          "lon": 2.373916469806701,
+          "transfers": [
+            "1",
+            "14",
+            "A"
+          ]
+        },
+        {
+          "id": "D_châtelet_les_halles",
+          "name": "Châtelet-Les Halles",
+          "line": "D",
+          "lat": 48.86182227279822,
+          "lon": 2.347012687238857,
+          "transfers": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "id": "D_gare_du_nord",
+          "name": "Gare du Nord",
+          "line": "D",
+          "lat": 48.88175948915298,
+          "lon": 2.3575701934712794,
+          "transfers": [
+            "4",
+            "5",
+            "B"
+          ]
+        },
+        {
+          "id": "D_stade_de_france_saint_denis",
+          "name": "Stade de France-Saint-Denis",
+          "line": "D",
+          "lat": 48.917567176584974,
+          "lon": 2.35038953789017,
+          "transfers": []
+        },
+        {
+          "id": "D_saint_denis",
+          "name": "Saint-Denis",
+          "line": "D",
+          "lat": 48.93445554506165,
+          "lon": 2.3456043781964895,
+          "transfers": []
+        },
+        {
+          "id": "D_pierrefitte_stains",
+          "name": "Pierrefitte Stains",
+          "line": "D",
+          "lat": 48.96375542962059,
+          "lon": 2.3721031384028706,
+          "transfers": []
+        },
+        {
+          "id": "D_garges_sarcelles",
+          "name": "Garges-Sarcelles",
+          "line": "D",
+          "lat": 48.976747848294224,
+          "lon": 2.3905936526418348,
+          "transfers": []
+        },
+        {
+          "id": "D_villiers_le_bel_gonesse_arnouville",
+          "name": "Villiers-le-Bel-Gonesse-Arnouville",
+          "line": "D",
+          "lat": 48.993777146892995,
+          "lon": 2.416187488927286,
+          "transfers": []
+        },
+        {
+          "id": "D_goussainville",
+          "name": "Goussainville",
+          "line": "D",
+          "lat": 49.023161999031345,
+          "lon": 2.4621689661354353,
+          "transfers": []
+        },
+        {
+          "id": "D_les_noues",
+          "name": "Les Noues",
+          "line": "D",
+          "lat": 49.03318276903154,
+          "lon": 2.4780333651154867,
+          "transfers": []
+        },
+        {
+          "id": "D_louvres",
+          "name": "Louvres",
+          "line": "D",
+          "lat": 49.04932560088594,
+          "lon": 2.50175806584646,
+          "transfers": []
+        },
+        {
+          "id": "D_survilliers_fosses",
+          "name": "Survilliers-Fosses",
+          "line": "D",
+          "lat": 49.09958693919397,
+          "lon": 2.525531713992357,
+          "transfers": []
+        },
+        {
+          "id": "D_la_borne_blanche",
+          "name": "La Borne Blanche",
+          "line": "D",
+          "lat": 49.12620996065868,
+          "lon": 2.5070138416039676,
+          "transfers": []
+        },
+        {
+          "id": "D_orry_la_ville_coye_la_forêt",
+          "name": "Orry-la-Ville-Coye-la-Forêt",
+          "line": "D",
+          "lat": 49.13828637527228,
+          "lon": 2.4901789854211933,
+          "transfers": []
+        },
+        {
+          "id": "D_chantilly_gouvieux",
+          "name": "Chantilly-Gouvieux",
+          "line": "D",
+          "lat": 49.187087205196164,
+          "lon": 2.4595491188447562,
+          "transfers": []
+        },
+        {
+          "id": "D_creil",
+          "name": "Creil",
+          "line": "D",
+          "lat": 49.26394414450564,
+          "lon": 2.468914115351035,
+          "transfers": []
+        }
+      ]
+    },
+    "E": {
+      "id": "E",
+      "code": "E",
+      "name": "RER E",
+      "mode": "rer",
+      "color": "#A0006E",
+      "textColor": "#FFFFFF",
+      "avgInterstationSec": 160,
+      "stations": [
+        {
+          "id": "E_nanterre___la_folie",
+          "name": "Nanterre - La Folie",
+          "line": "E",
+          "lat": 48.89758664840759,
+          "lon": 2.223738843023631,
+          "transfers": []
+        },
+        {
+          "id": "E_la_défense",
+          "name": "La Défense",
+          "line": "E",
+          "lat": 48.892864970520485,
+          "lon": 2.239568171217248,
+          "transfers": [
+            "1",
+            "A"
+          ]
+        },
+        {
+          "id": "E_porte_maillot",
+          "name": "Porte Maillot",
+          "line": "E",
+          "lat": 48.87793268655665,
+          "lon": 2.282976188020939,
+          "transfers": [
+            "1"
+          ]
+        },
+        {
+          "id": "E_haussmann_saint_lazare",
+          "name": "Haussmann-Saint-Lazare",
+          "line": "E",
+          "lat": 48.87502925640396,
+          "lon": 2.3267224755800484,
+          "transfers": []
+        },
+        {
+          "id": "E_magenta",
+          "name": "Magenta",
+          "line": "E",
+          "lat": 48.8807752047933,
+          "lon": 2.3587329590881603,
+          "transfers": []
+        },
+        {
+          "id": "E_rosa_parks",
+          "name": "Rosa Parks",
+          "line": "E",
+          "lat": 48.896581128615665,
+          "lon": 2.3738190054032082,
+          "transfers": []
+        },
+        {
+          "id": "E_pantin",
+          "name": "Pantin",
+          "line": "E",
+          "lat": 48.898112306280574,
+          "lon": 2.4003617031591737,
+          "transfers": []
+        },
+        {
+          "id": "E_noisy_le_sec",
+          "name": "Noisy-le-Sec",
+          "line": "E",
+          "lat": 48.896652451144234,
+          "lon": 2.4583634120162956,
+          "transfers": []
+        },
+        {
+          "id": "E_bondy",
+          "name": "Bondy",
+          "line": "E",
+          "lat": 48.89395181173638,
+          "lon": 2.480205915261002,
+          "transfers": []
+        },
+        {
+          "id": "E_rosny_bois_perrier",
+          "name": "Rosny-Bois-Perrier",
+          "line": "E",
+          "lat": 48.8825279245354,
+          "lon": 2.48121345768373,
+          "transfers": [
+            "11"
+          ]
+        },
+        {
+          "id": "E_rosny_sous_bois",
+          "name": "Rosny-sous-Bois",
+          "line": "E",
+          "lat": 48.86991241918612,
+          "lon": 2.4857611406117885,
+          "transfers": []
+        },
+        {
+          "id": "E_val_de_fontenay",
+          "name": "Val de Fontenay",
+          "line": "E",
+          "lat": 48.854268993635664,
+          "lon": 2.4891674609480123,
+          "transfers": [
+            "A"
+          ]
+        },
+        {
+          "id": "E_nogent_le_perreux",
+          "name": "Nogent-le-Perreux",
+          "line": "E",
+          "lat": 48.839341939180606,
+          "lon": 2.494188055346214,
+          "transfers": []
+        },
+        {
+          "id": "E_les_boullereaux_champigny",
+          "name": "Les Boullereaux-Champigny",
+          "line": "E",
+          "lat": 48.824848569499224,
+          "lon": 2.5118555534510043,
+          "transfers": []
+        },
+        {
+          "id": "E_le_raincy_villemomble_montfermeil",
+          "name": "Le Raincy-Villemomble-Montfermeil",
+          "line": "E",
+          "lat": 48.88886574230655,
+          "lon": 2.513157532747912,
+          "transfers": []
+        },
+        {
+          "id": "E_gagny",
+          "name": "Gagny",
+          "line": "E",
+          "lat": 48.88373428097757,
+          "lon": 2.5254342507658407,
+          "transfers": []
+        },
+        {
+          "id": "E_villiers_sur_marne___le_plessis_trévise",
+          "name": "Villiers-sur-Marne - Le Plessis-Trévise",
+          "line": "E",
+          "lat": 48.82326663412438,
+          "lon": 2.542679794016155,
+          "transfers": []
+        },
+        {
+          "id": "E_le_chénay_gagny",
+          "name": "Le Chénay-Gagny",
+          "line": "E",
+          "lat": 48.877157839703116,
+          "lon": 2.5528816497808293,
+          "transfers": []
+        },
+        {
+          "id": "E_les_yvris_noisy_le_grand",
+          "name": "Les Yvris-Noisy-le-Grand",
+          "line": "E",
+          "lat": 48.82315185583434,
+          "lon": 2.5798372539117804,
+          "transfers": []
+        },
+        {
+          "id": "E_chelles_gournay",
+          "name": "Chelles-Gournay",
+          "line": "E",
+          "lat": 48.87414408301472,
+          "lon": 2.5833311580554112,
+          "transfers": []
+        },
+        {
+          "id": "E_émerainville_pontault_combault",
+          "name": "Émerainville-Pontault-Combault",
+          "line": "E",
+          "lat": 48.80584078961154,
+          "lon": 2.619194412455854,
+          "transfers": []
+        },
+        {
+          "id": "E_roissy_en_brie",
+          "name": "Roissy-en-Brie",
+          "line": "E",
+          "lat": 48.79565482141238,
+          "lon": 2.6503876684415544,
+          "transfers": []
+        },
+        {
+          "id": "E_ozoir_la_ferrière",
+          "name": "Ozoir-la-Ferrière",
+          "line": "E",
+          "lat": 48.77077891706005,
+          "lon": 2.6902527821957567,
+          "transfers": []
+        },
+        {
+          "id": "E_gretz_armainvilliers",
+          "name": "Gretz-Armainvilliers",
+          "line": "E",
+          "lat": 48.746452320704606,
+          "lon": 2.727229371429969,
+          "transfers": []
+        },
+        {
+          "id": "E_tournan",
+          "name": "Tournan",
+          "line": "E",
+          "lat": 48.7394872073021,
+          "lon": 2.758824548674893,
+          "transfers": []
+        }
+      ]
+    }
+  },
+  "defaultTransferSec": 180,
+  "complexHubsTransferSec": {
+    "Châtelet": 360,
+    "Châtelet - Les Halles": 360,
+    "Gare de Lyon": 300,
+    "Montparnasse-Bienvenüe": 360,
+    "Saint-Lazare": 300,
+    "Nation": 240,
+    "Gare du Nord": 300,
+    "République": 240
+  }
+}
