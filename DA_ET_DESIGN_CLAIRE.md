@@ -68,3 +68,26 @@ L'image fournie par Melvin montre des écrans de smartphones haut de gamme avec 
 | **Dark Obsidian** (Défaut) | `#000000` / `#0A0C14` | `#121522` | Violet `#8B5CF6` & Orange `#FF7700` | Épuré, contraste OLED infini, style Apple Dark |
 | **Light Studio** | `#F8F9FD` | `#FFFFFF` | Violet `#7C3AED` & Orange `#EA580C` | Lumineux, propre, éditorial façon magazine moderne |
 | **Cyber Violet/Orange** | `#0D071E` | `#170D30` | Néon Violet `#A855F7` & Sunset `#FB923C` | Vibrant, punchy, esprit e-sport & nocturne |
+
+---
+
+## 4. Gamification "Zero-Friction" & Carte Vectorielle 2.5D (Phase 2 Validée)
+
+*Arbitrage Melvin × Le Docteur × Claire : Zéro Three.js (préservation batterie 6h+), zéro mini-jeu bloquant dans les couloirs, 100% action rapide + récompense visuelle.*
+
+1. **Carte Vectorielle Animée « Territoire Conquis » (SVG 2.5D) :**
+   - Basée sur les tracés schématiques officiels IDFM (`traces-du-reseau-de-transport-ferre-dile-de-france-schematique` + `schema_gares-gf`).
+   - Lignes non parcourues en filigrane sombre (`opacity: 0.16`), lignes complétées illuminées avec halo néon de leur couleur RATP, ligne en cours animée par une impulsion sur rail.
+   - Toggle **2D Tactique / Perspective 2.5D** en pur CSS GPU (`perspective` + `rotateX`) sans WebGL.
+   - Switch **Paris Intra-Muros (Métro)** / **Grand Paris (RER)**.
+
+2. **Duel contre le Fantôme RATP (Ghost Bar) :**
+   - Piste horizontale épurée comparant en direct ton avancée vs le train fantôme théorique.
+
+3. **XP, Rangs & Combo Streak 🔥 :**
+   - Progression persistante du joueur (*Voyageur Curieux* ➔ *Légende du Grand Chelem*).
+   - Multiplicateur de série (`x1.0` à `x3.0`) récompensant la régularité sans ralentir la prise de décision.
+
+4. **Sound Design Synthétique Offline (Web Audio API) :**
+   - Retours audio tactiles légers (style borne Navigo / arcade) générés localement, avec bouton **Mute** instantané dans le Header.
+

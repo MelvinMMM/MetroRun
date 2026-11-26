@@ -1,18 +1,22 @@
 'use client';
 
 import React, { useState } from 'react';
+import { PlayerProfile } from '@/domain/gamification';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
+import { SoundEngine } from '@/application/sound-engine';
 import { StoryLineCarousel } from './StoryLineCarousel';
 import { StationPicker } from './StationPicker';
 import { SubwayPlate } from './SubwayPlate';
 import { PillButton } from './PillButton';
+import { PlayerRankCard } from './PlayerRankCard';
 import { Play, Flame, ShieldCheck, Zap } from 'lucide-react';
 
 interface StartRunViewProps {
   onStart: (lineCode: string, stationName: string) => void;
+  profile: PlayerProfile;
 }
 
-export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
+export const StartRunView: React.FC<StartRunViewProps> = ({ onStart, profile }) => {
   const lines = transitRepository.getAllLines();
   const [selectedLineCode, setSelectedLineCode] = useState<string>('1');
   const [selectedStationName, setSelectedStationName] = useState<string>('La Défense');
@@ -21,11 +25,17 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
   const currentStations = currentLine ? currentLine.stations : [];
 
   const handleSelectLine = (code: string) => {
+    SoundEngine.playTap();
     setSelectedLineCode(code);
     const line = transitRepository.getLineByCode(code);
     if (line && line.stations.length > 0) {
       setSelectedStationName(line.stations[0].name);
     }
+  };
+
+  const handleSelectStation = (stationName: string) => {
+    SoundEngine.playTap();
+    setSelectedStationName(stationName);
   };
 
   const handleStart = () => {
@@ -51,7 +61,10 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
         </div>
       </div>
 
-      {/* 2. Carrousel Story Chips des Lignes (Référence Figma exacte) */}
+      {/* 2. Carte Rang & XP Joueur */}
+      <PlayerRankCard profile={profile} />
+
+      {/* 3. Carrousel Story Chips des Lignes (Référence Figma exacte) */}
       <div className="space-y-1">
         <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400 block px-1">
           Ligne de départ
@@ -63,7 +76,7 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
         />
       </div>
 
-      {/* 3. Grande Carte Hero (Rounded-3xl) */}
+      {/* 4. Grande Carte Hero (Rounded-3xl) */}
       <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-2xl space-y-3.5 relative overflow-hidden">
         <div className="absolute -top-10 -right-10 w-28 h-28 bg-violet-600/15 rounded-full blur-2xl pointer-events-none" />
 
@@ -77,7 +90,7 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
         <StationPicker
           stations={currentStations}
           selectedStation={selectedStationName}
-          onSelectStation={setSelectedStationName}
+          onSelectStation={handleSelectStation}
           label="Changer de station de départ :"
           placeholder="Rechercher une gare..."
         />
@@ -93,7 +106,7 @@ export const StartRunView: React.FC<StartRunViewProps> = ({ onStart }) => {
           </div>
         </div>
 
-        {/* 4. Bouton Pill Signature (Référence Figma bouton rose/violet arrondi) */}
+        {/* 5. Bouton Pill Signature */}
         <PillButton
           label="Enclencher le Speedrun"
           icon={<Play className="w-4 h-4 fill-current" />}

@@ -2,13 +2,23 @@
 
 import React, { useState } from 'react';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
+import { SoundEngine } from '@/application/sound-engine';
 import { StoryLineCarousel } from './StoryLineCarousel';
+import { AnimatedMetroMap } from './AnimatedMetroMap';
 import { LineBadge } from './LineBadge';
 import { Search, MapPin, ChevronRight } from 'lucide-react';
 
-export const LinesCatalogView: React.FC = () => {
+interface LinesCatalogViewProps {
+  conqueredLines?: string[];
+  activeRunLineCode?: string;
+}
+
+export const LinesCatalogView: React.FC<LinesCatalogViewProps> = ({
+  conqueredLines = [],
+  activeRunLineCode,
+}) => {
   const lines = transitRepository.getAllLines();
-  const [selectedLineCode, setSelectedLineCode] = useState<string>('1');
+  const [selectedLineCode, setSelectedLineCode] = useState<string>(activeRunLineCode || '1');
   const [search, setSearch] = useState('');
 
   const activeLine = transitRepository.getLineByCode(selectedLineCode);
@@ -18,26 +28,39 @@ export const LinesCatalogView: React.FC = () => {
     s.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  const handleSelectLine = (code: string) => {
+    SoundEngine.playTap();
+    setSelectedLineCode(code);
+  };
+
   return (
     <div className="flex flex-col gap-4 pb-28 pt-2">
       {/* En-tête de page type iOS */}
       <div>
         <h2 className="text-2xl font-black text-white tracking-tight">
-          Lignes & Stations
+          Carte & Lignes IDF
         </h2>
         <p className="text-xs text-slate-400 mt-0.5">
-          Explore les 21 lignes officielles du réseau et leurs correspondances.
+          Illumine les 21 lignes officielles au fil de tes conquêtes.
         </p>
       </div>
 
-      {/* Carrousel Story des Lignes (Mockup Figma) */}
+      {/* Carte Vectorielle Animée 2.5D ("Territoire Conquis") */}
+      <AnimatedMetroMap
+        conqueredLines={conqueredLines}
+        activeLineCode={activeRunLineCode}
+        selectedLineCode={selectedLineCode}
+        onSelectLine={handleSelectLine}
+      />
+
+      {/* Carrousel Story des Lignes */}
       <StoryLineCarousel
         lines={lines}
         selectedLineCode={selectedLineCode}
-        onSelectLine={setSelectedLineCode}
+        onSelectLine={handleSelectLine}
       />
 
-      {/* Carte Résumé de la Ligne Active */}
+      {/* Carte Résumé de la Ligne Sélectionnée */}
       {activeLine && (
         <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 shadow-xl space-y-3">
           <div className="flex items-center justify-between">
@@ -52,7 +75,6 @@ export const LinesCatalogView: React.FC = () => {
             </div>
           </div>
 
-          {/* Recherche dans la ligne */}
           <div className="relative">
             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
@@ -64,8 +86,7 @@ export const LinesCatalogView: React.FC = () => {
             />
           </div>
 
-          {/* Liste des stations avec puces de correspondances */}
-          <div className="max-h-64 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
+          <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
             {filteredStations.map(st => (
               <div
                 key={st.id}

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Run, IncidentCategory } from '@/domain/types';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
 import { SplitTimer } from './SplitTimer';
+import { GhostDuelBar } from './GhostDuelBar';
 import { StationStrip } from './StationStrip';
 import { SubwayPlate } from './SubwayPlate';
 import { StationPicker } from './StationPicker';
@@ -67,6 +68,13 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         runStartTime={run.startTime}
         currentSegment={currentSegment}
         isOverdue={isOverdue}
+      />
+
+      {/* 1b. Duel contre le Fantôme RATP & Combo */}
+      <GhostDuelBar
+        currentSegment={currentSegment}
+        currentStreak={run.currentStreak || 0}
+        runXp={run.xpEarned || 0}
       />
 
       {/* 2. Bandeau Lumineux de Rame Dynamique (Stations LED) */}

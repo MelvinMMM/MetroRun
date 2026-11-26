@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import { useSpeedrun } from '@/presentation/hooks/useSpeedrun';
+import { usePlayerProfile } from '@/presentation/hooks/usePlayerProfile';
 import { useTheme } from '@/presentation/hooks/useTheme';
 import { Header } from '@/presentation/components/Header';
 import { IosStatusBar } from '@/presentation/components/IosStatusBar';
@@ -11,12 +12,20 @@ import { ActiveRunView } from '@/presentation/components/ActiveRunView';
 import { StatsSummaryView } from '@/presentation/components/StatsSummaryView';
 import { LinesCatalogView } from '@/presentation/components/LinesCatalogView';
 import { ThemeSelectorView } from '@/presentation/components/ThemeSelectorView';
+import { PlayerRankCard } from '@/presentation/components/PlayerRankCard';
+import { AnimatedMetroMap } from '@/presentation/components/AnimatedMetroMap';
+import { XpToast } from '@/presentation/components/XpToast';
 import { runRepository } from '@/infrastructure/storage/local-storage-run-repository';
 import { Run } from '@/domain/types';
 
+const emptySubscribe = () => () => {};
+const useIsClient = () => useSyncExternalStore(emptySubscribe, () => true, () => false);
+
 export default function Home() {
+  const isClient = useIsClient();
+  const { profile, lastReward, refreshProfile, triggerRewardToast, toggleSound } = usePlayerProfile();
+
   const {
-    isInitialized,
     currentRun,
     startNewRun,
     validateStationArrival,
@@ -25,7 +34,10 @@ export default function Home() {
     logIncident,
     completeRun,
     cancelRun,
-  } = useSpeedrun();
+  } = useSpeedrun(reward => {
+    triggerRewardToast(reward);
+    refreshProfile();
+  });
 
   const { theme, changeTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<TabId>('run');
@@ -33,6 +45,7 @@ export default function Home() {
 
   const handleComplete = () => {
     const final = completeRun();
+    refreshProfile();
     if (final) {
       setFinishedRun(final);
       setActiveTab('stats');
@@ -52,7 +65,6 @@ export default function Home() {
     setActiveTab('run');
   };
 
-  // Run affiché dans l'onglet Stats : soit le run terminé, soit le run actif, soit le dernier de l'historique
   const getStatsRun = (): Run | null => {
     if (finishedRun) return finishedRun;
     if (currentRun) return currentRun;
@@ -60,7 +72,7 @@ export default function Home() {
     return history.length > 0 ? history[0] : null;
   };
 
-  if (!isInitialized) {
+  if (!isClient) {
     return (
       <div className="min-h-screen bg-[#07090e] flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-orange-500 border-t-violet-500 rounded-full animate-spin" />
@@ -68,7 +80,10 @@ export default function Home() {
     );
   }
 
-  // Configuration du thème visuel
+  const activeRunLineCode = currentRun?.status === 'running'
+    ? currentRun.segments[currentRun.segments.length - 1]?.lineCode
+    : undefined;
+
   const themeContainerClasses = {
     dark: 'bg-[#000000] text-slate-100',
     violet_orange: 'bg-[#0b0518] text-slate-100',
@@ -84,16 +99,17 @@ export default function Home() {
   return (
     <div className={`min-h-screen flex flex-col items-center selection:bg-orange-500 selection:text-white transition-colors duration-300 ${themeContainerClasses}`}>
       <div className={`w-full max-w-md min-h-screen flex flex-col border-x transition-colors duration-300 relative ${themeInnerClasses}`}>
-        {/* Barre d'état iOS (9:41, Dynamic Island, Batterie) */}
         <IosStatusBar />
 
-        {/* Header App */}
         <Header
           onReset={handleReset}
           isRunning={!!currentRun && currentRun.status === 'running'}
+          soundEnabled={profile.soundEnabled}
+          onToggleSound={toggleSound}
         />
 
-        {/* Corps de l'application selon l'onglet actif */}
+        <XpToast reward={lastReward} />
+
         <main className="flex-1 p-4">
           {activeTab === 'run' && (
             finishedRun ? (
@@ -108,41 +124,43 @@ export default function Home() {
                 onCompleteRun={handleComplete}
               />
             ) : (
-              <StartRunView onStart={startNewRun} />
+              <StartRunView onStart={startNewRun} profile={profile} />
             )
           )}
 
-          {activeTab === 'lines' && <LinesCatalogView />}
+          {activeTab === 'lines' && (
+            <LinesCatalogView
+              conqueredLines={profile.conqueredLineCodes}
+              activeRunLineCode={activeRunLineCode !== 'TRANS' ? activeRunLineCode : undefined}
+            />
+          )}
 
           {activeTab === 'stats' && (
             getStatsRun() ? (
-              <StatsSummaryView
-                run={getStatsRun()!}
-                onNewRun={handleNewRunFromStats}
-              />
+              <StatsSummaryView run={getStatsRun()!} onNewRun={handleNewRunFromStats} />
             ) : (
-              <div className="py-16 text-center space-y-3">
-                <p className="text-sm text-slate-400">Aucune donnée de course pour l&apos;instant.</p>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('run')}
-                  className="px-4 py-2 rounded-full bg-gradient-to-r from-violet-600 to-orange-500 text-white font-bold text-xs"
-                >
-                  Lancer mon premier run
-                </button>
+              <div className="flex flex-col gap-4 pb-28 pt-2">
+                <PlayerRankCard profile={profile} />
+                <AnimatedMetroMap compact conqueredLines={profile.conqueredLineCodes} />
+                <div className="py-6 text-center space-y-3 bg-[#10131f] border border-white/10 rounded-3xl p-4">
+                  <p className="text-xs text-slate-400">Aucune course enregistrée pour l&apos;instant.</p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('run')}
+                    className="px-5 py-2.5 rounded-full bg-gradient-to-r from-violet-600 to-orange-500 text-white font-bold text-xs shadow-lg"
+                  >
+                    Lancer mon premier run
+                  </button>
+                </div>
               </div>
             )
           )}
 
           {activeTab === 'theme' && (
-            <ThemeSelectorView
-              currentTheme={theme}
-              onSelectTheme={changeTheme}
-            />
+            <ThemeSelectorView currentTheme={theme} onSelectTheme={changeTheme} />
           )}
         </main>
 
-        {/* Barre de navigation inférieure flottante iOS (Figma) */}
         <BottomTabBar
           activeTab={activeTab}
           onTabChange={setActiveTab}

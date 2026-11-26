@@ -45,3 +45,16 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes railFlow {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-rail-flow {
+  animation: railFlow 1.4s linear infinite;
+}

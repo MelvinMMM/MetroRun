@@ -9,6 +9,7 @@ import { LineBadge } from './LineBadge';
 import { PillButton } from './PillButton';
 import { BadgesGalleryView } from './BadgesGalleryView';
 import { SocialShareCardModal } from './SocialShareCardModal';
+import { AnimatedMetroMap } from './AnimatedMetroMap';
 import confetti from 'canvas-confetti';
 import { Trophy, Clock, CheckCircle, AlertTriangle, Download, ArrowLeft, Zap, Shuffle, Ticket, Share2 } from 'lucide-react';
 
@@ -24,6 +25,9 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
   const stats = StatsCalculator.calculate(run);
   const unlockedBadges = BadgeEvaluatorService.evaluate(run);
   const [isShareOpen, setIsShareOpen] = useState(false);
+  const runLines = Array.from(
+    new Set(run.segments.filter(s => s.mode !== 'transfer').map(s => s.lineCode))
+  );
 
   useEffect(() => {
     try {
@@ -79,7 +83,19 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
         <p className="text-xs text-slate-300 max-w-xs mx-auto">
           Félicitations pour ton run dans le réseau. Voici le relevé officiel de ta performance.
         </p>
+
+        <div className="flex items-center justify-center gap-2 pt-1 font-mono text-[11px]">
+          <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40 font-bold">
+            +{run.xpEarned || 0} XP gagnés
+          </span>
+          <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 font-bold">
+            🔥 Combo Max {run.maxStreak || 0}
+          </span>
+        </div>
       </div>
+
+      {/* 1b. Carte des Lignes Conquises */}
+      <AnimatedMetroMap compact conqueredLines={runLines} />
 
       {/* 2. Bouton Partager ma Story Instagram */}
       <PillButton

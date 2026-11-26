@@ -2,12 +2,15 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Run, Segment, Incident, IncidentCategory } from '@/domain/types';
+import { SegmentReward } from '@/domain/gamification';
 import { SegmentFactory } from '@/domain/segment-factory';
 import { runRepository } from '@/infrastructure/storage/local-storage-run-repository';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
 import { AlertManager } from '@/application/alert-manager';
+import { GamificationEngine } from '@/application/gamification-engine';
+import { SoundEngine } from '@/application/sound-engine';
 
-export function useSpeedrun() {
+export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
   const [currentRun, setCurrentRun] = useState<Run | null>(() => runRepository.getCurrentRun());
   const [isInitialized] = useState<boolean>(true);
 
@@ -42,8 +45,13 @@ export function useSpeedrun() {
       incidents: [],
       targetLinesCount: 19,
       completedLinesCount: 0,
+      xpEarned: 0,
+      currentStreak: 0,
+      maxStreak: 0,
     };
 
+    SoundEngine.playDepart();
+    AlertManager.triggerVibration([120]);
     updateRun(newRun);
   }, [updateRun]);
 
@@ -81,6 +89,19 @@ export function useSpeedrun() {
       stationsCount,
     };
 
+    const prevStreak = currentRun.currentStreak || 0;
+    const { reward } = GamificationEngine.awardSegmentCompletion(updatedSegment, prevStreak);
+
+    if (reward.newStreak >= 2 && reward.newStreak > prevStreak) {
+      SoundEngine.playComboUp();
+    } else {
+      SoundEngine.playSuccess(reward.isSpeedBonus);
+    }
+
+    if (onReward) {
+      onReward(reward);
+    }
+
     const updatedSegments = [...currentRun.segments.slice(0, -1), updatedSegment];
     const nextTransfer = SegmentFactory.createTransferSegment(arrivalStationName, updatedSegments.length + 1, now);
 
@@ -89,11 +110,14 @@ export function useSpeedrun() {
       completedLinesCount: currentRun.completedLinesCount + 1,
       segments: [...updatedSegments, nextTransfer],
       currentSegmentIndex: updatedSegments.length + 1,
+      xpEarned: (currentRun.xpEarned || 0) + reward.xpEarned,
+      currentStreak: reward.newStreak,
+      maxStreak: Math.max(currentRun.maxStreak || 0, reward.newStreak),
     };
 
     AlertManager.triggerVibration([150, 100, 150]);
     updateRun(updatedRun);
-  }, [currentRun, updateRun]);
+  }, [currentRun, updateRun, onReward]);
 
   const boardNextLine = useCallback((nextLineCode: string, departureStationName: string) => {
     if (!currentRun || currentRun.status !== 'running') return;
@@ -123,6 +147,7 @@ export function useSpeedrun() {
       currentSegmentIndex: nextIndex,
     };
 
+    SoundEngine.playDepart();
     AlertManager.triggerVibration([200]);
     updateRun(updatedRun);
   }, [currentRun, updateRun]);
@@ -143,6 +168,7 @@ export function useSpeedrun() {
       retroAdjusted: true,
     };
 
+    SoundEngine.playTap();
     updateRun({
       ...currentRun,
       segments: [...currentRun.segments.slice(0, -1), correctedSegment],
@@ -165,8 +191,11 @@ export function useSpeedrun() {
       comment,
     };
 
+    SoundEngine.playAlert();
+    AlertManager.triggerVibration([300, 100, 300]);
     updateRun({
       ...currentRun,
+      currentStreak: 0,
       incidents: [...currentRun.incidents, incident],
       segments: [...currentRun.segments.slice(0, -1), { ...currentSeg, incident }],
     });
@@ -177,7 +206,7 @@ export function useSpeedrun() {
     const now = Date.now();
     const finalSegments = [...currentRun.segments];
     const lastSeg = finalSegments[finalSegments.length - 1];
-    
+
     if (lastSeg && !lastSeg.endTime) {
       lastSeg.endTime = now;
       lastSeg.realDurationMs = Math.max(1000, now - lastSeg.startTime);
@@ -193,6 +222,8 @@ export function useSpeedrun() {
       segments: finalSegments,
     };
 
+    GamificationEngine.markRunFinished();
+    SoundEngine.playComboUp();
     runRepository.saveCompletedRun(finishedRun);
     updateRun(null);
     return finishedRun;

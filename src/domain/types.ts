@@ -88,6 +88,9 @@ export interface Run {
   
   targetLinesCount: number;
   completedLinesCount: number;
+  xpEarned?: number;
+  currentStreak?: number;
+  maxStreak?: number;
 }
 
 export interface RunAnalytics {
