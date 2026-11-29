@@ -5,6 +5,8 @@
 
 export type TransportMode = 'metro' | 'rer' | 'transfer' | 'bus_surface';
 
+export type RunMode = 'speedrun' | 'normal';
+
 export type RunStatus = 'idle' | 'running' | 'paused' | 'completed';
 
 export type IncidentCategory = 
@@ -57,6 +59,7 @@ export interface Segment {
   lineTextColor: string;
   fromStation: string;
   toStation: string;
+  direction?: string;
   stationsCount: number;
   
   // Timestamps absolus (epoch ms)
@@ -75,6 +78,7 @@ export interface Segment {
 export interface Run {
   id: string;
   title: string;
+  mode?: RunMode;
   createdAt: number;
   status: RunStatus;
   

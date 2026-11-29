@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidIncidentCreate() {
+      let data = request.resource.data;
+      return isSignedIn()
+        && data.authorId == request.auth.uid
+        && data.confirmations == 1
+        && data.confirmedBy is list
+        && data.confirmedBy.size() == 1
+        && request.auth.uid in data.confirmedBy
+        && data.lineCode is string && data.lineCode.size() > 0 && data.lineCode.size() <= 10
+        && data.stationName is string && data.stationName.size() > 0 && data.stationName.size() <= 120
+        && data.categoryLabel is string && data.categoryLabel.size() > 0 && data.categoryLabel.size() <= 120
+        && data.estimatedDelayMinutes is int
+        && data.estimatedDelayMinutes >= 0 && data.estimatedDelayMinutes <= 180
+        && (data.comment == null || (data.comment is string && data.comment.size() <= 300));
+    }
+
+    // Incidents communautaires : lecture publique, écriture réservée aux comptes connectés
+    match /incidents/{incidentId} {
+      allow read: if true;
+      allow create: if isValidIncidentCreate();
+      allow update: if isSignedIn() && (
+        resource.data.authorId == request.auth.uid
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmations', 'confirmedBy'])
+          && !(request.auth.uid in resource.data.confirmedBy)
+          && request.auth.uid in request.resource.data.confirmedBy
+          && request.resource.data.confirmations == resource.data.confirmations + 1
+        )
+        || (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolved', 'resolvedAtMs', 'resolvedBy'])
+          && request.resource.data.resolved == true
+          && request.resource.data.resolvedBy == request.auth.uid
+        )
+      );
+      allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+    }
+
+    // Statistiques communautaires anonymisées des trajets
+    match /trips/{tripId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.durationMs is int
+        && request.resource.data.durationMs >= 0;
+      allow update, delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+    }
+
+    // Données privées de chaque utilisateur (profil, trajets, favoris)
+    match /users/{userId}/{document=**} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+  }
+}

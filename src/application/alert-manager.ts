@@ -1,23 +1,43 @@
 /**
- * Service Anti-Oubli : Notifications locales et retour haptique (vibreur)
- * Fonctionne 100% hors-ligne dans le navigateur mobile / PWA
+ * Service Anti-Oubli & Suivi Stations :
+ * Notifications locales / Service Worker PWA et retour haptique (vibreur)
  */
 export class AlertManager {
-  private static hasRequestedPermission: boolean = false;
+  private static swRegistrationPromise: Promise<ServiceWorkerRegistration | null> | null = null;
+
+  public static registerServiceWorker(): Promise<ServiceWorkerRegistration | null> {
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) {
+      return Promise.resolve(null);
+    }
+    if (!this.swRegistrationPromise) {
+      this.swRegistrationPromise = navigator.serviceWorker
+        .register('/sw.js')
+        .catch(err => {
+          console.warn('Service Worker non enregistré:', err);
+          return null;
+        });
+    }
+    return this.swRegistrationPromise;
+  }
 
   public static async requestPermission(): Promise<boolean> {
     if (typeof window === 'undefined' || !('Notification' in window)) {
       return false;
     }
+    void this.registerServiceWorker();
     if (Notification.permission === 'granted') {
       return true;
     }
     if (Notification.permission !== 'denied') {
       const res = await Notification.requestPermission();
-      this.hasRequestedPermission = true;
       return res === 'granted';
     }
     return false;
+  }
+
+  public static getPermissionState(): NotificationPermission | 'unsupported' {
+    if (typeof window === 'undefined' || !('Notification' in window)) return 'unsupported';
+    return Notification.permission;
   }
 
   public static triggerVibration(pattern: number[] = [200, 100, 250, 100, 300]): void {
@@ -30,19 +50,54 @@ export class AlertManager {
     }
   }
 
+  private static async showSystemNotification(
+    title: string,
+    body: string,
+    tag: string,
+    url: string = '/'
+  ): Promise<void> {
+    if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') {
+      return;
+    }
+
+    try {
+      const reg = await this.registerServiceWorker();
+      if (reg && 'showNotification' in reg) {
+        await reg.showNotification(title, {
+          body,
+          icon: '/favicon.ico',
+          tag,
+          data: { url },
+        });
+        return;
+      }
+      new Notification(title, { body, icon: '/favicon.ico', tag });
+    } catch (e) {
+      console.warn('Erreur envoi notification locale:', e);
+    }
+  }
+
   public static sendStationReminderNotification(stationName: string, minutesElapsed: number): void {
     this.triggerVibration();
+    void this.showSystemNotification(
+      '🚇 Arrivée Station — MetroRun',
+      `Tu devrais être arrivé à ${stationName} (${minutesElapsed} min écoulées) ! Pense à valider ta descente.`,
+      'metrorun-station-alert',
+      '/speedrun'
+    );
+  }
 
-    if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
-      try {
-        new Notification('🚇 Arrivée Station — MetroRun', {
-          body: `Tu devrais être arrivé à ${stationName} (${minutesElapsed} min écoulées) ! Pense à valider ta descente.`,
-          icon: '/favicon.ico',
-          tag: 'metrorun-station-alert',
-        });
-      } catch (e) {
-        console.warn('Erreur envoi notification locale:', e);
-      }
-    }
+  public static sendStationPassedNotification(
+    stationName: string,
+    lineName: string,
+    targetUrl: string = '/trajet'
+  ): void {
+    this.triggerVibration([80, 60, 80]);
+    void this.showSystemNotification(
+      `📍 Gare atteinte : ${stationName}`,
+      `${lineName} • Tu passes à hauteur de ${stationName}.`,
+      'metrorun-live-station',
+      targetUrl
+    );
   }
 }

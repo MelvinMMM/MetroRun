@@ -1,11 +1,15 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { Run, Segment, Incident, IncidentCategory } from '@/domain/types';
+import { Run, RunMode, Segment, Incident, IncidentCategory } from '@/domain/types';
 import { SegmentReward } from '@/domain/gamification';
 import { SegmentFactory } from '@/domain/segment-factory';
+import { isSameStationName } from '@/domain/text-utils';
 import { runRepository } from '@/infrastructure/storage/local-storage-run-repository';
 import { transitRepository } from '@/infrastructure/transit/static-transit-repository';
+import { authService } from '@/services/auth-service';
+import { communityService } from '@/services/community-service';
+import { userCloudService } from '@/services/user-cloud-service';
 import { AlertManager } from '@/application/alert-manager';
 import { GamificationEngine } from '@/application/gamification-engine';
 import { SoundEngine } from '@/application/sound-engine';
@@ -27,31 +31,41 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
     }
   }, []);
 
-  const startNewRun = useCallback((firstLineCode: string, firstStationName: string) => {
+  const startNewRun = useCallback((
+    firstLineCode: string,
+    firstStationName: string,
+    direction?: string,
+    mode: RunMode = 'speedrun'
+  ) => {
     const line = transitRepository.getLineByCode(firstLineCode);
     if (!line) return;
 
     const now = Date.now();
-    const firstSegment = SegmentFactory.createTrainSegment(line, firstStationName, 1, now);
+    const firstSegment = SegmentFactory.createTrainSegment(line, firstStationName, 1, now, direction);
 
     const newRun: Run = {
       id: `run_${now}`,
-      title: 'Grand Chelem Métro & RER',
+      title: mode === 'normal' ? 'Trajet Quotidien IDF' : 'Grand Chelem Métro & RER',
+      mode,
       createdAt: now,
       status: 'running',
       startTime: now,
       currentSegmentIndex: 1,
       segments: [firstSegment],
       incidents: [],
-      targetLinesCount: 19,
+      targetLinesCount: mode === 'normal' ? 1 : 19,
       completedLinesCount: 0,
       xpEarned: 0,
       currentStreak: 0,
       maxStreak: 0,
     };
 
-    SoundEngine.playDepart();
-    AlertManager.triggerVibration([120]);
+    if (mode === 'speedrun') {
+      SoundEngine.playDepart();
+      AlertManager.triggerVibration([120]);
+    } else {
+      SoundEngine.playTap();
+    }
     updateRun(newRun);
   }, [updateRun]);
 
@@ -72,8 +86,8 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
     const line = transitRepository.getLineByCode(currentSeg.lineCode);
     let stationsCount = 1;
     if (line) {
-      const fromIdx = line.stations.findIndex(s => s.name.toLowerCase() === currentSeg.fromStation.toLowerCase());
-      const toIdx = line.stations.findIndex(s => s.name.toLowerCase() === arrivalStationName.toLowerCase());
+      const fromIdx = line.stations.findIndex(s => isSameStationName(s.name, currentSeg.fromStation));
+      const toIdx = line.stations.findIndex(s => isSameStationName(s.name, arrivalStationName));
       if (fromIdx !== -1 && toIdx !== -1) {
         stationsCount = Math.max(1, Math.abs(toIdx - fromIdx));
       }
@@ -89,17 +103,21 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
       stationsCount,
     };
 
+    const isNormalMode = currentRun.mode === 'normal';
     const prevStreak = currentRun.currentStreak || 0;
     const { reward } = GamificationEngine.awardSegmentCompletion(updatedSegment, prevStreak);
 
-    if (reward.newStreak >= 2 && reward.newStreak > prevStreak) {
-      SoundEngine.playComboUp();
+    if (isNormalMode) {
+      SoundEngine.playTap();
     } else {
-      SoundEngine.playSuccess(reward.isSpeedBonus);
-    }
-
-    if (onReward) {
-      onReward(reward);
+      if (reward.newStreak >= 2 && reward.newStreak > prevStreak) {
+        SoundEngine.playComboUp();
+      } else {
+        SoundEngine.playSuccess(reward.isSpeedBonus);
+      }
+      if (onReward) {
+        onReward(reward);
+      }
     }
 
     const updatedSegments = [...currentRun.segments.slice(0, -1), updatedSegment];
@@ -110,16 +128,18 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
       completedLinesCount: currentRun.completedLinesCount + 1,
       segments: [...updatedSegments, nextTransfer],
       currentSegmentIndex: updatedSegments.length + 1,
-      xpEarned: (currentRun.xpEarned || 0) + reward.xpEarned,
-      currentStreak: reward.newStreak,
-      maxStreak: Math.max(currentRun.maxStreak || 0, reward.newStreak),
+      xpEarned: isNormalMode ? 0 : (currentRun.xpEarned || 0) + reward.xpEarned,
+      currentStreak: isNormalMode ? 0 : reward.newStreak,
+      maxStreak: isNormalMode ? 0 : Math.max(currentRun.maxStreak || 0, reward.newStreak),
     };
 
-    AlertManager.triggerVibration([150, 100, 150]);
+    if (!isNormalMode) {
+      AlertManager.triggerVibration([150, 100, 150]);
+    }
     updateRun(updatedRun);
   }, [currentRun, updateRun, onReward]);
 
-  const boardNextLine = useCallback((nextLineCode: string, departureStationName: string) => {
+  const boardNextLine = useCallback((nextLineCode: string, departureStationName: string, direction?: string) => {
     if (!currentRun || currentRun.status !== 'running') return;
 
     const now = Date.now();
@@ -139,7 +159,7 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
     }
 
     const nextIndex = updatedSegments.length + 1;
-    const newTrainSeg = SegmentFactory.createTrainSegment(line, departureStationName, nextIndex, now);
+    const newTrainSeg = SegmentFactory.createTrainSegment(line, departureStationName, nextIndex, now, direction);
 
     const updatedRun: Run = {
       ...currentRun,
@@ -147,8 +167,12 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
       currentSegmentIndex: nextIndex,
     };
 
-    SoundEngine.playDepart();
-    AlertManager.triggerVibration([200]);
+    if (currentRun.mode === 'normal') {
+      SoundEngine.playTap();
+    } else {
+      SoundEngine.playDepart();
+      AlertManager.triggerVibration([200]);
+    }
     updateRun(updatedRun);
   }, [currentRun, updateRun]);
 
@@ -180,16 +204,37 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
     const currentSeg = currentRun.segments[currentRun.segments.length - 1];
     if (!currentSeg) return;
 
+    const lastTrainSeg = [...currentRun.segments].reverse().find(s => s.mode !== 'transfer');
+    const resolvedLineCode =
+      currentSeg.lineCode !== 'TRANS' ? currentSeg.lineCode : lastTrainSeg?.lineCode || '1';
+
     const incident: Incident = {
       id: `inc_${Date.now()}`,
       timestamp: Date.now(),
       stationName: currentSeg.fromStation,
-      lineCode: currentSeg.lineCode,
+      lineCode: resolvedLineCode,
       category,
       categoryLabel,
       estimatedDelaySeconds: delayMin * 60,
       comment,
     };
+
+    const activeMode: RunMode = currentRun.mode === 'normal' ? 'normal' : 'speedrun';
+    const currentUser = authService.getSnapshot().user;
+    if (currentUser) {
+      void communityService.reportIncident({
+        authorId: currentUser.uid,
+        authorName: currentUser.displayName,
+        lineCode: resolvedLineCode,
+        stationName: currentSeg.fromStation,
+        direction: currentSeg.direction,
+        category,
+        categoryLabel,
+        estimatedDelayMinutes: delayMin,
+        comment,
+        sourceMode: activeMode,
+      });
+    }
 
     SoundEngine.playAlert();
     AlertManager.triggerVibration([300, 100, 300]);
@@ -222,9 +267,18 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
       segments: finalSegments,
     };
 
-    GamificationEngine.markRunFinished();
-    SoundEngine.playComboUp();
+    if (finishedRun.mode !== 'normal') {
+      GamificationEngine.markRunFinished();
+      SoundEngine.playComboUp();
+    } else {
+      SoundEngine.playTap();
+    }
     runRepository.saveCompletedRun(finishedRun);
+    const currentUser = authService.getSnapshot().user;
+    if (currentUser) {
+      void communityService.publishCompletedTrip(finishedRun, currentUser.uid);
+      void userCloudService.savePersonalRun(currentUser.uid, finishedRun);
+    }
     updateRun(null);
     return finishedRun;
   }, [currentRun, updateRun]);

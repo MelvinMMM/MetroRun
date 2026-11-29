@@ -1,16 +1,24 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { schematicMapRepository } from '@/infrastructure/transit/schematic-map-repository';
+import { useCommunityFeed } from '@/presentation/hooks/useCommunityFeed';
+import { useAuth } from '@/presentation/hooks/useAuth';
+import { CommunityIncident } from '@/domain/community-types';
 import { LineBadge } from './LineBadge';
 import { MetroMapSvg } from './MetroMapSvg';
-import { Layers, Plus, Minus, RotateCcw, Sparkles } from 'lucide-react';
+import { MapControlsBar } from './MapControlsBar';
+import { IncidentDetailCard } from './IncidentDetailCard';
+import { AuthGateModal } from './AuthGateModal';
+import { Plus, Minus, RotateCcw, Sparkles } from 'lucide-react';
 
 interface AnimatedMetroMapProps {
   conqueredLines?: string[];
   activeLineCode?: string;
   selectedLineCode?: string;
   onSelectLine?: (code: string) => void;
+  visitedStationNames?: string[];
+  currentStationName?: string;
   compact?: boolean;
 }
 
@@ -19,12 +27,19 @@ export const AnimatedMetroMap: React.FC<AnimatedMetroMapProps> = ({
   activeLineCode,
   selectedLineCode,
   onSelectLine,
+  visitedStationNames = [],
+  currentStationName,
   compact = false,
 }) => {
   const [scope, setScope] = useState<'metro' | 'all'>('metro');
   const [is25D, setIs25D] = useState<boolean>(true);
   const [zoom, setZoom] = useState<number>(1);
   const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [selectedIncidentId, setSelectedIncidentId] = useState<string | null>(null);
+  const [authPromptOpen, setAuthPromptOpen] = useState(false);
+
+  const { incidents, isCloudConnected, confirmIncident, resolveIncident, deleteIncident } = useCommunityFeed();
+  const { user, isCloudAuthAvailable, signInWithGoogle, signInWithEmail, registerWithEmail, continueAsGuest } = useAuth();
 
   const draggingRef = useRef<{ active: boolean; startX: number; startY: number; origX: number; origY: number }>({
     active: false,
@@ -38,6 +53,26 @@ export const AnimatedMetroMap: React.FC<AnimatedMetroMapProps> = ({
   const stations = schematicMapRepository.getStations();
   const viewBox = schematicMapRepository.getViewBox(scope);
   const conqueredSet = new Set(conqueredLines.map(c => c.toUpperCase()));
+
+  const incidentMarkers = useMemo(
+    () => schematicMapRepository.groupIncidentsByLocation(incidents),
+    [incidents]
+  );
+
+  const selectedIncident = useMemo(
+    () => incidents.find(i => i.id === selectedIncidentId) || null,
+    [incidents, selectedIncidentId]
+  );
+
+  const focusIncident = (inc: CommunityIncident) => {
+    setSelectedIncidentId(inc.id);
+    const node = schematicMapRepository.findStationNode(inc.stationName, inc.lineCode);
+    if (node && scope === 'metro' && !schematicMapRepository.isInsideMetroBounds(node.x, node.y)) {
+      setScope('all');
+      setZoom(1);
+      setPan({ x: 0, y: 0 });
+    }
+  };
 
   const handlePointerDown = (e: React.PointerEvent) => {
     draggingRef.current = {
@@ -72,48 +107,22 @@ export const AnimatedMetroMap: React.FC<AnimatedMetroMapProps> = ({
 
   return (
     <div className="w-full bg-[#070911] border border-violet-800/40 rounded-3xl overflow-hidden shadow-2xl relative flex flex-col">
-      {/* Barre supérieure : Scope & 2.5D */}
-      <div className="p-3 flex items-center justify-between gap-2 border-b border-white/5 bg-[#0a0d18]/90 z-20">
-        <div className="flex items-center gap-1 bg-black/40 p-1 rounded-full border border-white/10">
-          <button
-            type="button"
-            onClick={() => { setScope('metro'); handleResetView(); }}
-            className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold transition-all ${
-              scope === 'metro' ? 'bg-violet-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            Paris Métro
-          </button>
-          <button
-            type="button"
-            onClick={() => { setScope('all'); handleResetView(); }}
-            className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold transition-all ${
-              scope === 'all' ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            Grand Paris RER
-          </button>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20">
-            {conqueredSet.size}/21
-          </span>
-          <button
-            type="button"
-            onClick={() => setIs25D(v => !v)}
-            title="Basculer Vue 2.5D / 2D"
-            className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold flex items-center gap-1 border transition-all ${
-              is25D
-                ? 'bg-orange-500/20 text-orange-300 border-orange-500/40'
-                : 'bg-slate-800 text-slate-300 border-white/10'
-            }`}
-          >
-            <Layers className="w-3 h-3" />
-            <span>{is25D ? '2.5D' : '2D'}</span>
-          </button>
-        </div>
-      </div>
+      <MapControlsBar
+        scope={scope}
+        onScopeChange={nextScope => {
+          setScope(nextScope);
+          handleResetView();
+        }}
+        is25D={is25D}
+        onToggle25D={() => setIs25D(v => !v)}
+        incidentsCount={incidents.length}
+        conqueredCount={conqueredSet.size}
+        isCloudConnected={isCloudConnected}
+        onFocusAlert={() => {
+          const target = selectedIncident || incidents[0];
+          if (target) focusIncident(target);
+        }}
+      />
 
       {/* Canevas Carte Vectorielle */}
       <div
@@ -148,6 +157,11 @@ export const AnimatedMetroMap: React.FC<AnimatedMetroMapProps> = ({
             activeLineCode={activeLineCode}
             selectedLineCode={selectedLineCode}
             onSelectLine={onSelectLine}
+            incidentMarkers={incidentMarkers}
+            selectedIncidentId={selectedIncident?.id}
+            onSelectIncident={focusIncident}
+            visitedStationNames={visitedStationNames}
+            currentStationName={currentStationName}
           />
         </div>
 
@@ -197,6 +211,35 @@ export const AnimatedMetroMap: React.FC<AnimatedMetroMapProps> = ({
           </div>
         )}
       </div>
+
+      {/* Détail d'un incident cliqué sur le plan 2.5D */}
+      {selectedIncident && (
+        <IncidentDetailCard
+          incidents={incidents}
+          selectedIncident={selectedIncident}
+          currentUserId={user?.uid}
+          onSelectIncident={focusIncident}
+          onConfirm={id => user && confirmIncident(id, user.uid)}
+          onResolve={id => user && resolveIncident(id, user.uid)}
+          onDelete={id => user && deleteIncident(id, user.uid)}
+          onRequireAuth={() => setAuthPromptOpen(true)}
+          onClose={() => setSelectedIncidentId(null)}
+        />
+      )}
+
+      <AuthGateModal
+        isOpen={authPromptOpen}
+        isCloudAuthAvailable={isCloudAuthAvailable}
+        reasonMessage="Connecte-toi pour confirmer ou clore un incident."
+        onGoogleSignIn={signInWithGoogle}
+        onEmailSignIn={signInWithEmail}
+        onEmailRegister={registerWithEmail}
+        onContinueAsGuest={() => {
+          continueAsGuest();
+          setAuthPromptOpen(false);
+        }}
+        onClose={() => setAuthPromptOpen(false)}
+      />
     </div>
   );
 };

@@ -23,13 +23,18 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
   onNewRun,
 }) => {
   const stats = StatsCalculator.calculate(run);
-  const unlockedBadges = BadgeEvaluatorService.evaluate(run);
+  const isNormalMode = run.mode === 'normal';
+  const unlockedBadges = isNormalMode ? [] : BadgeEvaluatorService.evaluate(run);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const runLines = Array.from(
     new Set(run.segments.filter(s => s.mode !== 'transfer').map(s => s.lineCode))
   );
+  const visitedStations = Array.from(
+    new Set(run.segments.flatMap(s => [s.fromStation, s.toStation]).filter(Boolean))
+  );
 
   useEffect(() => {
+    if (isNormalMode) return;
     try {
       confetti({
         particleCount: 100,
@@ -40,7 +45,7 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
     } catch {
       // Ignorer si bloqué
     }
-  }, []);
+  }, [isNormalMode]);
 
   const downloadFile = (content: string, filename: string, mime: string) => {
     const blob = new Blob([content], { type: mime });
@@ -70,7 +75,7 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
       <div className="bg-gradient-to-br from-[#120a21] via-[#0f111a] to-[#1a0f07] border-2 border-violet-500/40 rounded-3xl p-5 shadow-[0_15px_35px_rgba(139,92,246,0.25)] relative overflow-hidden text-center space-y-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">
           <Ticket className="w-3.5 h-3.5" />
-          TICKET DE FINISH COLLECTOR
+          {isNormalMode ? 'RÉSUMÉ TRAJET QUOTIDIEN' : 'TICKET DE FINISH COLLECTOR'}
         </div>
 
         <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-violet-600 to-orange-500 text-white flex items-center justify-center shadow-[0_0_15px_rgba(255,153,0,0.4)]">
@@ -78,24 +83,28 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
         </div>
 
         <h2 className="text-2xl font-black text-white tracking-tight font-sans">
-          Challenge Homologué !
+          {isNormalMode ? 'Trajet Enregistré !' : 'Challenge Homologué !'}
         </h2>
         <p className="text-xs text-slate-300 max-w-xs mx-auto">
-          Félicitations pour ton run dans le réseau. Voici le relevé officiel de ta performance.
+          {isNormalMode
+            ? 'Tes correspondances, arrêts et éventuels incidents ont été ajoutés aux stats.'
+            : 'Félicitations pour ton run dans le réseau. Voici le relevé officiel de ta performance.'}
         </p>
 
-        <div className="flex items-center justify-center gap-2 pt-1 font-mono text-[11px]">
-          <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40 font-bold">
-            +{run.xpEarned || 0} XP gagnés
-          </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 font-bold">
-            🔥 Combo Max {run.maxStreak || 0}
-          </span>
-        </div>
+        {!isNormalMode && (
+          <div className="flex items-center justify-center gap-2 pt-1 font-mono text-[11px]">
+            <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40 font-bold">
+              +{run.xpEarned || 0} XP gagnés
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 font-bold">
+              🔥 Combo Max {run.maxStreak || 0}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* 1b. Carte des Lignes Conquises */}
-      <AnimatedMetroMap compact conqueredLines={runLines} />
+      <AnimatedMetroMap compact conqueredLines={runLines} visitedStationNames={visitedStations} />
 
       {/* 2. Bouton Partager ma Story Instagram */}
       <PillButton
@@ -144,8 +153,8 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
         </div>
       </div>
 
-      {/* 4. Galerie des Badges Débloqués */}
-      <BadgesGalleryView unlockedBadges={unlockedBadges} />
+      {/* 4. Galerie des Badges Débloqués (Mode Speedrun) */}
+      {!isNormalMode && <BadgesGalleryView unlockedBadges={unlockedBadges} />}
 
       {/* 5. Télémétrie Détaillée par Segment */}
       <div className="bg-[#10131f] border border-white/10 rounded-3xl p-4 space-y-3 shadow-xl">
@@ -171,6 +180,11 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
                     <span className="font-bold text-white truncate block">
                       {isTransfer ? 'Correspondance à pied' : `${seg.fromStation} → ${seg.toStation || '...'}`}
                     </span>
+                    {!isTransfer && seg.direction && (
+                      <span className="text-[10px] text-slate-400 font-mono truncate block">
+                        Dir. {seg.direction}
+                      </span>
+                    )}
                     {seg.incident && (
                       <span className="text-[10px] text-rose-400 font-semibold flex items-center gap-1 mt-0.5">
                         <AlertTriangle className="w-3 h-3" /> {seg.incident.categoryLabel}

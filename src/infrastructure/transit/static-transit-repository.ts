@@ -1,4 +1,5 @@
 import { TransitLine, Station, TransportMode } from '@/domain/types';
+import { isSameStationName, normalizeSearchText } from '@/domain/text-utils';
 import rawData from '@/data/transit-data.json';
 
 export interface ITransitRepository {
@@ -70,12 +71,12 @@ export class StaticTransitRepository implements ITransitRepository {
   }
 
   public getStationTransfers(stationName: string): string[] {
-    const cleanName = stationName.trim().toLowerCase();
+    const cleanName = normalizeSearchText(stationName);
     const transfersSet = new Set<string>();
 
     for (const line of this.linesMap.values()) {
       for (const st of line.stations) {
-        if (st.name.trim().toLowerCase() === cleanName) {
+        if (normalizeSearchText(st.name) === cleanName) {
           transfersSet.add(line.code);
         }
       }
@@ -89,13 +90,13 @@ export class StaticTransitRepository implements ITransitRepository {
       return 120 * 1000; // 2 min par défaut
     }
 
-    if (fromStationName === toStationName) {
+    if (isSameStationName(fromStationName, toStationName)) {
       return 60 * 1000; // Même station
     }
 
     const stations = line.stations;
-    const fromIdx = stations.findIndex(s => s.name.toLowerCase() === fromStationName.toLowerCase());
-    const toIdx = stations.findIndex(s => s.name.toLowerCase() === toStationName.toLowerCase());
+    const fromIdx = stations.findIndex(s => isSameStationName(s.name, fromStationName));
+    const toIdx = stations.findIndex(s => isSameStationName(s.name, toStationName));
 
     if (fromIdx === -1 || toIdx === -1) {
       return line.avgInterstationSec * 1000;
@@ -106,8 +107,9 @@ export class StaticTransitRepository implements ITransitRepository {
   }
 
   public calculateTransferTimeMs(stationName: string): number {
+    const normStation = normalizeSearchText(stationName);
     for (const [hub, sec] of Object.entries(this.complexHubsTransferSec)) {
-      if (stationName.toLowerCase().includes(hub.toLowerCase())) {
+      if (normStation.includes(normalizeSearchText(hub))) {
         return sec * 1000;
       }
     }

@@ -209,15 +209,15 @@ def main():
     stations_out = []
     for st in stations_by_key.values():
         lines_list = sorted(list(st["lines"]))
-        # Keep only hubs (2+ lines) or metro stations to keep SVG super crisp & fast
-        if len(lines_list) >= 2 or any(LINE_META[c]["mode"] == "metro" for c in lines_list):
-            stations_out.append({
-                "name": st["name"],
-                "x": st["x"],
-                "y": st["y"],
-                "lines": lines_list,
-                "isHub": len(lines_list) >= 2,
-            })
+        is_metro = any(LINE_META[c]["mode"] == "metro" for c in lines_list)
+        stations_out.append({
+            "name": st["name"],
+            "x": st["x"],
+            "y": st["y"],
+            "lines": lines_list,
+            "isHub": len(lines_list) >= 2,
+            "isMetro": is_metro,
+        })
 
     out = {
         "viewBoxAll": "0 0 1000 1000",

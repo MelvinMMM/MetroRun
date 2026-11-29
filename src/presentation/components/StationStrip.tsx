@@ -2,6 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 import { Station } from '@/domain/types';
+import { isSameStationName } from '@/domain/text-utils';
 
 interface StationStripProps {
   stations: Station[];
@@ -19,11 +20,11 @@ export const StationStrip: React.FC<StationStripProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
 
   const currentIdx = stations.findIndex(
-    s => s.name.toLowerCase() === currentStationName.toLowerCase()
+    s => isSameStationName(s.name, currentStationName)
   );
 
   const targetIdx = targetStationName
-    ? stations.findIndex(s => s.name.toLowerCase() === targetStationName.toLowerCase())
+    ? stations.findIndex(s => isSameStationName(s.name, targetStationName))
     : -1;
 
   // Auto-défilement vers la station active

@@ -15,6 +15,8 @@ import { RetroFixModal } from './RetroFixModal';
 import { PlanBModal } from './PlanBModal';
 import { PillButton } from './PillButton';
 import { useAntiOubli } from '../hooks/useAntiOubli';
+import { useLiveStationTracking } from '../hooks/useLiveStationTracking';
+import { LiveGpsBar } from './LiveGpsBar';
 import { AlertOctagon, Bus, Flag, CheckCircle2, ArrowRight } from 'lucide-react';
 
 interface ActiveRunViewProps {
@@ -40,6 +42,13 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
   const currentStations = currentLine ? currentLine.stations : [];
 
   const { isOverdue, overdueMinutes } = useAntiOubli(currentSegment);
+  const gps = useLiveStationTracking({
+    activeLine: currentLine,
+    departureStationName: currentSegment?.fromStation,
+    segmentStartTime: currentSegment?.startTime,
+    isInTransfer,
+    targetRouteUrl: '/speedrun',
+  });
 
   const [isIncidentOpen, setIsIncidentOpen] = useState(false);
   const [isRetroOpen, setIsRetroOpen] = useState(false);
@@ -77,6 +86,20 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
         runXp={run.xpEarned || 0}
       />
 
+      {/* 1c. Suivi GPS & Notifications de passage en gare */}
+      <LiveGpsBar
+        gpsEnabled={gps.gpsEnabled}
+        notifEnabled={gps.notifEnabled}
+        status={gps.status}
+        accuracyMeters={gps.accuracyMeters}
+        detectedStation={gps.detectedStation}
+        estimatedStops={gps.estimatedStops}
+        currentStationName={currentSegment?.fromStation}
+        onToggleGps={() => void gps.toggleGps()}
+        onToggleNotif={() => void gps.toggleNotifications()}
+        onSelectDetectedStation={setSelectedArrivalStation}
+      />
+
       {/* 2. Bandeau Lumineux de Rame Dynamique (Stations LED) */}
       {!isInTransfer && currentStations.length > 0 && currentSegment && (
         <StationStrip
@@ -91,7 +114,13 @@ export const ActiveRunView: React.FC<ActiveRunViewProps> = ({
       <div className="space-y-2">
         <SubwayPlate
           stationName={currentSegment?.fromStation || 'Station inconnue'}
-          subTitle={isInTransfer ? 'Pôle de Correspondance Actuel' : `En direct sur la ${currentSegment?.lineName || 'Ligne'}`}
+          subTitle={
+            isInTransfer
+              ? 'Pôle de Correspondance Actuel'
+              : `En direct sur la ${currentSegment?.lineName || 'Ligne'}${
+                  currentSegment?.direction ? ` • Dir. ${currentSegment.direction}` : ''
+                }`
+          }
           activeLineCode={isInTransfer ? undefined : currentSegment?.lineCode}
           transfers={isInTransfer ? availableTransfers : []}
         />

@@ -6,7 +6,8 @@ export class SegmentFactory {
     line: TransitLine,
     fromStation: string,
     index: number,
-    now: number = Date.now()
+    now: number = Date.now(),
+    direction?: string
   ): Segment {
     return {
       id: `seg_${now}_${index}`,
@@ -18,6 +19,7 @@ export class SegmentFactory {
       lineTextColor: line.textColor,
       fromStation,
       toStation: '',
+      ...(direction ? { direction } : {}),
       stationsCount: 1,
       startTime: now,
       theoreticalDurationMs: line.avgInterstationSec * 1000,

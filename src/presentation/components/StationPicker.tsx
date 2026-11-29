@@ -2,7 +2,8 @@
 
 import React, { useState, useMemo } from 'react';
 import { Station } from '@/domain/types';
-import { Search, MapPin } from 'lucide-react';
+import { isSameStationName, matchesStationQuery } from '@/domain/text-utils';
+import { Search, MapPin, X } from 'lucide-react';
 import { LineBadge } from './LineBadge';
 
 interface StationPickerProps {
@@ -24,8 +25,7 @@ export const StationPicker: React.FC<StationPickerProps> = ({
 
   const filteredStations = useMemo(() => {
     if (!search.trim()) return stations;
-    const q = search.toLowerCase();
-    return stations.filter(s => s.name.toLowerCase().includes(q));
+    return stations.filter(s => matchesStationQuery(s.name, search));
   }, [stations, search]);
 
   return (
@@ -44,8 +44,18 @@ export const StationPicker: React.FC<StationPickerProps> = ({
           value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder={placeholder}
-          className="w-full bg-[#07090e] border border-violet-900/40 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 font-medium transition-all"
+          className="w-full bg-[#07090e] border border-violet-900/40 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 font-medium transition-all"
         />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            aria-label="Effacer la recherche"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white transition-colors"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        )}
       </div>
 
       {/* Liste des stations défilable */}
@@ -54,7 +64,7 @@ export const StationPicker: React.FC<StationPickerProps> = ({
           <p className="text-xs text-slate-500 py-3 text-center font-mono">Aucune station trouvée</p>
         ) : (
           filteredStations.map(st => {
-            const isSelected = selectedStation?.toLowerCase() === st.name.toLowerCase();
+            const isSelected = selectedStation ? isSameStationName(selectedStation, st.name) : false;
             return (
               <button
                 key={st.id}

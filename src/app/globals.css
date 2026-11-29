@@ -38,6 +38,26 @@ body {
   background: rgba(255, 119, 0, 0.5);
 }
 
+/* Horizontal discreet scrollbar for line carousels */
+.custom-scrollbar-x {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.5) rgba(148, 163, 184, 0.14);
+}
+.custom-scrollbar-x::-webkit-scrollbar {
+  height: 5px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.14);
+  border-radius: 9999px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.6), rgba(255, 119, 0, 0.6));
+  border-radius: 9999px;
+}
+.custom-scrollbar-x::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.9), rgba(255, 119, 0, 0.9));
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
