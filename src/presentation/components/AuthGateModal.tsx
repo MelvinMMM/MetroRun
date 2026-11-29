@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ShieldCheck, Train, AlertTriangle, Star, X, LogIn, UserPlus } from 'lucide-react';
+import { Train, AlertTriangle, Star, X, LogIn, UserPlus } from 'lucide-react';
 
 interface AuthGateModalProps {
   isOpen: boolean;
@@ -14,6 +14,29 @@ interface AuthGateModalProps {
   onContinueAsGuest: () => void;
   onClose?: () => void;
 }
+
+const GoogleLogoIcon: React.FC = () => (
+  <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0" aria-hidden="true">
+    <path
+      fill="#4285F4"
+      d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89Z"
+    />
+    <path
+      fill="#34A853"
+      d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.02c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.28v3.12A12 12 0 0 0 12 24Z"
+    />
+    <path
+      fill="#FBBC05"
+      d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.12Z"
+    />
+    <path
+      fill="#EA4335"
+      d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.12C6.23 6.88 8.88 4.77 12 4.77Z"
+    />
+  </svg>
+);
+
+const MIN_PASSWORD_LENGTH = 8;
 
 /** Authentication & guest gate presenting account perks (Normal Mode, verified incidents, favorites). */
 export const AuthGateModal: React.FC<AuthGateModalProps> = ({
@@ -39,6 +62,12 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (mode === 'register' && password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Le mot de passe doit contenir au moins ${MIN_PASSWORD_LENGTH} caractères.`);
+      return;
+    }
+
     setLoading(true);
     try {
       if (mode === 'login') {
@@ -97,7 +126,6 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
           </div>
         )}
 
-        {/* Liste claire des avantages Compte */}
         <div className="bg-[#090b13] border border-white/10 rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-300">
           <div className="flex items-center gap-2">
             <Train className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -109,13 +137,13 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
           </div>
           <div className="flex items-center gap-2">
             <Star className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>Trajets favoris, suivi GPS & sauvegarde Cloud sécurisée</span>
+            <span>Classement Speedrun, trajets favoris & suivi GPS</span>
           </div>
         </div>
 
         {!isCloudAuthAvailable && (
           <div className="text-[10px] font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/30 rounded-xl px-2.5 py-1.5">
-            Mode local actif (.env.local requis pour Firebase Auth réel)
+            Mode local actif (.env.local / Secrets GitHub requis pour Firebase & Google Sign-In)
           </div>
         )}
 
@@ -123,9 +151,9 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
           type="button"
           disabled={loading}
           onClick={handleGoogle}
-          className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs flex items-center justify-center gap-2.5 shadow-md transition-all disabled:opacity-50"
         >
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <GoogleLogoIcon />
           <span>Continuer avec Google</span>
         </button>
 
@@ -152,8 +180,12 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
             type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
-            placeholder="Mot de passe (min 6 car.)"
-            minLength={6}
+            placeholder={
+              mode === 'register'
+                ? 'Mot de passe (8 caractères minimum)'
+                : 'Mot de passe'
+            }
+            minLength={mode === 'register' ? MIN_PASSWORD_LENGTH : undefined}
             required
             className="w-full bg-[#07090e] border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
           />
@@ -173,7 +205,10 @@ export const AuthGateModal: React.FC<AuthGateModalProps> = ({
         <div className="flex items-center justify-between text-[11px] pt-1">
           <button
             type="button"
-            onClick={() => setMode(m => (m === 'login' ? 'register' : 'login'))}
+            onClick={() => {
+              setError('');
+              setMode(m => (m === 'login' ? 'register' : 'login'));
+            }}
             className="text-violet-300 hover:text-violet-200 font-semibold"
           >
             {mode === 'login' ? 'Créer un compte' : 'Déjà un compte ?'}

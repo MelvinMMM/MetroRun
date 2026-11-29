@@ -12,6 +12,7 @@
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/geolocation": "^8.2.6",
+    "@capgo/capacitor-social-login": "^8.7.13",
     "canvas-confetti": "^1.9.4",
     "firebase": "^13.4.0",
     "lucide-react": "^1.78.0",
