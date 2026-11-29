@@ -1,17 +1,20 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Run } from '@/domain/types';
 import { StatsCalculator } from '@/application/stats-calculator';
 import { BadgeEvaluatorService } from '@/application/badge-evaluator';
 import { ChronoEngine } from '@/application/chrono-engine';
+import { useAuth } from '@/presentation/hooks/useAuth';
 import { LineBadge } from './LineBadge';
 import { PillButton } from './PillButton';
 import { BadgesGalleryView } from './BadgesGalleryView';
 import { SocialShareCardModal } from './SocialShareCardModal';
 import { AnimatedMetroMap } from './AnimatedMetroMap';
+import { RunMetricsGrid } from './RunMetricsGrid';
 import confetti from 'canvas-confetti';
-import { Trophy, Clock, CheckCircle, AlertTriangle, Download, ArrowLeft, Zap, Shuffle, Ticket, Share2 } from 'lucide-react';
+import { Trophy, AlertTriangle, Download, ArrowLeft, Ticket, Share2 } from 'lucide-react';
 
 interface StatsSummaryViewProps {
   run: Run;
@@ -24,6 +27,7 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
 }) => {
   const stats = StatsCalculator.calculate(run);
   const isNormalMode = run.mode === 'normal';
+  const { user } = useAuth();
   const unlockedBadges = isNormalMode ? [] : BadgeEvaluatorService.evaluate(run);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const runLines = Array.from(
@@ -92,13 +96,23 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
         </p>
 
         {!isNormalMode && (
-          <div className="flex items-center justify-center gap-2 pt-1 font-mono text-[11px]">
-            <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40 font-bold">
-              +{run.xpEarned || 0} XP gagnés
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 font-bold">
-              🔥 Combo Max {run.maxStreak || 0}
-            </span>
+          <div className="flex flex-col items-center gap-2 pt-1">
+            <div className="flex items-center justify-center gap-2 font-mono text-[11px]">
+              <span className="px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-200 border border-violet-500/40 font-bold">
+                +{run.xpEarned || 0} XP gagnés
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-200 border border-orange-500/40 font-bold">
+                🔥 Combo Max {run.maxStreak || 0}
+              </span>
+            </div>
+            {!user && (
+              <Link
+                href="/parametres"
+                className="text-[10px] font-mono text-amber-300 underline underline-offset-2"
+              >
+                Invité : connecte-toi pour enregistrer ce temps au classement
+              </Link>
+            )}
           </div>
         )}
       </div>
@@ -115,43 +129,7 @@ export const StatsSummaryView: React.FC<StatsSummaryViewProps> = ({
       />
 
       {/* 3. Grille Télémétrique des Big Stats */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <div className="bg-[#10131f] border border-white/10 rounded-2xl p-3.5 shadow-md">
-          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
-            <Clock className="w-3.5 h-3.5 text-orange-400" /> Durée Totale
-          </span>
-          <span className="text-xl font-black font-mono text-white block mt-1 tracking-tight">
-            {ChronoEngine.formatDuration(stats.totalDurationMs, true)}
-          </span>
-        </div>
-
-        <div className="bg-[#10131f] border border-white/10 rounded-2xl p-3.5 shadow-md">
-          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
-            <CheckCircle className="w-3.5 h-3.5 text-emerald-400" /> Ponctualité
-          </span>
-          <span className="text-xl font-black font-mono text-emerald-400 block mt-1 tracking-tight">
-            {stats.punctualityRatePercent}%
-          </span>
-        </div>
-
-        <div className="bg-[#10131f] border border-white/10 rounded-2xl p-3.5 shadow-md">
-          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
-            <Zap className="w-3.5 h-3.5 text-violet-400" /> Lignes Prises
-          </span>
-          <span className="text-xl font-black font-mono text-violet-300 block mt-1 tracking-tight">
-            {stats.linesCompletedCount} lignes
-          </span>
-        </div>
-
-        <div className="bg-[#10131f] border border-white/10 rounded-2xl p-3.5 shadow-md">
-          <span className="text-[10px] font-mono font-bold uppercase text-slate-400 flex items-center gap-1.5">
-            <Shuffle className="w-3.5 h-3.5 text-amber-400" /> Correspondances
-          </span>
-          <span className="text-xl font-black font-mono text-amber-300 block mt-1 tracking-tight">
-            {ChronoEngine.formatDuration(stats.totalTransferDurationMs, false)}
-          </span>
-        </div>
-      </div>
+      <RunMetricsGrid stats={stats} />
 
       {/* 4. Galerie des Badges Débloqués (Mode Speedrun) */}
       {!isNormalMode && <BadgesGalleryView unlockedBadges={unlockedBadges} />}

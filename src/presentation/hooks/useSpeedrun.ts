@@ -278,6 +278,9 @@ export function useSpeedrun(onReward?: (reward: SegmentReward) => void) {
     if (currentUser) {
       void communityService.publishCompletedTrip(finishedRun, currentUser.uid);
       void userCloudService.savePersonalRun(currentUser.uid, finishedRun);
+      if (finishedRun.mode !== 'normal') {
+        void communityService.publishSpeedrunScore(finishedRun, currentUser.uid, currentUser.displayName);
+      }
     }
     updateRun(null);
     return finishedRun;

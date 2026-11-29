@@ -52,6 +52,21 @@ service cloud.firestore {
       allow update, delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
     }
 
+    // Classement officiel Speedrun (lecture publique, écriture réservée aux comptes connectés)
+    match /speedrun_leaderboard/{entryId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.playerName is string
+        && request.resource.data.playerName.size() > 0
+        && request.resource.data.playerName.size() <= 60
+        && request.resource.data.durationMs is int
+        && request.resource.data.durationMs > 0
+        && request.resource.data.linesCompletedCount is int
+        && request.resource.data.linesCompletedCount >= 1;
+      allow update, delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+    }
+
     // Données privées de chaque utilisateur (profil, trajets, favoris)
     match /users/{userId}/{document=**} {
       allow read, write: if isSignedIn() && request.auth.uid == userId;

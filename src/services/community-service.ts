@@ -18,14 +18,17 @@ import {
   CommunityStats,
   CommunityTripSummary,
   NewCommunityIncidentInput,
+  SpeedrunLeaderboardEntry,
 } from '@/domain/community-types';
 import { Run } from '@/domain/types';
 import { getFirestoreDb, isFirebaseConfigured } from '@/infrastructure/firebase/firebase-client';
 
 const INCIDENTS_COLLECTION = 'incidents';
 const TRIPS_COLLECTION = 'trips';
+const LEADERBOARD_COLLECTION = 'speedrun_leaderboard';
 const LOCAL_INCIDENTS_KEY = 'metrorun_community_incidents_v1';
 const LOCAL_TRIPS_KEY = 'metrorun_community_trips_v1';
+const LOCAL_LEADERBOARD_KEY = 'metrorun_speedrun_leaderboard_v1';
 const CHANNEL_NAME = 'metrorun_community_sync_v1';
 const MAX_LOCAL_ITEMS = 60;
 const ACTIVE_INCIDENT_WINDOW_MS = 6 * 60 * 60 * 1000;
@@ -38,9 +41,19 @@ function toEpochMs(value: unknown, fallback: number): number {
   return fallback;
 }
 
+function sortLeaderboard(items: SpeedrunLeaderboardEntry[]): SpeedrunLeaderboardEntry[] {
+  return [...items].sort((a, b) => {
+    if (b.linesCompletedCount !== a.linesCompletedCount) {
+      return b.linesCompletedCount - a.linesCompletedCount;
+    }
+    return a.durationMs - b.durationMs;
+  });
+}
+
 class CommunityService {
   private incidentListeners = new Set<Listener<CommunityIncident[]>>();
   private tripListeners = new Set<Listener<CommunityTripSummary[]>>();
+  private leaderboardListeners = new Set<Listener<SpeedrunLeaderboardEntry[]>>();
   private channel: BroadcastChannel | null = null;
 
   private ensureChannel(): BroadcastChannel | null {
@@ -50,6 +63,7 @@ class CommunityService {
       this.channel.onmessage = evt => {
         if (evt.data?.type === 'incidents') this.emitLocalIncidents();
         if (evt.data?.type === 'trips') this.emitLocalTrips();
+        if (evt.data?.type === 'leaderboard') this.emitLocalLeaderboard();
       };
     }
     return this.channel;
@@ -89,6 +103,11 @@ class CommunityService {
   private emitLocalTrips(): void {
     const items = this.readLocal<CommunityTripSummary>(LOCAL_TRIPS_KEY);
     this.tripListeners.forEach(cb => cb(items));
+  }
+
+  private emitLocalLeaderboard(): void {
+    const items = sortLeaderboard(this.readLocal<SpeedrunLeaderboardEntry>(LOCAL_LEADERBOARD_KEY));
+    this.leaderboardListeners.forEach(cb => cb(items));
   }
 
   public isCloudActive(): boolean {
@@ -378,6 +397,104 @@ class CommunityService {
       unsubInc();
       this.tripListeners.delete(tripCb);
       unsubCloudTrips();
+    };
+  }
+
+  /** Publishes an official Speedrun score for an authenticated account. */
+  public async publishSpeedrunScore(
+    run: Run,
+    authorId: string,
+    playerName: string
+  ): Promise<void> {
+    if (run.mode === 'normal' || !authorId) return;
+    const trainSegments = run.segments.filter(s => s.mode !== 'transfer');
+    const uniqueLines = Array.from(new Set(trainSegments.map(s => s.lineCode)));
+    const durationMs = Math.max(1000, run.totalDurationMs || 0);
+    if (uniqueLines.length === 0) return;
+
+    const entry: SpeedrunLeaderboardEntry = {
+      id: `lb_${run.id}`,
+      authorId,
+      playerName: playerName.trim() || 'Coureur IDF',
+      durationMs,
+      linesCompletedCount: uniqueLines.length,
+      stationsCount: trainSegments.reduce((acc, s) => acc + (s.stationsCount || 0), 0),
+      incidentsCount: run.incidents.length,
+      isGrandChelem: uniqueLines.length >= 19,
+      startStation: trainSegments[0]?.fromStation,
+      endStation: trainSegments[trainSegments.length - 1]?.toStation || trainSegments[trainSegments.length - 1]?.fromStation,
+      createdAtMs: Date.now(),
+    };
+
+    const existing = this.readLocal<SpeedrunLeaderboardEntry>(LOCAL_LEADERBOARD_KEY);
+    this.writeLocal(LOCAL_LEADERBOARD_KEY, sortLeaderboard([entry, ...existing.filter(e => e.id !== entry.id)]));
+    this.emitLocalLeaderboard();
+    this.ensureChannel()?.postMessage({ type: 'leaderboard' });
+
+    const db = getFirestoreDb();
+    if (db) {
+      try {
+        await addDoc(collection(db, LEADERBOARD_COLLECTION), {
+          ...entry,
+          createdAt: serverTimestamp(),
+        });
+      } catch (err) {
+        console.warn('Publication classement Speedrun échouée:', err);
+      }
+    }
+  }
+
+  /** Subscribes to Speedrun-only leaderboard entries sorted by lines conquered then fastest time. */
+  public subscribeLeaderboard(callback: Listener<SpeedrunLeaderboardEntry[]>): () => void {
+    this.ensureChannel();
+    this.leaderboardListeners.add(callback);
+    callback(sortLeaderboard(this.readLocal<SpeedrunLeaderboardEntry>(LOCAL_LEADERBOARD_KEY)));
+
+    const db = getFirestoreDb();
+    if (!db) {
+      return () => {
+        this.leaderboardListeners.delete(callback);
+      };
+    }
+
+    const q = query(
+      collection(db, LEADERBOARD_COLLECTION),
+      orderBy('durationMs', 'asc'),
+      limit(100)
+    );
+
+    const unsubCloud = onSnapshot(
+      q,
+      snapshot => {
+        const entries: SpeedrunLeaderboardEntry[] = snapshot.docs.map(d => {
+          const data = d.data();
+          const linesCount = Number(data.linesCompletedCount) || 1;
+          return {
+            id: d.id,
+            authorId: String(data.authorId || ''),
+            playerName: String(data.playerName || 'Coureur IDF'),
+            durationMs: Number(data.durationMs) || 0,
+            linesCompletedCount: linesCount,
+            stationsCount: Number(data.stationsCount) || 0,
+            incidentsCount: Number(data.incidentsCount) || 0,
+            isGrandChelem: Boolean(data.isGrandChelem ?? linesCount >= 19),
+            startStation: data.startStation ? String(data.startStation) : undefined,
+            endStation: data.endStation ? String(data.endStation) : undefined,
+            createdAtMs: toEpochMs(data.createdAt, Number(data.createdAtMs) || Date.now()),
+          };
+        });
+        const sorted = sortLeaderboard(entries);
+        this.writeLocal(LOCAL_LEADERBOARD_KEY, sorted);
+        callback(sorted);
+      },
+      err => {
+        console.warn('Flux classement Speedrun en pause:', err);
+      }
+    );
+
+    return () => {
+      this.leaderboardListeners.delete(callback);
+      unsubCloud();
     };
   }
 }

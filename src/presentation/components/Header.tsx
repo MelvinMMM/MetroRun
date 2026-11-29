@@ -1,27 +1,20 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { AuthUser } from '@/services/auth-service';
-import { Zap, RotateCcw, Volume2, VolumeX, UserCheck, LogOut, LogIn } from 'lucide-react';
+import { Zap, RotateCcw, Settings, UserCheck, User } from 'lucide-react';
 
 interface HeaderProps {
   onReset?: () => void;
   isRunning?: boolean;
-  soundEnabled?: boolean;
-  onToggleSound?: () => void;
   user?: AuthUser | null;
-  onOpenAuth?: () => void;
-  onLogout?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   onReset,
   isRunning,
-  soundEnabled = true,
-  onToggleSound,
   user,
-  onOpenAuth,
-  onLogout,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#07090e]/95 backdrop-blur-md border-b border-violet-900/40 px-4 py-3 flex items-center justify-between gap-2">
@@ -38,45 +31,6 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       <div className="flex items-center gap-1.5 shrink-0">
-        {user ? (
-          <button
-            type="button"
-            onClick={onLogout}
-            title={`Connecté : ${user.displayName} (cliquer pour se déconnecter)`}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-rose-500/15 hover:text-rose-300 hover:border-rose-500/30 transition-colors max-w-[115px]"
-          >
-            <UserCheck className="w-3 h-3 shrink-0" />
-            <span className="truncate">{user.displayName}</span>
-            <LogOut className="w-2.5 h-2.5 shrink-0 opacity-70" />
-          </button>
-        ) : (
-          onOpenAuth && (
-            <button
-              type="button"
-              onClick={onOpenAuth}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-violet-500/20 text-violet-200 border border-violet-500/40 hover:bg-violet-500/30 transition-colors"
-            >
-              <LogIn className="w-3 h-3" />
-              <span>Connexion</span>
-            </button>
-          )
-        )}
-
-        {onToggleSound && (
-          <button
-            type="button"
-            onClick={onToggleSound}
-            title={soundEnabled ? 'Couper les sons arcade' : 'Activer les sons arcade'}
-            className={`p-2 rounded-xl border transition-colors ${
-              soundEnabled
-                ? 'bg-violet-500/15 text-violet-300 border-violet-500/30 hover:bg-violet-500/25'
-                : 'bg-slate-900 text-slate-500 border-slate-800 hover:text-slate-300'
-            }`}
-          >
-            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          </button>
-        )}
-
         {isRunning && onReset && (
           <button
             type="button"
@@ -87,6 +41,24 @@ export const Header: React.FC<HeaderProps> = ({
             <RotateCcw className="w-4 h-4" />
           </button>
         )}
+
+        <Link
+          href="/parametres"
+          title="Compte & Paramètres"
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-mono font-bold border transition-all max-w-[155px] ${
+            user
+              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 hover:bg-emerald-500/25'
+              : 'bg-violet-500/20 text-violet-200 border-violet-500/40 hover:bg-violet-500/30'
+          }`}
+        >
+          {user ? (
+            <UserCheck className="w-3.5 h-3.5 shrink-0" />
+          ) : (
+            <User className="w-3.5 h-3.5 shrink-0" />
+          )}
+          <span className="truncate">{user ? user.displayName : 'Compte'}</span>
+          <Settings className="w-3.5 h-3.5 shrink-0 opacity-85" />
+        </Link>
       </div>
     </header>
   );

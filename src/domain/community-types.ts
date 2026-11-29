@@ -66,3 +66,17 @@ export interface FavoriteRoute {
   mode: RunMode;
   createdAtMs: number;
 }
+
+export interface SpeedrunLeaderboardEntry {
+  id: string;
+  authorId: string;
+  playerName: string;
+  durationMs: number;
+  linesCompletedCount: number;
+  stationsCount: number;
+  incidentsCount: number;
+  isGrandChelem: boolean;
+  startStation?: string;
+  endStation?: string;
+  createdAtMs: number;
+}

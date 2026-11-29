@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { Zap, Map, BarChart2, Palette } from 'lucide-react';
+import { Zap, Map, Trophy, BarChart2 } from 'lucide-react';
 import { AlertManager } from '@/application/alert-manager';
 
-export type TabId = 'run' | 'lines' | 'stats' | 'theme';
+export type TabId = 'run' | 'lines' | 'leaderboard' | 'stats';
 
 interface BottomTabBarProps {
   activeTab: TabId;
@@ -20,8 +20,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   const tabs = [
     { id: 'run' as TabId, label: 'Course', icon: Zap, isBadge: isRunning },
     { id: 'lines' as TabId, label: 'Lignes', icon: Map },
+    { id: 'leaderboard' as TabId, label: 'Classement', icon: Trophy },
     { id: 'stats' as TabId, label: 'Stats', icon: BarChart2 },
-    { id: 'theme' as TabId, label: 'Thème', icon: Palette },
   ];
 
   const handleSelect = (tab: TabId) => {
@@ -41,13 +41,12 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               key={t.id}
               type="button"
               onClick={() => handleSelect(t.id)}
-              className={`relative flex flex-col items-center gap-1 py-1 px-3.5 rounded-full transition-all duration-200 active:scale-90 ${
+              className={`relative flex flex-col items-center gap-1 py-1 px-3 rounded-full transition-all duration-200 active:scale-90 ${
                 isActive
                   ? 'text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              {/* Fond de l'onglet actif style capsule iOS */}
               {isActive && (
                 <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-orange-500 rounded-full -z-10 shadow-[0_0_15px_rgba(139,92,246,0.5)]" />
               )}

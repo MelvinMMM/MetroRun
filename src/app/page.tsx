@@ -16,7 +16,7 @@ import { BottomTabBar, TabId } from '@/presentation/components/BottomTabBar';
 import { StartRunView } from '@/presentation/components/StartRunView';
 import { StatsSummaryView } from '@/presentation/components/StatsSummaryView';
 import { LinesCatalogView } from '@/presentation/components/LinesCatalogView';
-import { ThemeSelectorView } from '@/presentation/components/ThemeSelectorView';
+import { LeaderboardView } from '@/presentation/components/LeaderboardView';
 import { PlayerRankCard } from '@/presentation/components/PlayerRankCard';
 import { AnimatedMetroMap } from '@/presentation/components/AnimatedMetroMap';
 import { CommunityStatsCard } from '@/presentation/components/CommunityStatsCard';
@@ -28,7 +28,7 @@ import { Run, RunMode } from '@/domain/types';
 export default function Home() {
   const isClient = useIsClient();
   const router = useRouter();
-  const { profile, lastReward, refreshProfile, triggerRewardToast, toggleSound } = usePlayerProfile();
+  const { profile, lastReward, refreshProfile, triggerRewardToast } = usePlayerProfile();
   const { stats: communityStats, isCloudConnected } = useCommunityFeed();
   const {
     user,
@@ -38,7 +38,6 @@ export default function Home() {
     signInWithGoogle,
     signInWithEmail,
     registerWithEmail,
-    logout,
   } = useAuth();
 
   const { currentRun, startNewRun, cancelRun } = useSpeedrun(reward => {
@@ -46,7 +45,7 @@ export default function Home() {
     refreshProfile();
   });
 
-  const { theme, changeTheme } = useTheme();
+  const { theme } = useTheme();
   const [activeTab, setActiveTab] = useState<TabId>('run');
   const [authReason, setAuthReason] = useState<string | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -102,14 +101,7 @@ export default function Home() {
       <Header
         onReset={handleReset}
         isRunning={!!currentRun && currentRun.status === 'running'}
-        soundEnabled={profile.soundEnabled}
-        onToggleSound={toggleSound}
         user={user}
-        onOpenAuth={() => {
-          setAuthReason(null);
-          setAuthModalOpen(true);
-        }}
-        onLogout={() => void logout()}
       />
 
       <XpToast reward={lastReward} />
@@ -132,6 +124,15 @@ export default function Home() {
           <LinesCatalogView
             conqueredLines={profile.conqueredLineCodes}
             activeRunLineCode={activeRunLineCode !== 'TRANS' ? activeRunLineCode : undefined}
+          />
+        )}
+
+        {activeTab === 'leaderboard' && (
+          <LeaderboardView
+            onRequireAuth={reason => {
+              setAuthReason(reason);
+              setAuthModalOpen(true);
+            }}
           />
         )}
 
@@ -158,10 +159,6 @@ export default function Home() {
               </>
             )}
           </div>
-        )}
-
-        {activeTab === 'theme' && (
-          <ThemeSelectorView currentTheme={theme} onSelectTheme={changeTheme} />
         )}
       </main>
 
